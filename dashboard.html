@@ -7,6 +7,7 @@
     <link rel="icon" href="images/auradocs.svg" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Roboto:wght@300;400;700&family=Open+Sans:wght@300;400;600&family=Playfair+Display:wght@400;700&family=Courier+Prime&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://account.aurastudioitalia.it/aura-auth.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/diff@5.2.0/dist/diff.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
@@ -1403,7 +1404,7 @@
             <div class="dropdown-divider"></div>
             <a href="https://apps.aurastudioitalia.it"><i class="fas fa-th-large"></i> Launchboard</a>
             <div class="dropdown-divider"></div>
-            <a href="#" style="color: #ef4444;" onclick="auth.signOut()"><i class="fas fa-sign-out-alt"></i> Esci</a>
+            <a href="#" style="color: #ef4444;" onclick="AuraAuth.logout(); return false;"><i class="fas fa-sign-out-alt"></i> Esci</a>
         </div>
     </div>
 </header>
@@ -1463,7 +1464,7 @@
                 <div class="sidebar-user-dropdown" id="sidebar-user-dropdown">
                     <a href="https://apps.aurastudioitalia.it"><i class="fas fa-th-large"></i> Launchboard</a>
                     <div style="height:1px; background:var(--border); margin:4px 0;"></div>
-                    <a href="#" style="color:#ef4444;" onclick="auth.signOut()"><i class="fas fa-sign-out-alt"></i> Esci</a>
+                    <a href="#" style="color:#ef4444;" onclick="AuraAuth.logout(); return false;"><i class="fas fa-sign-out-alt"></i> Esci</a>
                 </div>
             </div>
         </div>
@@ -2804,7 +2805,7 @@ function autoSave() {
 
 // ── AUTH ──
 auth.onAuthStateChanged(user => {
-    if (!user) return;
+    if (!user) { AuraAuth.toLogin(); return; }
     db.collection('users').doc(user.uid).get().then(doc => {
         if (doc.exists) {
             const d = doc.data();
