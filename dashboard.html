@@ -4348,9 +4348,11 @@ async function nyraCallAPI(request) {
                 ? 'Sei Nyra, assistente AI integrata in Aura Docs. Questo documento è sigillato e non può essere modificato. Rispondi solo a domande, analisi e riassunti. Restituisci un singolo JSON valido con type=answer, content e summary, senza testo esterno.'
                 : nyraBuildSystemPrompt(request),
         };
+        const nyraIdToken = await firebase.auth().currentUser?.getIdToken();
+        if (!nyraIdToken) throw new Error('Sessione scaduta: accedi di nuovo.');
         const response = await fetch('https://api-nyra-temp-cloudflare.aurastudio-italia.workers.dev/nyra', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${nyraIdToken}` },
             body: JSON.stringify(payload),
             signal: nyraAbortController.signal,
         });

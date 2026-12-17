@@ -3328,9 +3328,11 @@ async function nyraCallAPI(message, isDocAction = false) {
                 ? 'Sei Nyra, assistente AI integrata in Aura Docs. Quando ti vengono chieste modifiche al testo, restituisci SOLO il testo modificato in formato Markdown, senza preamboli, spiegazioni o commenti. Per le domande generali, rispondi normalmente in italiano.'
                 : 'Sei Nyra, assistente AI integrata in Aura Docs. Aiuta l\'utente con il suo documento. Rispondi in italiano in modo conciso e utile.',
         };
+        const nyraIdToken = await firebase.auth().currentUser?.getIdToken();
+        if (!nyraIdToken) throw new Error('Sessione scaduta: accedi di nuovo.');
         const response = await fetch('https://api.nyra.aurastudioitalia.it/nyra', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${nyraIdToken}` },
             body: JSON.stringify(payload),
         });
         if (!response.ok) { const err = await response.json().catch(() => ({})); throw new Error(err.error || `Errore ${response.status}`); }
