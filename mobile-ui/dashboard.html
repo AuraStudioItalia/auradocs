@@ -3330,7 +3330,7 @@ async function nyraCallAPI(message, isDocAction = false) {
         };
         const nyraIdToken = await firebase.auth().currentUser?.getIdToken();
         if (!nyraIdToken) throw new Error('Sessione scaduta: accedi di nuovo.');
-        const response = await fetch('https://api.nyra.aurastudioitalia.it/nyra', {
+        const response = await fetch('https://api-nyra-temp-cloudflare.aurastudio-italia.workers.dev/nyra', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${nyraIdToken}` },
             body: JSON.stringify(payload),
