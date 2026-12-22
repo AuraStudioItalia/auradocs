@@ -3,274 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbe9ee" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#120d0f" media="(prefers-color-scheme: dark)">
     <title>Visualizza Documento - Aura Docs</title>
     <link rel="icon" href="images/auradocs.svg" type="image/png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Interfaccia, poi i caratteri che si possono scegliere per un documento -->
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND@400..800,0..100&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400..700,0..1,0&icon_names=bug_report,link_off,lock,open_in_new,search,visibility&display=block" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
     <script src="aura-format.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
 
+    <link rel="stylesheet" href="aura-material.css?v=m3e1">
     <style>
-        :root {
-            --aura-primary: #e008f6;
-            --aura-secondary: #803afb;
-            --aura-gradient: linear-gradient(135deg, #e008f6 0%, #803afb 100%);
-            --bg-main: #f4f5f8;
-            --bg-card: #ffffff;
-            --text-main: #1a1b1e;
-            --text-secondary: #6b7280;
-            --text-muted: #9ca3af;
-            --border: #e5e7eb;
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
-            --shadow-lg: 0 12px 40px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.06);
-        }
+        body { display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-main: #0d0e11;
-                --bg-card: #16181d;
-                --text-main: #f1f3f5;
-                --text-secondary: #8b95a1;
-                --text-muted: #5a6272;
-                --border: #252830;
-                --shadow-lg: 0 12px 40px rgba(0,0,0,0.5);
-            }
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-
-        body { 
-            background-color: var(--bg-main); 
-            color: var(--text-main); 
-            min-height: 100vh; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-        }
-
-        /* ── HEADER ── */
         header {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 28px;
-            height: 58px;
-            background: var(--bg-card);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: var(--shadow-sm);
+            position: sticky; top: 0; z-index: 1000; display: flex; align-items: center; gap: 12px;
+            width: 100%; height: 64px; padding: 0 20px; background: var(--page);
         }
+        .brand-logo { width: 36px; height: 36px; border-radius: var(--corner-m); }
+        #doc-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 18px; font-weight: 600; font-variation-settings: 'ROND' 100; }
+        .readonly-badge { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 18px; background: var(--tertiary-container); color: var(--on-tertiary-container); font-weight: 600; white-space: nowrap; }
 
-        .header-left { display: flex; align-items: center; gap: 14px; }
+        #status-message { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; flex: 1; padding: 80px 24px; text-align: center; }
+        #status-message .loading { width: 72px; height: 72px; margin-bottom: 8px; }
+        .status-icon { display: grid; place-items: center; width: 144px; height: 144px; margin-bottom: 12px; background: var(--primary-container); color: var(--on-primary-container); clip-path: var(--shape-cookie9); }
+        .status-icon .icon { font-size: 56px; }
+        #msg-text { max-width: 420px; font-size: 28px; font-weight: 700; line-height: 1.2; font-variation-settings: 'ROND' 100; }
+        #msg-text.quiet { font-size: 16px; font-weight: 500; color: var(--on-surface-variant); }
+        .status-sub { color: var(--on-surface-variant); font-size: 16px; }
 
-        .brand-logo { 
-            width: 34px; 
-            height: 34px;
-            border-radius: 9px;
+        .doc-wrapper { width: 100%; max-width: 880px; padding: 32px 20px 72px; }
+        .doc-meta-title { margin: 0 8px 24px; font-size: 45px; font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; font-variation-settings: 'ROND' 100; overflow-wrap: anywhere; text-wrap: balance; }
+        .container { padding: 64px 80px; border-radius: var(--corner-xl); background: var(--paper); box-shadow: var(--elevation-1); }
+        .doc-footer { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 24px; color: var(--on-surface-variant); }
+
+        @media (max-width: 768px) {
+            .container { padding: 40px 28px; }
         }
-
-        .header-divider {
-            width: 1px;
-            height: 20px;
-            background: var(--border);
-        }
-
-        #doc-title { 
-            font-weight: 600; 
-            font-size: 14px; 
-            color: var(--text-main);
-            max-width: 400px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .readonly-badge {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-muted);
-            padding: 5px 12px;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            background: var(--bg-main);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .readonly-badge i { font-size: 10px; }
-
-        .header-brand-link {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--aura-primary);
-            text-decoration: none;
-            padding: 6px 14px;
-            border-radius: 20px;
-            background: rgba(var(--aura-rgb), 0.07);
-            transition: all 0.2s ease;
-        }
-        .header-brand-link:hover { background: rgba(var(--aura-rgb), 0.14); }
-
-        /* ── STATUS / LOADING ── */
-        #status-message { 
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            flex: 1;
-            gap: 16px;
-            padding: 120px 20px;
-            text-align: center;
-            animation: fadeIn 0.4s ease;
-        }
-
-        .spinner { 
-            width: 40px; height: 40px; 
-            border: 3px solid rgba(var(--aura-rgb), 0.12); 
-            border-left-color: var(--aura-primary); 
-            border-radius: 50%; 
-            animation: spin 0.9s linear infinite;
-        }
-
-        .status-icon {
-            width: 64px; height: 64px;
-            border-radius: 20px;
-            background: rgba(var(--aura-rgb), 0.06);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            color: var(--aura-primary);
-        }
-
-        #msg-text { 
-            font-size: 15px; 
-            color: var(--text-secondary);
-            font-weight: 500;
-            max-width: 320px;
-            line-height: 1.6;
-        }
-
-        .status-sub {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        /* ── DOCUMENT CONTAINER ── */
-        .doc-wrapper {
-            width: 100%;
-            max-width: 890px;
-            padding: 32px 20px 80px;
-            animation: fadeUp 0.5s ease;
-        }
-
-        .doc-meta {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 24px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .doc-meta-title {
-            font-size: 26px;
-            font-weight: 700;
-            letter-spacing: -0.4px;
-            line-height: 1.2;
-        }
-
-        .container {
-            width: 100%;
-            background: var(--bg-card);
-            padding: 64px 88px;
-            border-radius: 12px;
-            box-shadow: var(--shadow-lg);
-            border: 1px solid var(--border);
-            line-height: 1.85;
-        }
-
-        #content-viewer { outline: none; }
-
-        /* ── FOOTER ── */
-        .doc-footer {
-            margin-top: 24px;
-            text-align: center;
-            font-size: 12px;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-        .doc-footer a { color: var(--aura-primary); text-decoration: none; font-weight: 600; }
-
-        /* ── SCROLLBAR ── */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
-
-        /* ── ANIMATIONS ── */
-        @keyframes spin { to { transform: rotate(360deg); } }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
         @media (max-width: 600px) {
-            .container { padding: 36px 24px; }
-            .doc-wrapper { padding: 20px 12px 60px; }
-            .doc-meta-title { font-size: 20px; }
-            #doc-title { display: none; }
-            .header-divider { display: none; }
+            header { padding: 0 12px; }
+            .doc-wrapper { padding: 16px 8px 48px; }
+            .doc-meta-title { margin: 0 12px 20px; font-size: 36px; }
+            .container { padding: 32px 22px; }
+            .readonly-badge span { display: none; }
+            .readonly-badge { padding: 0 10px; }
         }
     </style>
-    <link rel="stylesheet" href="aura-material.css">
 </head>
 <body>
 
 <header>
-    <div class="header-left">
-        <img src="images/auradocs.svg" alt="Aura" class="brand-logo">
-        <div class="header-divider"></div>
-        <span id="doc-title">Caricamento...</span>
-    </div>
-    <div style="display:flex; align-items:center; gap:10px;">
-        <div class="readonly-badge">
-            <i class="fas fa-eye"></i> Solo lettura
-        </div>
-        <a href="https://aurastudioitalia.it" class="header-brand-link">
-            <i class="fas fa-external-link-alt"></i> Aura
-        </a>
-    </div>
+    <img src="images/auradocs.svg" alt="" class="brand-logo">
+    <span id="doc-title">Caricamento...</span>
+    <div class="readonly-badge" title="Solo lettura"><i class="icon" data-icon="visibility"></i> <span>Solo lettura</span></div>
+    <a href="https://aurastudioitalia.it" class="btn btn-surface"><i class="icon" data-icon="open_in_new"></i> Aura</a>
 </header>
 
 <div id="status-message">
-    <div class="spinner" id="loader"></div>
-    <p id="msg-text">Recupero del documento in corso...</p>
+    <div class="loading" id="loader"></div>
+    <p id="msg-text" class="quiet">Recupero del documento in corso...</p>
 </div>
 
 <div class="doc-wrapper" id="doc-container" style="display: none;">
-    <div class="doc-meta">
-        <div>
-            <div class="doc-meta-title" id="doc-meta-title"></div>
-        </div>
-    </div>
+    <h1 class="doc-meta-title" id="doc-meta-title"></h1>
     <div class="container">
         <div id="content-viewer"></div>
     </div>
     <div class="doc-footer">
         <span>Condiviso con</span>
-        <a href="https://docs.aurastudioitalia.it">Aura Docs</a>
+        <a class="btn btn-text" href="https://docs.aurastudioitalia.it">Aura Docs</a>
     </div>
 </div>
 
@@ -288,7 +95,7 @@
     function showError(icon, message, sub = '') {
         const statusEl = document.getElementById('status-message');
         statusEl.innerHTML = `
-            <div class="status-icon"><i class="fas fa-${icon}"></i></div>
+            <div class="status-icon"><i class="icon" data-icon="${icon}"></i></div>
             <p id="msg-text">${message}</p>
             ${sub ? `<span class="status-sub">${sub}</span>` : ''}
         `;
@@ -299,7 +106,7 @@
         const docId = urlParams.get('id');
 
         if (!docId) {
-            showError('link-slash', 'ID documento mancante nell\'URL.', 'Controlla il link che hai ricevuto.');
+            showError('link_off', 'ID documento mancante nell\'URL.', 'Controlla il link che hai ricevuto.');
             return;
         }
 
@@ -334,7 +141,7 @@
 
         } catch (error) {
             console.error("Errore recupero documento:", error);
-            showError('bug', 'Errore durante il caricamento.', 'Riprova tra qualche istante.');
+            showError('bug_report', 'Errore durante il caricamento.', 'Riprova tra qualche istante.');
         }
     }
 

@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbe9ee" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#120d0f" media="(prefers-color-scheme: dark)">
     <title>Aura Docs</title>
     <link rel="icon" href="images/auradocs.svg" type="image/png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Interfaccia, poi i caratteri che si possono scegliere per un documento -->
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND@400..800,0..100&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400..700,0..1,0&icon_names=add,apps,arrow_back,arrow_downward,arrow_upward,auto_awesome,auto_fix_high,chat,check,chevron_right,close,cloud_done,cloud_off,cloud_upload,code,compare,content_copy,create_new_folder,delete,description,desktop_windows,done_all,edit,edit_document,expand_content,expand_less,file_export,folder,format_align_center,format_align_left,format_align_right,format_bold,format_clear,format_italic,format_list_bulleted,format_list_numbered,format_quote,format_underlined,group,history,image,inbox,info,ink_pen,link,lock,logout,menu,mood,more_vert,person,person_add,person_edit,refresh,search,spellcheck,stop,strikethrough_s,summarize,swap_horiz,sync,text_select_start,touch_app,translate,upload_file,visibility,waving_hand,work&display=block" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://account.aurastudioitalia.it/aura-auth.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/diff@5.2.0/dist/diff.min.js"></script>
@@ -19,1354 +24,36 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="aura-format.js"></script>
 
-    <style>
-        :root {
-            --aura-primary: #e008f6;
-            --aura-secondary: #803afb;
-            --aura-gradient: linear-gradient(135deg, #e008f6 0%, #803afb 100%);
-            --aura-glow: 0 0 20px rgba(var(--aura-rgb), 0.25);
-            --bg-main: #f4f5f8;
-            --bg-card: #ffffff;
-            --bg-hover: #fafafa;
-            --text-main: #1a1b1e;
-            --text-secondary: #6b7280;
-            --text-muted: #9ca3af;
-            --border: #e5e7eb;
-            --border-focus: rgba(var(--aura-rgb), 0.4);
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-            --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
-            --shadow-lg: 0 12px 40px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.06);
-            --shadow-xl: 0 24px 64px rgba(0,0,0,0.12);
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 18px;
-            --radius-xl: 24px;
-            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-slow: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-            --nyra-panel: 340px;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-main: #0d0e11;
-                --bg-card: #16181d;
-                --bg-hover: #1c1e24;
-                --text-main: #f1f3f5;
-                --text-secondary: #8b95a1;
-                --text-muted: #5a6272;
-                --border: #252830;
-                --border-focus: rgba(var(--aura-rgb), 0.5);
-                --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
-                --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
-                --shadow-lg: 0 12px 40px rgba(0,0,0,0.5);
-                --shadow-xl: 0 24px 64px rgba(0,0,0,0.6);
-            }
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-        body { background-color: var(--bg-main); color: var(--text-main); height: 100vh; overflow: hidden; }
-
-        /* ── HEADER ── */
-        body > header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 24px;
-            height: 58px;
-            background: var(--bg-card);
-            border-bottom: 1px solid var(--border);
-            z-index: 1000;
-            position: relative;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .brand-group { display: flex; align-items: center; gap: 12px; }
-
-        #close-editor {
-            width: 34px; height: 34px;
-            border-radius: var(--radius-sm);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: var(--text-secondary);
-            transition: var(--transition);
-            border: 1px solid var(--border);
-            background: transparent;
-            font-size: 13px;
-        }
-        #close-editor:hover { background: rgba(var(--aura-rgb), 0.08); color: var(--aura-primary); border-color: var(--border-focus); }
-
-        .brand-logo { width: 36px; height: 36px; cursor: pointer; transition: var(--transition); border-radius: 10px; }
-        .brand-logo:hover { transform: scale(1.05); }
-
-        #doc-title-container { display: none; align-items: center; gap: 8px; animation: slideIn 0.3s ease; }
-
-        #doc-title-input {
-            font-size: 14px; font-weight: 500;
-            border: 1px solid transparent;
-            padding: 5px 10px;
-            border-radius: var(--radius-sm);
-            color: var(--text-main);
-            background: transparent;
-            outline: none;
-            transition: var(--transition);
-            max-width: 280px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        #doc-title-input:focus { background: rgba(var(--aura-rgb), 0.04); border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(var(--aura-rgb), 0.08); }
-
-        .mode-switch {
-            display: flex; background: var(--bg-main);
-            border-radius: 20px; padding: 3px;
-            border: 1px solid var(--border);
-            margin: 0 8px; gap: 2px;
-        }
-        .mode-btn {
-            padding: 5px 16px; border-radius: 16px;
-            font-size: 11px; font-weight: 600;
-            cursor: pointer; border: none;
-            background: transparent; color: var(--text-secondary);
-            transition: var(--transition);
-            text-transform: uppercase; letter-spacing: 0.6px;
-        }
-        .mode-btn.active { background: var(--aura-gradient); color: white; box-shadow: 0 2px 10px rgba(var(--aura-rgb), 0.35); }
-
-        #save-status {
-            font-size: 11px; color: var(--text-muted);
-            display: none; align-items: center; gap: 5px;
-            padding: 4px 10px; border-radius: 20px;
-            background: var(--bg-main); border: 1px solid var(--border);
-            white-space: nowrap; animation: fadeIn 0.2s ease;
-        }
-        #save-status.saving { color: var(--aura-primary); }
-        #save-status.saved { color: #22c55e; }
-        #save-status.error { color: #ef4444; cursor: pointer; }
-
-        .user-section { position: relative; cursor: pointer; z-index: 1001; display: none; }
-        .user-section.editor-visible { display: block; }
-        .avatar { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--aura-primary); transition: var(--transition); object-fit: cover; }
-        .avatar:hover { box-shadow: var(--aura-glow); transform: scale(1.05); }
-
-        .dropdown {
-            display: none; position: absolute; top: 50px; right: 0;
-            width: 260px; background: var(--bg-card);
-            border-radius: var(--radius-lg); border: 1px solid var(--border);
-            padding: 8px; z-index: 9999;
-            box-shadow: var(--shadow-xl); animation: dropdownFade 0.2s ease;
-        }
-        .dropdown-header { padding: 12px; margin-bottom: 4px; }
-        .dropdown-header p { font-weight: 600; font-size: 14px; }
-        .dropdown-header span { font-size: 10px; color: var(--text-muted); }
-        .dropdown a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); text-decoration: none; color: var(--text-main); font-size: 13px; font-weight: 500; transition: var(--transition); }
-        .dropdown a:hover { background: var(--bg-main); }
-        .dropdown a i { width: 16px; text-align: center; color: var(--text-secondary); }
-        .dropdown-divider { height: 1px; background: var(--border); margin: 4px 0; }
-
-        /* ── NEW DASHBOARD LAYOUT ── */
-        #dashboard-view {
-            display: flex;
-            height: calc(100vh - 58px);
-            overflow: hidden;
-            animation: fadeIn 0.3s ease;
-        }
-
-        /* ── SIDEBAR ── */
-        #dashboard-sidebar {
-            width: 220px;
-            min-width: 220px;
-            height: 100%;
-            background: var(--bg-card);
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            padding: 14px 10px 12px;
-            flex-shrink: 0;
-        }
-
-        .sidebar-search {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--bg-main);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 7px 12px;
-            margin-bottom: 10px;
-            transition: var(--transition);
-        }
-        .sidebar-search:focus-within { border-color: var(--border-focus); }
-        .sidebar-search i { color: var(--text-muted); font-size: 12px; flex-shrink: 0; }
-        .sidebar-search input {
-            border: none; background: transparent;
-            color: var(--text-main); font-family: 'Poppins', sans-serif;
-            font-size: 12px; outline: none; width: 100%;
-        }
-        .sidebar-search input::placeholder { color: var(--text-muted); }
-
-        .sidebar-btn-new {
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 9px 14px; border-radius: 50px;
-            font-size: 13px; font-weight: 600;
-            background: var(--aura-gradient); color: white;
-            border: none; cursor: pointer; transition: var(--transition);
-            box-shadow: 0 4px 14px rgba(var(--aura-rgb), 0.3);
-            margin-bottom: 16px; width: 100%;
-        }
-        .sidebar-btn-new:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(var(--aura-rgb), 0.4); }
-        .sidebar-btn-new:active { transform: translateY(0); }
-
-        .sidebar-section-label {
-            display: flex; align-items: center; justify-content: space-between;
-            font-size: 10px; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.08em;
-            color: var(--text-muted);
-            padding: 2px 6px 6px; 
-        }
-        .sidebar-section-label button {
-            background: none; border: none; cursor: pointer;
-            color: var(--text-muted); font-size: 12px;
-            width: 22px; height: 22px; border-radius: 4px;
-            display: grid; place-items: center;
-            transition: var(--transition);
-        }
-        .sidebar-section-label button:hover { color: var(--text-main); background: var(--bg-main); }
-
-        .sidebar-nav-item {
-            display: flex; align-items: center; gap: 10px;
-            padding: 7px 10px; border-radius: var(--radius-sm);
-            font-size: 13px; font-weight: 500; color: var(--text-secondary);
-            cursor: pointer; transition: var(--transition);
-            text-decoration: none; border: none; background: none; width: 100%; text-align: left;
-        }
-        .sidebar-nav-item:hover { background: var(--bg-hover); color: var(--text-main); }
-        .sidebar-nav-item.active { background: rgba(var(--aura-rgb), 0.08); color: var(--aura-primary); font-weight: 600; }
-        .sidebar-nav-item i { width: 16px; text-align: center; font-size: 13px; flex-shrink: 0; }
-
-        .sidebar-folders-scroll { flex: 1; overflow-y: auto; margin-top: 4px; }
-        .sidebar-folders-scroll::-webkit-scrollbar { width: 3px; }
-        .sidebar-folders-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
-
-        .sidebar-folder-item {
-            display: flex; align-items: center; gap: 9px;
-            padding: 7px 10px; border-radius: var(--radius-sm);
-            font-size: 13px; font-weight: 500; color: var(--text-secondary);
-            cursor: pointer; transition: var(--transition);
-            border: none; background: none; width: 100%; text-align: left;
-        }
-        .sidebar-folder-item:hover { background: var(--bg-hover); color: var(--text-main); }
-        .sidebar-folder-item.active { background: rgba(var(--aura-rgb), 0.07); color: var(--text-main); font-weight: 600; }
-        .sidebar-folder-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-        .sidebar-folder-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .sidebar-folder-count {
-            font-size: 10px; font-weight: 700;
-            color: var(--text-muted); background: var(--bg-main);
-            padding: 1px 6px; border-radius: 10px; flex-shrink: 0;
-        }
-
-        .sidebar-user-area {
-            border-top: 1px solid var(--border);
-            padding-top: 10px;
-            margin-top: 8px;
-            flex-shrink: 0;
-        }
-        .sidebar-user-card {
-            display: flex; align-items: center; gap: 10px;
-            padding: 8px 10px; border-radius: var(--radius-sm);
-            cursor: pointer; transition: var(--transition);
-            position: relative;
-        }
-        .sidebar-user-card:hover { background: var(--bg-hover); }
-        .sidebar-user-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid var(--aura-primary); flex-shrink: 0; }
-        .sidebar-user-info { flex: 1; min-width: 0; }
-        .sidebar-user-name { font-size: 12px; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .sidebar-user-uid-text { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .sidebar-user-chevron { color: var(--text-muted); font-size: 11px; flex-shrink: 0; }
-
-        /* Sidebar user dropdown */
-        .sidebar-user-dropdown {
-            display: none; position: absolute; bottom: 50px; left: 0;
-            width: 200px; background: var(--bg-card);
-            border-radius: var(--radius-md); border: 1px solid var(--border);
-            padding: 6px; z-index: 9999;
-            box-shadow: var(--shadow-xl); animation: dropdownFade 0.2s ease;
-        }
-        .sidebar-user-dropdown a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--radius-sm); text-decoration: none; color: var(--text-main); font-size: 13px; font-weight: 500; transition: var(--transition); }
-        .sidebar-user-dropdown a:hover { background: var(--bg-main); }
-        .sidebar-user-dropdown a i { width: 14px; text-align: center; color: var(--text-secondary); font-size: 12px; }
-        .sidebar-mobile-close, #mobile-nav-toggle, .mobile-new-doc, .toolbar-mode-row, #save-status-mobile { display: none; }
-        #sidebar-backdrop { display: none; }
-
-        /* ── MAIN AREA (new dashboard) ── */
-        #dashboard-main {
-            flex: 1;
-            overflow-y: auto;
-            background: var(--bg-main);
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* ── FILE LIST ── */
-        .filelist-header {
-            padding: 22px 28px 10px;
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 12px;
-        }
-        .filelist-header h2 { font-size: 18px; font-weight: 600; }
-
-        #desktop-announcement {
-            min-height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 6px 18px;
-            border-bottom: 1px solid rgba(var(--aura-rgb), 0.12);
-            background: rgba(var(--aura-rgb), 0.045);
-            color: var(--text-secondary);
-            font-size: 12px;
-            flex-shrink: 0;
-        }
-        #desktop-announcement[hidden] { display: none; }
-        .desktop-announcement-message { display: flex; align-items: center; gap: 9px; min-width: 0; }
-        .desktop-announcement-message i { color: var(--aura-primary); font-size: 13px; }
-        .desktop-announcement-link { color: var(--aura-primary); font-weight: 600; text-decoration: none; white-space: nowrap; }
-        .desktop-announcement-link:hover { text-decoration: underline; text-underline-offset: 2px; }
-        .desktop-announcement-close {
-            width: 26px; height: 26px; flex: 0 0 26px;
-            display: grid; place-items: center;
-            border: 0; border-radius: 6px;
-            background: transparent; color: var(--text-muted);
-            cursor: pointer; transition: var(--transition);
-        }
-        .desktop-announcement-close:hover { background: var(--bg-hover); color: var(--text-main); }
-
-        #mobile-nav-toggle {
-            width: 38px; height: 38px; flex: 0 0 38px;
-            place-items: center; border: 1px solid var(--border);
-            border-radius: var(--radius-sm); background: var(--bg-card);
-            color: var(--text-main); cursor: pointer;
-        }
-
-        /* Import button in header */
-        .filelist-header-actions { display: flex; align-items: center; gap: 8px; }
-        .btn-import-adx {
-            display: flex; align-items: center; gap: 7px;
-            padding: 7px 14px; border-radius: 50px;
-            font-size: 12px; font-weight: 600;
-            border: 1.5px solid rgba(var(--aura-rgb), 0.35);
-            background: rgba(var(--aura-rgb), 0.06);
-            color: var(--aura-primary);
-            cursor: pointer; transition: var(--transition);
-            font-family: 'Poppins', sans-serif;
-        }
-        .btn-import-adx:hover { background: rgba(var(--aura-rgb), 0.12); border-color: var(--aura-primary); }
-        .btn-import-adx i { font-size: 11px; }
-        .mobile-new-doc {
-            align-items: center; justify-content: center; gap: 7px;
-            min-height: 38px; padding: 7px 14px; border: 0;
-            border-radius: 50px; background: var(--aura-gradient);
-            color: white; font: 600 12px 'Poppins', sans-serif;
-            cursor: pointer; white-space: nowrap;
-        }
-
-        .filelist-table {
-            flex: 1;
-            min-height: 0;
-        }
-
-        .filelist-table-header {
-            display: grid;
-            grid-template-columns: 1fr 160px 170px 200px 44px;
-            padding: 7px 28px;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            font-size: 11px; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.07em;
-            color: var(--text-muted);
-            background: var(--bg-main);
-            position: sticky; top: 0; z-index: 10;
-        }
-        .filelist-col-sortable {
-            display: flex; align-items: center; gap: 4px; cursor: pointer; user-select: none;
-            transition: color 0.15s;
-        }
-        .filelist-col-sortable:hover { color: var(--text-main); }
-        .filelist-col-sortable i { font-size: 10px; }
-
-        .filelist-group-label {
-            padding: 16px 28px 6px;
-            font-size: 11px; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.07em;
-            color: var(--text-muted);
-        }
-
-        .filelist-row {
-            display: grid;
-            grid-template-columns: 1fr 160px 170px 200px 44px;
-            padding: 10px 28px;
-            border-bottom: 1px solid var(--border);
-            align-items: center;
-            cursor: pointer;
-            transition: background 0.12s;
-        }
-        .filelist-row:hover { background: var(--bg-card); }
-
-        .filelist-name {
-            display: flex; align-items: center; gap: 10px;
-            min-width: 0;
-        }
-        .filelist-icon {
-            width: 28px; height: 28px; border-radius: 6px;
-            background: rgba(var(--aura-rgb), 0.08);
-            display: grid; place-items: center;
-            color: var(--aura-primary); font-size: 13px; flex-shrink: 0;
-        }
-        /* ADXS icon style */
-        .filelist-icon.adxs {
-            background: rgba(var(--aura-rgb), 0.1);
-            color: var(--aura-secondary);
-        }
-        .filelist-title { font-size: 13px; font-weight: 500; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-        .filelist-cell { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
-
-        .filelist-location { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
-        .filelist-location i { font-size: 12px; color: var(--text-muted); }
-
-        .filelist-menu-btn {
-            background: none; border: none; cursor: pointer; color: var(--text-muted);
-            width: 28px; height: 28px; border-radius: 6px;
-            display: grid; place-items: center; font-size: 13px;
-            opacity: 0; transition: opacity 0.12s, background 0.12s;
-        }
-        .filelist-row:hover .filelist-menu-btn { opacity: 1; }
-        .filelist-menu-btn:hover { background: var(--bg-main); color: var(--text-main); }
-
-        .filelist-empty { padding: 80px 28px; text-align: center; color: var(--text-muted); }
-        .filelist-empty i { font-size: 42px; margin-bottom: 14px; opacity: 0.25; display: block; }
-        .filelist-empty p { font-size: 14px; }
-
-        @media (max-width: 768px) {
-            #dashboard-sidebar { display: none; }
-            #desktop-announcement { display: none; }
-            .filelist-table-header,
-            .filelist-row { grid-template-columns: 1fr 44px; }
-            .filelist-col-visto, .filelist-col-creato, .filelist-col-loc,
-            .filelist-cell-visto, .filelist-cell-creato, .filelist-cell-loc { display: none; }
-        }
-
-        /* ── EDITOR LAYOUT ── */
-        #editor-view {
-            display: none;
-            height: calc(100vh - 58px);
-            flex-direction: row;
-            overflow: hidden;
-            position: relative;
-        }
-
-        /* ── EDITOR MAIN AREA ── */
-        #editor-main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            overflow-y: auto;
-            padding: 24px 20px;
-            background: var(--bg-main);
-            transition: var(--transition-slow);
-            min-width: 0;
-        }
-
-        /* ── TOOLBAR ── */
-        .toolbar {
-            display: flex;
-            gap: 6px;
-            background: var(--bg-card);
-            padding: 8px 12px;
-            border: 1px solid var(--border);
-            margin-bottom: 20px;
-            position: sticky; 
-            top: 10px;
-            z-index: 500;
-            box-shadow: var(--shadow-md);
-            align-items: center;
-            max-width: fit-content;
-            width: auto; 
-            height: auto;
-            min-height: 46px;
-            overflow: visible;
-            border-radius: 10px;
-        }
-        .toolbar::-webkit-scrollbar { display: none; }
-
-        .toolbar-divider { width: 1px; background: var(--border); height: 20px; margin: 0 3px; flex-shrink: 0; }
-        .toolbar button {
-            background: transparent; border: none; color: var(--text-secondary);
-            width: 30px; height: 30px;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; border-radius: var(--radius-sm); transition: var(--transition);
-            outline: none; font-size: 12px; flex-shrink: 0;
-        }
-        .toolbar button:hover { background: rgba(var(--aura-rgb), 0.1); color: var(--aura-primary); }
-        .toolbar button.danger:hover { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
-        .toolbar button.active-format { background: rgba(var(--aura-rgb), 0.12); color: var(--aura-primary); }
-
-        .toolbar button.nyra-btn {
-            width: 30px; height: 30px;
-            font-size: 12px;
-            background: rgba(var(--aura-rgb), 0.08);
-            color: var(--aura-primary);
-            border: 1px solid rgba(var(--aura-rgb), 0.2);
-            border-radius: var(--radius-sm);
-        }
-        .toolbar button.nyra-btn:hover {
-            background: var(--aura-gradient);
-            color: white;
-            border-color: transparent;
-            box-shadow: 0 4px 14px rgba(var(--aura-rgb), 0.35);
-        }
-        .toolbar button.nyra-btn.active {
-            background: var(--aura-gradient);
-            color: white;
-            border-color: transparent;
-            box-shadow: 0 4px 14px rgba(var(--aura-rgb), 0.35);
-        }
-
-        .toolbar select {
-            background: var(--bg-main); border: 1px solid var(--border);
-            color: var(--text-main); padding: 4px 6px;
-            cursor: pointer; border-radius: var(--radius-sm);
-            transition: var(--transition); outline: none;
-            font-size: 11px; font-family: 'Poppins', sans-serif;
-            flex-shrink: 0; height: 30px;
-        }
-        .toolbar select:focus { border-color: var(--border-focus); }
-        .toolbar input[type="number"] {
-            background: var(--bg-main); border: 1px solid var(--border);
-            color: var(--text-main); padding: 4px 4px;
-            border-radius: var(--radius-sm); transition: var(--transition);
-            outline: none; font-size: 11px; width: 46px; text-align: center;
-            flex-shrink: 0; height: 30px;
-        }
-        .toolbar input[type="number"]:focus { border-color: var(--border-focus); }
-
-        /* ── CANVAS ── */
-        .canvas {
-            width: 100%;
-            max-width: 850px;
-            background: var(--bg-card);
-            min-height: auto;
-            padding: 72px 96px;
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-lg);
-            margin-bottom: 80px;
-            animation: canvasFade 0.5s ease;
-            border: 1px solid var(--border);
-            position: relative;
-        }
-        #editor-textarea { display: none; width: 100%; min-height: 900px; height: auto; overflow: hidden; border: none; resize: none; outline: none; font-size: 15px; line-height: 1.9; color: var(--text-main); background: transparent; font-family: 'Courier Prime', monospace; padding: 0; white-space: pre-wrap; }
-        #visual-editor {
-            width: 100%;
-            min-height: 900px;
-            height: auto;
-            outline: none;
-            line-height: 1.85;
-            font-size: 16px;
-            color: var(--text-main);
-        }
-        #visual-editor:focus-visible { outline: none; }
-        /* ── IMAGES IN EDITOR ── */
-        .doc-image-wrapper {
-            display: block;
-            margin: 16px 0;
-            position: relative;
-            width: fit-content;
-            max-width: 100%;
-        }
-        .doc-image-wrapper.align-left  { margin-right: auto; margin-left: 0; }
-        .doc-image-wrapper.align-center { margin-left: auto; margin-right: auto; }
-        .doc-image-wrapper.align-right  { margin-left: auto; margin-right: 0; }
-
-        .doc-image-wrapper img {
-            display: block;
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: var(--shadow-md);
-            cursor: default;
-            transition: box-shadow 0.2s;
-        }
-        .doc-image-wrapper.selected img {
-            outline: 2px solid var(--aura-primary);
-            box-shadow: 0 0 0 4px rgba(var(--aura-rgb), 0.15), var(--shadow-md);
-        }
-
-        .img-toolbar {
-            display: none;
-            position: absolute;
-            top: -38px; left: 50%;
-            transform: translateX(-50%);
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 30px;
-            padding: 4px 6px;
-            gap: 2px;
-            align-items: center;
-            box-shadow: var(--shadow-lg);
-            z-index: 300;
-            white-space: nowrap;
-        }
-        .doc-image-wrapper.selected .img-toolbar { display: flex; }
-        .img-toolbar button {
-            background: none; border: none;
-            color: var(--text-secondary); cursor: pointer;
-            width: 28px; height: 28px;
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 11px; transition: var(--transition);
-        }
-        .img-toolbar button:hover { background: rgba(var(--aura-rgb), 0.1); color: var(--aura-primary); }
-        .img-toolbar button.active { background: rgba(var(--aura-rgb), 0.15); color: var(--aura-primary); }
-        .img-toolbar .img-tb-divider { width: 1px; height: 16px; background: var(--border); margin: 0 2px; }
-
-        .img-resize-handle {
-            display: none;
-            position: absolute;
-            bottom: -5px; right: -5px;
-            width: 14px; height: 14px;
-            background: var(--aura-primary);
-            border-radius: 3px;
-            cursor: se-resize;
-            touch-action: none;
-            z-index: 301;
-        }
-        .doc-image-wrapper.selected .img-resize-handle { display: block; }
-
-        /* ── NYRA PANEL ── */
-        #nyra-panel {
-            width: 0;
-            min-width: 0;
-            height: 100%;
-            background: var(--bg-card);
-            border-left: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            transition: width 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
-                        min-width 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-            flex-shrink: 0;
-            position: relative;
-        }
-        #nyra-panel.open {
-            width: var(--nyra-panel);
-            min-width: var(--nyra-panel);
-        }
-
-        .nyra-panel-head {
-            padding: 16px 18px 12px;
-            border-bottom: 1px solid var(--border);
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: var(--bg-card);
-        }
-        .nyra-panel-brand { display: flex; align-items: center; gap: 8px; }
-        .nyra-panel-icon {
-            width: 30px; height: 30px;
-            border-radius: 9px;
-            background: var(--aura-gradient);
-            display: grid; place-items: center;
-            font-size: 13px; color: #fff;
-            box-shadow: 0 4px 12px rgba(var(--aura-rgb), 0.3);
-            flex-shrink: 0;
-        }
-        .nyra-panel-title {
-            font-size: .9rem; font-weight: 700;
-            background: var(--aura-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .nyra-panel-close {
-            background: none; border: none;
-            color: var(--text-muted); cursor: pointer;
-            width: 28px; height: 28px;
-            border-radius: var(--radius-sm);
-            display: grid; place-items: center;
-            transition: var(--transition); font-size: 13px;
-        }
-        .nyra-panel-close:hover { background: var(--bg-main); color: var(--text-main); }
-
-        .nyra-quick-actions {
-            padding: 12px 14px;
-            border-bottom: 1px solid var(--border);
-            flex-shrink: 0;
-        }
-        .nyra-quick-label {
-            font-size: 10px; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.08em;
-            color: var(--text-muted); margin-bottom: 8px;
-        }
-        .nyra-quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-        .nyra-quick-btn {
-            display: flex; align-items: center; gap: 6px;
-            padding: 9px 10px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border);
-            background: var(--bg-main);
-            color: var(--text-secondary);
-            font-family: 'Poppins', sans-serif;
-            font-size: 11px; font-weight: 600;
-            cursor: pointer; transition: var(--transition);
-            text-align: left; line-height: 1.3;
-        }
-        .nyra-quick-btn i { font-size: 12px; color: var(--aura-primary); flex-shrink: 0; }
-        .nyra-quick-btn:hover {
-            background: rgba(var(--aura-rgb), 0.06);
-            border-color: rgba(var(--aura-rgb), 0.25);
-            color: var(--text-main);
-        }
-        .nyra-quick-btn:active { transform: scale(0.97); }
-
-        #nyra-chat-messages {
-            flex: 1; overflow-y: auto; padding: 12px 14px;
-            display: flex; flex-direction: column; gap: 10px;
-            scroll-behavior: smooth;
-        }
-        #nyra-chat-messages::-webkit-scrollbar { width: 4px; }
-        #nyra-chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
-
-        .nyra-msg-block { display: flex; flex-direction: column; gap: 4px; }
-        .nyra-msg-block.user { align-items: flex-end; }
-        .nyra-msg-block.bot  { align-items: flex-start; }
-
-        .nyra-msg-label {
-            font-size: 10px; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.06em;
-            color: var(--text-muted); padding: 0 4px;
-        }
-        .nyra-msg-block.user .nyra-msg-label { color: var(--aura-primary); }
-
-        .nyra-msg {
-            padding: 10px 13px; border-radius: 14px;
-            font-size: 12.5px; font-weight: 400;
-            line-height: 1.6; word-break: break-word;
-            max-width: 90%; animation: nyraIn 0.25s ease both;
-        }
-        @keyframes nyraIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
-
-        .nyra-msg.user {
-            background: rgba(var(--aura-rgb), 0.1);
-            border: 1px solid rgba(var(--aura-rgb), 0.18);
-            border-bottom-right-radius: 4px; color: var(--text-main);
-        }
-        .nyra-msg.bot {
-            background: var(--bg-main); border: 1px solid var(--border);
-            border-bottom-left-radius: 4px; color: var(--text-main);
-        }
-        .nyra-msg.bot p { margin-bottom: 6px; }
-        .nyra-msg.bot p:last-child { margin-bottom: 0; }
-        .nyra-msg.bot strong { font-weight: 700; }
-        .nyra-msg.bot em { font-style: italic; }
-        .nyra-msg.bot code { font-family: 'Courier Prime', monospace; font-size: 0.85em; background: rgba(var(--aura-rgb), 0.07); padding: 1px 5px; border-radius: 3px; color: var(--aura-primary); }
-
-        .nyra-apply-btn {
-            display: inline-flex; align-items: center; gap: 5px;
-            margin-top: 8px; padding: 6px 12px; border-radius: 50px;
-            background: var(--aura-gradient); color: #fff;
-            border: none; cursor: pointer;
-            font-family: 'Poppins', sans-serif;
-            font-size: 11px; font-weight: 600;
-            transition: var(--transition);
-            box-shadow: 0 3px 10px rgba(var(--aura-rgb), 0.25);
-        }
-        .nyra-apply-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(var(--aura-rgb), 0.35); }
-        .nyra-apply-btn:active { transform: scale(0.96); }
-        .nyra-apply-btn i { font-size: 10px; }
-
-        .nyra-typing {
-            display: flex; align-items: center; gap: 4px;
-            padding: 10px 13px;
-            background: var(--bg-main); border: 1px solid var(--border);
-            border-radius: 14px; border-bottom-left-radius: 4px;
-            width: fit-content;
-        }
-        .nyra-typing span {
-            width: 6px; height: 6px; border-radius: 50%;
-            background: var(--aura-primary); opacity: 0.4;
-            animation: nyraDot 1.2s infinite;
-        }
-        .nyra-typing span:nth-child(2) { animation-delay: 0.2s; }
-        .nyra-typing span:nth-child(3) { animation-delay: 0.4s; }
-        @keyframes nyraDot { 0%,60%,100%{ opacity:0.2; transform:scale(0.8); } 30%{ opacity:1; transform:scale(1.1); } }
-
-        .nyra-input-area {
-            padding: 12px 14px; border-top: 1px solid var(--border);
-            flex-shrink: 0; background: var(--bg-card);
-        }
-        .nyra-input-row {
-            display: flex; align-items: flex-end; gap: 7px;
-            background: var(--bg-main); border: 1px solid var(--border);
-            border-radius: 16px; padding: 6px 6px 6px 12px;
-            transition: var(--transition);
-        }
-        .nyra-input-row:focus-within { border-color: rgba(var(--aura-rgb), 0.4); background: var(--bg-card); }
-        #nyra-input {
-            flex: 1; background: none; border: none;
-            color: var(--text-main); font-family: 'Poppins', sans-serif;
-            font-size: 12.5px; font-weight: 400;
-            outline: none; resize: none;
-            max-height: 100px; min-height: 20px;
-            line-height: 1.5; padding: 4px 0; overflow-y: auto;
-        }
-        #nyra-input::-webkit-scrollbar { display: none; }
-        #nyra-input::placeholder { color: var(--text-muted); }
-        #nyra-send-btn {
-            width: 32px; height: 32px; border-radius: 50%;
-            background: var(--aura-gradient); color: #fff;
-            border: none; cursor: pointer;
-            display: grid; place-items: center;
-            flex-shrink: 0; font-size: 12px;
-            transition: var(--transition);
-            box-shadow: 0 3px 10px rgba(var(--aura-rgb), 0.3);
-        }
-        #nyra-send-btn:hover { transform: scale(1.08); }
-        #nyra-send-btn:active { transform: scale(0.92); }
-        #nyra-send-btn:disabled { background: var(--border); box-shadow: none; opacity: 0.5; cursor: not-allowed; }
-
-        .nyra-context-badge {
-            display: flex; align-items: center; gap: 5px;
-            font-size: 10px; color: var(--aura-primary);
-            font-weight: 600; padding: 4px 8px;
-            background: rgba(var(--aura-rgb), 0.07);
-            border-radius: 20px; border: 1px solid rgba(var(--aura-rgb), 0.15);
-            margin-bottom: 7px; width: fit-content;
-        }
-        .nyra-context-badge i { font-size: 9px; }
-
-        .nyra-request-controls { display: flex; gap: 8px; margin-bottom: 8px; }
-        .nyra-request-control { min-width: 0; flex: 1; display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 10px; }
-        .nyra-request-control span { white-space: nowrap; }
-        .nyra-request-control select { width: 100%; min-width: 0; height: 32px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-main); color: var(--text-main); font-size: 11px; }
-        #nyra-context-summary { margin-bottom: 8px; color: var(--text-muted); font-size: 10px; line-height: 1.4; }
-        #nyra-context-preview { display: none; width: 100%; min-height: 64px; max-height: 150px; margin-bottom: 8px; padding: 8px 10px; resize: vertical; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-main); color: var(--text-main); font: 11px/1.5 'Courier Prime', monospace; }
-        #nyra-context-preview:focus { outline: 2px solid var(--aura-primary); outline-offset: 1px; }
-        .nyra-session-note { margin-top: 7px; color: var(--text-muted); font-size: 10px; }
-        #nyra-cancel-btn { display: none; align-items: center; gap: 6px; padding: 0 10px; min-height: 32px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card); color: var(--text-secondary); cursor: pointer; font-size: 11px; white-space: nowrap; }
-        #nyra-cancel-btn:hover { color: #b3261e; border-color: #b3261e; }
-        .nyra-retry-btn, .nyra-restore-btn, .nyra-preview-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin-top: 8px; padding: 0 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card); color: var(--aura-primary); cursor: pointer; font-size: 11px; font-weight: 600; }
-        .nyra-retry-btn:hover, .nyra-restore-btn:hover, .nyra-preview-btn:hover { background: var(--bg-hover); }
-        #nyra-preview-modal { display: none; position: fixed; inset: 0; z-index: 6000; align-items: center; justify-content: center; padding: 18px; background: rgba(32,33,36,.48); backdrop-filter: blur(3px); }
-        .nyra-preview-dialog { display: flex; flex-direction: column; width: min(760px, 100%); max-height: min(88vh, 820px); background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-xl); overflow: hidden; }
-        .nyra-preview-head, .nyra-preview-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; }
-        .nyra-preview-head { border-bottom: 1px solid var(--border); }
-        .nyra-preview-head h3 { font-size: 16px; font-weight: 600; }
-        .nyra-preview-head p { margin-top: 3px; color: var(--text-secondary); font-size: 12px; }
-        .nyra-preview-close { width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--text-secondary); cursor: pointer; }
-        .nyra-preview-close:hover { background: var(--bg-hover); }
-        #nyra-diff-list { overflow: auto; padding: 12px 18px; }
-        .nyra-diff-change { margin: 8px 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-        .nyra-diff-toggle { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: var(--bg-main); font-size: 12px; font-weight: 500; cursor: pointer; }
-        .nyra-diff-toggle input { accent-color: var(--aura-primary); }
-        .nyra-diff-sides { display: grid; grid-template-columns: 1fr 1fr; }
-        .nyra-diff-side { min-width: 0; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.6 'Courier Prime', monospace; }
-        .nyra-diff-side + .nyra-diff-side { border-left: 1px solid var(--border); }
-        .nyra-diff-side.old { background: rgba(179,38,30,.06); }
-        .nyra-diff-side.new { background: rgba(24,128,56,.07); }
-        .nyra-preview-actions { justify-content: flex-end; border-top: 1px solid var(--border); }
-        .nyra-preview-actions button { min-height: 38px; padding: 0 15px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card); color: var(--text-main); cursor: pointer; font-size: 12px; font-weight: 600; }
-        .nyra-preview-actions .nyra-preview-apply { border-color: transparent; background: var(--aura-primary); color: #fff; }
-        .nyra-preview-actions .nyra-preview-apply:hover { background: var(--aura-primary-dark); }
-        .nyra-preview-actions .nyra-preview-apply:disabled { opacity: .45; cursor: not-allowed; }
-        @media (max-width: 520px) {
-            .nyra-request-controls { flex-direction: column; }
-            .nyra-request-control { justify-content: space-between; }
-            .nyra-request-control select { width: 62%; }
-            #nyra-preview-modal { padding: 8px; }
-            .nyra-preview-dialog { max-height: 94vh; border-radius: 12px; }
-            .nyra-preview-head, .nyra-preview-actions { padding: 12px; }
-            #nyra-diff-list { padding: 8px; }
-            .nyra-diff-sides { grid-template-columns: 1fr; }
-            .nyra-diff-side + .nyra-diff-side { border-left: 0; border-top: 1px solid var(--border); }
-        }
-
-        /* ── COLLAB MODAL ── */
-        #collab-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.45); z-index: 3000; justify-content: center; align-items: center; backdrop-filter: blur(6px); animation: fadeIn 0.2s ease; }
-        .modal-box { background: var(--bg-card); padding: 28px; border-radius: var(--radius-xl); width: 90%; max-width: 400px; box-shadow: var(--shadow-xl); max-height: 90vh; overflow-y: auto; border: 1px solid var(--border); animation: modalSlide 0.3s ease; }
-        .modal-box h3 { font-size: 17px; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
-        .modal-box h3::before { content: ''; width: 4px; height: 18px; background: var(--aura-gradient); border-radius: 2px; display: inline-block; }
-        .search-results { background: var(--bg-main); border-radius: var(--radius-sm); margin-top: 5px; max-height: 160px; overflow-y: auto; border: 1px solid var(--border); display: none; box-shadow: var(--shadow-md); }
-        .search-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid var(--border); font-size: 13px; transition: var(--transition); }
-        .search-item:last-child { border-bottom: none; }
-        .search-item:hover { background: rgba(var(--aura-rgb), 0.06); }
-        .collab-list { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px; }
-        .collab-user { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-main); }
-        .public-link-box { margin-top: 20px; padding: 16px; background: rgba(var(--aura-rgb), 0.04); border-radius: var(--radius-md); border: 1px dashed rgba(var(--aura-rgb), 0.3); }
-        .modal-input { width: 100%; padding: 11px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); outline: none; background: var(--bg-main); color: var(--text-main); font-size: 13px; font-family: 'Poppins', sans-serif; transition: var(--transition); }
-        .modal-input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(var(--aura-rgb), 0.1); }
-        .modal-btn-close { width: 100%; margin-top: 16px; padding: 11px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-main); color: var(--text-main); font-weight: 600; cursor: pointer; transition: var(--transition); font-family: 'Poppins', sans-serif; font-size: 13px; }
-        .modal-btn-close:hover { border-color: var(--border-focus); }
-
-        /* ── FOLDER MODAL ── */
-        #folder-modal {
-            display: none; position: fixed; inset: 0;
-            background: rgba(0,0,0,0.45); z-index: 3500;
-            justify-content: center; align-items: center;
-            backdrop-filter: blur(6px); animation: fadeIn 0.2s ease;
-        }
-        .folder-modal-box {
-            background: var(--bg-card); padding: 28px;
-            border-radius: var(--radius-xl); width: 90%; max-width: 360px;
-            box-shadow: var(--shadow-xl); border: 1px solid var(--border);
-            animation: modalSlide 0.3s ease;
-        }
-        .folder-modal-box h3 {
-            font-size: 17px; font-weight: 600; margin-bottom: 20px;
-            display: flex; align-items: center; gap: 8px;
-        }
-        .folder-modal-box h3::before {
-            content: ''; width: 4px; height: 18px;
-            background: var(--aura-gradient); border-radius: 2px; display: inline-block;
-        }
-        .folder-color-picker {
-            display: flex; flex-wrap: wrap; gap: 8px;
-            margin: 12px 0 20px;
-        }
-        .folder-color-swatch {
-            width: 28px; height: 28px; border-radius: 50%;
-            cursor: pointer; border: 2px solid transparent;
-            transition: var(--transition); flex-shrink: 0;
-        }
-        .folder-color-swatch:hover { transform: scale(1.15); }
-        .folder-color-swatch.selected { border-color: var(--text-main); transform: scale(1.1); }
-        .folder-modal-actions { display: flex; gap: 8px; margin-top: 4px; }
-        .folder-modal-actions button {
-            flex: 1; padding: 11px; border-radius: var(--radius-sm);
-            font-size: 13px; font-weight: 600; cursor: pointer;
-            font-family: 'Poppins', sans-serif; transition: var(--transition); border: none;
-        }
-        .btn-folder-cancel { background: var(--bg-main); color: var(--text-secondary); border: 1px solid var(--border) !important; }
-        .btn-folder-cancel:hover { border-color: var(--border-focus) !important; }
-        .btn-folder-save { background: var(--aura-gradient); color: white; box-shadow: 0 3px 10px rgba(var(--aura-rgb), 0.25); }
-        .btn-folder-save:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(var(--aura-rgb), 0.35); }
-
-        /* Folder context menu */
-        .folder-ctx-menu {
-            position: fixed; z-index: 9999;
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius-md); padding: 6px;
-            box-shadow: var(--shadow-xl); min-width: 160px;
-            animation: dropdownFade 0.15s ease;
-        }
-        .folder-ctx-item {
-            display: flex; align-items: center; gap: 9px;
-            padding: 9px 12px; border-radius: var(--radius-sm);
-            font-size: 13px; font-weight: 500; cursor: pointer;
-            transition: var(--transition); color: var(--text-main);
-        }
-        .folder-ctx-item:hover { background: var(--bg-main); }
-        .folder-ctx-item.danger { color: #ef4444; }
-        .folder-ctx-item.danger:hover { background: rgba(239,68,68,0.06); }
-        .folder-ctx-item i { width: 14px; text-align: center; font-size: 12px; color: var(--text-secondary); }
-        .folder-ctx-item.danger i { color: #ef4444; }
-
-        /* ── IMAGE INSERT MODAL ── */
-        #image-modal {
-            display: none; position: fixed; inset: 0;
-            background: rgba(0,0,0,0.45); z-index: 4500;
-            justify-content: center; align-items: center;
-            backdrop-filter: blur(6px); animation: fadeIn 0.2s ease;
-        }
-        .image-modal-box {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius-xl); padding: 24px;
-            width: 90%; max-width: 420px;
-            box-shadow: var(--shadow-xl); animation: modalSlide 0.3s ease;
-        }
-        .image-modal-box h3 { font-size: 16px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
-        .image-modal-box h3::before { content: ''; width: 4px; height: 18px; background: var(--aura-gradient); border-radius: 2px; display: inline-block; }
-        .image-tabs { display: flex; gap: 4px; margin-bottom: 16px; background: var(--bg-main); padding: 3px; border-radius: 10px; border: 1px solid var(--border); }
-        .image-tab {
-            flex: 1; padding: 6px 8px; border-radius: 8px;
-            font-size: 11px; font-weight: 600; cursor: pointer; border: none;
-            background: transparent; color: var(--text-secondary);
-            transition: var(--transition); font-family: 'Poppins', sans-serif;
-        }
-        .image-tab.active { background: var(--aura-gradient); color: white; box-shadow: 0 2px 8px rgba(var(--aura-rgb), 0.3); }
-        .image-tab-content { display: none; }
-        .image-tab-content.active { display: block; }
-        .image-modal-input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-main); color: var(--text-main); font-size: 13px; outline: none; font-family: 'Poppins', sans-serif; transition: var(--transition); }
-        .image-modal-input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(var(--aura-rgb), 0.08); }
-        .image-modal-preview { margin-top: 10px; border-radius: var(--radius-sm); overflow: hidden; max-height: 140px; background: var(--bg-main); border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; min-height: 80px; }
-        .image-modal-preview img { max-width: 100%; max-height: 140px; object-fit: contain; }
-        .image-modal-preview span { font-size: 12px; color: var(--text-muted); }
-        .gdrive-hint { font-size: 11px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
-        .image-modal-actions { display: flex; gap: 8px; margin-top: 16px; }
-        .image-modal-actions button { flex: 1; padding: 10px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; transition: var(--transition); border: none; }
-        .btn-img-cancel { background: var(--bg-main); color: var(--text-secondary); border: 1px solid var(--border) !important; }
-        .btn-img-cancel:hover { border-color: var(--border-focus) !important; }
-        .btn-img-insert { background: var(--aura-gradient); color: white; box-shadow: 0 3px 10px rgba(var(--aura-rgb), 0.25); }
-        .btn-img-insert:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(var(--aura-rgb), 0.35); }
-
-        /* ── EXPORT SHEET ── */
-        #export-sheet {
-            display: none; position: fixed; inset: 0;
-            background: rgba(0,0,0,0.5); z-index: 4000;
-            justify-content: center; align-items: flex-end;
-            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-            animation: fadeIn 0.2s ease;
-        }
-        .export-box {
-            background: var(--bg-card);
-            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-            width: 100%; max-width: 480px;
-            padding: 0 20px 40px;
-            box-shadow: var(--shadow-xl);
-            border: 1px solid var(--border); border-bottom: none;
-            animation: sheetSlide 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
-            margin: 0 auto;
-        }
-        .export-handle { width: 40px; height: 4px; background: var(--border); border-radius: 2px; margin: 14px auto 0; }
-        .export-box h3 { font-size: 16px; font-weight: 600; margin: 20px 0 4px; display: flex; align-items: center; gap: 8px; }
-        .export-box h3::before { content: ''; width: 4px; height: 18px; background: var(--aura-gradient); border-radius: 2px; display: inline-block; }
-        .export-subtitle { font-size: 12px; color: var(--text-muted); margin-bottom: 20px; }
-        .export-options { display: flex; flex-direction: column; gap: 10px; }
-        .export-option {
-            display: flex; align-items: center; gap: 14px;
-            padding: 15px 16px; border-radius: var(--radius-md);
-            border: 1.5px solid var(--border); background: var(--bg-main);
-            cursor: pointer; transition: var(--transition);
-            -webkit-tap-highlight-color: transparent;
-            position: relative; overflow: hidden;
-        }
-        .export-option:active { transform: scale(0.98); border-color: var(--aura-primary); }
-        @media (hover: hover) { .export-option:hover { border-color: rgba(var(--aura-rgb), 0.4); background: rgba(var(--aura-rgb), 0.04); } }
-        .export-option.busy { pointer-events: none; opacity: 0.7; }
-        .export-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 12px; font-weight: 800; letter-spacing: -0.5px; flex-shrink: 0; }
-        .export-icon.md   { background: rgba(99,102,241,0.1);  color: #6366f1; }
-        .export-icon.docx { background: rgba(37,99,235,0.1);   color: #2563eb; }
-        .export-icon.pdf  { background: rgba(239,68,68,0.1);   color: #ef4444; }
-        /* New Aura formats */
-        .export-icon.adxe { background: rgba(var(--aura-rgb), 0.1);   color: var(--aura-primary); }
-        .export-icon.adxs { background: rgba(var(--aura-rgb), 0.1);  color: var(--aura-secondary); }
-        .export-info { flex: 1; min-width: 0; }
-        .export-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
-        .export-desc { font-size: 11px; color: var(--text-muted); }
-        .export-caret { color: var(--text-muted); font-size: 11px; flex-shrink: 0; transition: var(--transition); }
-        .export-option:active .export-caret { color: var(--aura-primary); transform: translateX(3px); }
-        .export-spinner { width: 16px; height: 16px; border: 2px solid rgba(var(--aura-rgb), 0.25); border-top-color: var(--aura-primary); border-radius: 50%; flex-shrink: 0; animation: exportSpin 0.7s linear infinite; }
-        @keyframes exportSpin { to { transform: rotate(360deg); } }
-        .export-section-label {
-            font-size: 10px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.08em; color: var(--text-muted);
-            margin: 16px 0 8px; padding: 0 2px;
-        }
-        .export-toast {
-            position: fixed; bottom: 90px; left: 50%;
-            transform: translateX(-50%);
-            background: #1a1b1e; color: #fff;
-            padding: 11px 20px; border-radius: 50px;
-            font-size: 13px; font-weight: 500;
-            box-shadow: var(--shadow-xl); z-index: 9999;
-            white-space: nowrap; pointer-events: none;
-            animation: toastPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-        }
-        @keyframes toastPop {
-            from { opacity:0; transform: translateX(-50%) scale(0.85) translateY(6px); }
-            to   { opacity:1; transform: translateX(-50%) scale(1) translateY(0); }
-        }
-        @media (min-width: 640px) {
-            #export-sheet { align-items: center; }
-            .export-box { border-radius: var(--radius-xl); border: 1px solid var(--border); max-width: 400px; animation: modalSlide 0.3s ease; padding: 0 24px 28px; }
-            .export-handle { display: none; }
-        }
-
-        /* ── SAVE ADX MODAL ── */
-        #save-adx-modal {
-            display: none; position: fixed; inset: 0;
-            background: rgba(0,0,0,0.5); z-index: 5000;
-            justify-content: center; align-items: center;
-            backdrop-filter: blur(8px); animation: fadeIn 0.2s ease;
-        }
-        .save-adx-box {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius-xl); padding: 28px;
-            width: 90%; max-width: 400px;
-            box-shadow: var(--shadow-xl); animation: modalSlide 0.3s ease;
-        }
-        .save-adx-box h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-        .save-adx-box h3::before { content: ''; width: 4px; height: 18px; background: var(--aura-gradient); border-radius: 2px; display: inline-block; }
-        .save-adx-format-badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 4px 10px; border-radius: 20px;
-            font-size: 11px; font-weight: 700;
-            margin-bottom: 16px;
-        }
-        .save-adx-format-badge.adxe { background: rgba(var(--aura-rgb), 0.1); color: var(--aura-primary); }
-        .save-adx-format-badge.adxs { background: rgba(var(--aura-rgb), 0.1); color: var(--aura-secondary); }
-        .save-adx-info {
-            font-size: 12px; color: var(--text-secondary);
-            background: var(--bg-main); border-radius: var(--radius-sm);
-            padding: 12px 14px; margin-bottom: 20px;
-            border: 1px solid var(--border); line-height: 1.6;
-        }
-        .save-adx-info i { color: var(--aura-primary); margin-right: 4px; }
-        .save-adx-actions { display: flex; gap: 8px; }
-        .save-adx-actions button { flex: 1; padding: 11px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; transition: var(--transition); border: none; }
-        .btn-adx-skip { background: var(--bg-main); color: var(--text-secondary); border: 1px solid var(--border) !important; }
-        .btn-adx-skip:hover { border-color: var(--border-focus) !important; }
-        .btn-adx-save { background: var(--aura-gradient); color: white; box-shadow: 0 3px 10px rgba(var(--aura-rgb), 0.25); }
-        .btn-adx-save:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(var(--aura-rgb), 0.35); }
-
-        /* ── TUTORIAL OVERLAY ── */
-        #tutorial-overlay {
-            display: none; position: fixed; inset: 0;
-            background: rgba(0,0,0,0.6); z-index: 9000;
-            justify-content: center; align-items: center;
-            backdrop-filter: blur(10px); animation: fadeIn 0.3s ease;
-        }
-        .tutorial-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-xl);
-            width: 90%; max-width: 480px;
-            box-shadow: var(--shadow-xl);
-            animation: modalSlide 0.35s ease;
-            overflow: hidden;
-        }
-        .tutorial-header {
-            padding: 28px 28px 0;
-            position: relative;
-        }
-        .tutorial-icon {
-            width: 52px; height: 52px; border-radius: 16px;
-            background: var(--aura-gradient);
-            display: grid; place-items: center;
-            font-size: 22px; color: #fff;
-            box-shadow: 0 6px 20px rgba(var(--aura-rgb), 0.35);
-            margin-bottom: 16px;
-        }
-        .tutorial-step-label {
-            font-size: 10px; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.1em;
-            color: var(--aura-primary); margin-bottom: 6px;
-        }
-        .tutorial-title {
-            font-size: 20px; font-weight: 700;
-            color: var(--text-main); margin-bottom: 8px;
-            line-height: 1.3;
-        }
-        .tutorial-body {
-            padding: 0 28px 24px;
-        }
-        .tutorial-desc {
-            font-size: 13px; color: var(--text-secondary);
-            line-height: 1.7; margin-bottom: 20px;
-        }
-        .tutorial-features {
-            display: flex; flex-direction: column; gap: 10px;
-            margin-bottom: 24px;
-        }
-        .tutorial-feature {
-            display: flex; align-items: center; gap: 12px;
-            padding: 10px 12px;
-            background: var(--bg-main); border-radius: var(--radius-sm);
-            border: 1px solid var(--border);
-        }
-        .tutorial-feature-icon {
-            width: 32px; height: 32px; border-radius: 9px;
-            background: rgba(var(--aura-rgb), 0.1);
-            display: grid; place-items: center;
-            color: var(--aura-primary); font-size: 13px; flex-shrink: 0;
-        }
-        .tutorial-feature-text { flex: 1; }
-        .tutorial-feature-text strong { font-size: 13px; font-weight: 600; display: block; margin-bottom: 2px; }
-        .tutorial-feature-text span { font-size: 11px; color: var(--text-muted); }
-        /* Progress dots */
-        .tutorial-progress {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 16px 28px;
-            border-top: 1px solid var(--border);
-            background: var(--bg-main);
-        }
-        .tutorial-dots { display: flex; gap: 6px; }
-        .tutorial-dot {
-            width: 7px; height: 7px; border-radius: 50%;
-            background: var(--border); transition: var(--transition);
-        }
-        .tutorial-dot.active { background: var(--aura-primary); width: 20px; border-radius: 4px; }
-        .tutorial-dot.done { background: rgba(var(--aura-rgb), 0.35); }
-        .tutorial-nav { display: flex; gap: 8px; align-items: center; }
-        .btn-tut-skip {
-            background: none; border: none; cursor: pointer;
-            font-size: 12px; font-weight: 500; color: var(--text-muted);
-            font-family: 'Poppins', sans-serif; padding: 4px 8px;
-            border-radius: var(--radius-sm); transition: var(--transition);
-        }
-        .btn-tut-skip:hover { color: var(--text-main); background: var(--bg-card); }
-        .btn-tut-next {
-            background: var(--aura-gradient); color: white; border: none;
-            padding: 9px 20px; border-radius: 50px;
-            font-size: 13px; font-weight: 600; cursor: pointer;
-            font-family: 'Poppins', sans-serif; transition: var(--transition);
-            box-shadow: 0 4px 14px rgba(var(--aura-rgb), 0.3);
-            display: flex; align-items: center; gap: 7px;
-        }
-        .btn-tut-next:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(var(--aura-rgb), 0.4); }
-        .btn-tut-next i { font-size: 11px; }
-
-        /* ── VIEW-ONLY BANNER ── */
-        #readonly-banner {
-            display: none;
-            padding: 8px 20px;
-            background: linear-gradient(135deg, rgba(var(--aura-rgb), 0.08) 0%, rgba(var(--aura-rgb), 0.08) 100%);
-            border-bottom: 1px solid rgba(var(--aura-rgb), 0.2);
-            font-size: 12px; font-weight: 600; color: var(--aura-secondary);
-            text-align: center; gap: 8px; align-items: center; justify-content: center;
-            flex-shrink: 0;
-        }
-        #readonly-banner i { font-size: 11px; }
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes slideIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
-        @keyframes slideDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes canvasFade { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes dropdownFade { from { opacity: 0; transform: translateY(-8px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        @keyframes modalSlide { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        @keyframes sheetSlide { from { transform: translateY(100%); } to { transform: translateY(0); } }
-
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
-
-        input[type="checkbox"] { appearance: none; width: 36px; height: 20px; border-radius: 10px; background: var(--border); cursor: pointer; transition: var(--transition); position: relative; }
-        input[type="checkbox"]::after { content: ''; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: white; transition: var(--transition); }
-        input[type="checkbox"]:checked { background: var(--aura-gradient); }
-        input[type="checkbox"]:checked::after { transform: translateX(16px); }
-
-        @media (max-width: 768px) {
-            :root { --nyra-panel: 100vw; }
-            #nyra-panel { position: absolute; right: 0; top: 0; height: 100%; }
-            #nyra-panel.open { z-index: 200; box-shadow: var(--shadow-xl); }
-            .filelist-table-header,
-            .filelist-row { grid-template-columns: 1fr 44px; }
-            .filelist-col-visto, .filelist-col-creato, .filelist-col-loc,
-            .filelist-cell-visto, .filelist-cell-creato, .filelist-cell-loc { display: none; }
-            #dashboard-sidebar {
-                display: flex;
-                position: fixed; inset: 58px auto 0 0;
-                width: min(300px, calc(100vw - 48px)); min-width: 0;
-                height: auto; z-index: 1500;
-                transform: translateX(-105%);
-                visibility: hidden;
-                transition: transform 0.25s ease, visibility 0s linear 0.25s;
-                box-shadow: var(--shadow-xl);
-            }
-            body.mobile-sidebar-open #dashboard-sidebar {
-                transform: translateX(0); visibility: visible;
-                transition: transform 0.25s ease, visibility 0s;
-            }
-            #sidebar-backdrop {
-                position: fixed; inset: 58px 0 0; z-index: 1400;
-                background: rgba(12, 12, 16, 0.42);
-            }
-            body.mobile-sidebar-open #sidebar-backdrop { display: block; }
-            .sidebar-mobile-close {
-                display: grid; place-items: center; align-self: flex-end;
-                width: 34px; height: 34px; margin: 0 2px 8px 0;
-                border: 1px solid var(--border); border-radius: var(--radius-sm);
-                background: var(--bg-main); color: var(--text-secondary); cursor: pointer;
-            }
-            #mobile-nav-toggle { display: inline-grid; }
-            .mobile-new-doc { display: inline-flex; }
-            .filelist-header { padding: 14px 16px 10px; flex-wrap: wrap; }
-            .filelist-header h2 { flex: 1; min-width: 0; font-size: 17px; }
-            .filelist-header-actions { width: 100%; }
-            .btn-import-adx, .mobile-new-doc { flex: 1; min-height: 42px; border-radius: var(--radius-sm); }
-            .filelist-table-header, .filelist-row { padding-left: 16px; padding-right: 12px; }
-            .filelist-group-label { padding-left: 16px; }
-            .filelist-menu-btn { opacity: 1; width: 38px; height: 38px; }
-            #editor-view { height: calc(100vh - 58px); height: calc(100dvh - 58px); flex-direction: column; }
-            .brand-group { gap: 8px; min-width: 0; flex: 1; }
-            body > header { padding: 0 12px; }
-            #doc-title-container { min-width: 0; flex: 1; gap: 0; }
-            #doc-title-input { min-width: 0; max-width: none; flex: 1; font-size: 13px; }
-            #doc-title-container .mode-switch, #doc-title-container #save-status { display: none !important; }
-            .toolbar-mode-row {
-                display: flex; align-items: center; justify-content: space-between;
-                gap: 12px; padding: 8px 12px; flex: 0 0 auto;
-                background: var(--bg-card); border-bottom: 1px solid var(--border);
-            }
-            .toolbar-mode-row .mode-switch { display: flex; margin: 0; }
-            #save-status-mobile {
-                display: none; align-items: center; gap: 5px;
-                padding: 4px 8px; border: 1px solid var(--border);
-                border-radius: var(--radius-sm); background: var(--bg-main);
-                color: var(--text-muted); font-size: 10px; white-space: nowrap;
-            }
-            #save-status-mobile.saving { color: var(--aura-primary); }
-            #save-status-mobile.saved { color: #22c55e; }
-            #save-status-mobile.error { color: #ef4444; cursor: pointer; }
-            #editor-main { align-items: stretch; min-height: 0; padding: 10px 10px 20px; }
-            .toolbar {
-                position: sticky; top: 0; width: 100%; max-width: 100%;
-                justify-content: flex-start; overflow-x: auto; overflow-y: hidden;
-                -webkit-overflow-scrolling: touch; touch-action: pan-x;
-                margin-bottom: 12px; padding: 6px; border-radius: var(--radius-sm);
-            }
-            .canvas { max-width: 100%; padding: 36px 24px; margin-bottom: 24px; border-radius: var(--radius-sm); }
-            #visual-editor, #editor-textarea { min-height: calc(100dvh - 230px); }
-        }
-        @media (max-width: 600px) {
-            .canvas { padding: 30px 18px; }
-            .toolbar { gap: 4px; }
-            #filelist-title { font-size: 16px; }
-            #desktop-announcement { padding: 6px 12px; }
-            .desktop-announcement-message { align-items: flex-start; }
-        }
-        @media (max-width: 380px) {
-            .btn-import-adx span { display: none; }
-            .btn-import-adx { flex: 0 0 48px; padding: 8px; }
-            .mobile-new-doc { flex: 1; }
-            .mode-btn { padding: 4px 10px; }
-        }
-    </style>
-    <link rel="stylesheet" href="aura-material.css">
+    <link rel="stylesheet" href="aura-material.css?v=m3e1">
+    <link rel="stylesheet" href="aura-dashboard.css?v=m3e1">
 </head>
 <body>
 
 <header>
-    <div class="brand-group">
-        <div id="close-editor" onclick="closeEditor()">
-            <i class="fas fa-arrow-left"></i>
-        </div>
-        <img src="images/auradocs.svg" alt="Aura" class="brand-logo" onclick="closeEditor()">
-        <span class="app-wordmark">Aura Docs</span>
-        <div id="doc-title-container">
-            <input type="text" id="doc-title-input" value="Senza titolo">
-            <div class="mode-switch">
-                <button id="btn-visual" class="mode-btn active" onclick="setMode('visual')">Visuale</button>
-                <button id="btn-literal" class="mode-btn" onclick="setMode('literal')">Letterale</button>
-            </div>
-            <div id="save-status"><i class="fas fa-circle" style="font-size:6px;"></i> <span id="save-text">Salvato</span></div>
-        </div>
+    <button class="icon-btn" id="close-editor" onclick="closeEditor()" title="Torna ai documenti" aria-label="Torna ai documenti"><i class="icon" data-icon="arrow_back"></i></button>
+    <img src="images/auradocs.svg" alt="" class="brand-logo">
+    <input type="text" id="doc-title-input" value="Senza titolo" aria-label="Titolo del documento">
+    <div id="save-status" class="save-status"><i class="icon" data-icon="cloud_done"></i> <span id="save-text">Salvato</span></div>
+    <div class="header-spacer"></div>
+    <div class="mode-switch button-group">
+        <button id="btn-visual" class="mode-btn active" onclick="setMode('visual')">Visuale</button>
+        <button id="btn-literal" class="mode-btn" onclick="setMode('literal')">Letterale</button>
+    </div>
+    <div class="header-spacer"></div>
+    <div class="editor-actions">
+        <button class="icon-btn danger" id="btn-delete" onclick="deleteDoc()" title="Elimina documento" aria-label="Elimina documento"><i class="icon" data-icon="delete"></i></button>
+        <button class="icon-btn" onclick="exportDoc()" title="Esporta" aria-label="Esporta"><i class="icon" data-icon="file_export"></i></button>
+        <button class="btn btn-filled" id="btn-share" onclick="openCollabModal()" title="Collaborazione" aria-label="Condividi"><i class="icon filled" data-icon="person_add"></i> <span>Condividi</span></button>
     </div>
     <div class="user-section" id="user-trigger">
-        <img id="user-avatar" src="images/default.png" class="avatar">
-        <div class="dropdown" id="user-dropdown">
+        <img id="user-avatar" src="images/default.png" class="avatar shaped" alt="Il tuo profilo">
+        <div class="menu" id="user-dropdown">
             <div class="dropdown-header">
                 <p id="user-name">...</p>
                 <span id="user-uid">...</span>
             </div>
-            <div class="dropdown-divider"></div>
-            <a href="https://apps.aurastudioitalia.it"><i class="fas fa-th-large"></i> Launchboard</a>
-            <div class="dropdown-divider"></div>
-            <a href="#" style="color: #ef4444;" onclick="AuraAuth.logout(); return false;"><i class="fas fa-sign-out-alt"></i> Esci</a>
+            <a class="menu-item" href="https://apps.aurastudioitalia.it"><i class="icon" data-icon="apps"></i> Launchboard</a>
+            <a class="menu-item danger" href="#" onclick="AuraAuth.logout(); return false;"><i class="icon" data-icon="logout"></i> Esci</a>
         </div>
     </div>
 </header>
@@ -1374,533 +61,443 @@
 <!-- Hidden file input for .adxe/.adxs import -->
 <input type="file" id="adx-import-input" accept=".adxe,.adxs" style="display:none;" onchange="importAdxFile(this)">
 
-<!-- NEW DASHBOARD: sidebar + main -->
+<!-- ELENCO DOCUMENTI -->
 <div id="dashboard-view">
 
     <div id="sidebar-backdrop" onclick="closeMobileSidebar()" aria-hidden="true"></div>
 
-    <!-- SIDEBAR -->
-    <div id="dashboard-sidebar">
-        <button class="sidebar-mobile-close" onclick="closeMobileSidebar()" aria-label="Chiudi navigazione"><i class="fas fa-arrow-left"></i></button>
-        <!-- Search -->
-        <div class="sidebar-search">
-            <i class="fas fa-search"></i>
-            <input type="text" id="sidebar-search-input" placeholder="Cerca documenti" oninput="filterDocsFromSidebar(this.value)">
+    <nav id="dashboard-sidebar" aria-label="Navigazione">
+        <div class="brand">
+            <img src="images/auradocs.svg" alt="" class="brand-logo">
+            <span class="app-wordmark">Aura Docs</span>
+            <button class="icon-btn sidebar-mobile-close" onclick="closeMobileSidebar()" aria-label="Chiudi navigazione"><i class="icon" data-icon="close"></i></button>
         </div>
 
-        <!-- New button -->
-        <button class="sidebar-btn-new" onclick="createNewDoc()">
-            <i class="fas fa-plus"></i> Nuovo
-        </button>
+        <button class="fab sidebar-btn-new" onclick="createNewDoc()"><i class="icon" data-icon="add"></i> Nuovo</button>
 
-        <!-- Recents section -->
-        <div class="sidebar-section-label">
+        <div class="section-label">
             <span>Libreria</span>
-            <button onclick="loadDocs()" title="Aggiorna"><i class="fas fa-rotate-right"></i></button>
+            <button class="icon-btn" onclick="loadDocs()" title="Aggiorna" aria-label="Aggiorna"><i class="icon" data-icon="refresh"></i></button>
         </div>
+        <button class="nav-item active" id="nav-recenti" onclick="setSidebarFilter('recenti')"><i class="icon" data-icon="history"></i> Recenti</button>
+        <button class="nav-item" id="nav-documenti" onclick="setSidebarFilter('docs')"><i class="icon" data-icon="description"></i> Documenti</button>
 
-        <button class="sidebar-nav-item active" id="nav-recenti" onclick="setSidebarFilter('recenti')">
-            <i class="fas fa-clock-rotate-left"></i> Recenti
-        </button>
-        <button class="sidebar-nav-item" id="nav-documenti" onclick="setSidebarFilter('docs')">
-            <i class="fas fa-file-lines"></i> Documenti
-        </button>
-
-        <!-- Folders list -->
-        <div class="sidebar-section-label sidebar-folders-label"><span>Cartelle</span></div>
+        <div class="section-label sidebar-folders-label">
+            <span>Cartelle</span>
+            <button class="icon-btn" onclick="openFolderModal()" title="Nuova cartella" aria-label="Nuova cartella"><i class="icon" data-icon="create_new_folder"></i></button>
+        </div>
         <div class="sidebar-folders-scroll" id="sidebar-folders-list"></div>
 
-        <!-- New folder button -->
-        <button class="sidebar-nav-item" onclick="openFolderModal()" style="margin-top:4px; color:var(--text-muted);">
-            <i class="fas fa-folder-plus"></i> Nuova cartella
-        </button>
-
-        <!-- User area -->
-        <div class="sidebar-user-area">
-            <div class="sidebar-user-card" id="sidebar-user-trigger" onclick="toggleSidebarUserDropdown()">
-                <img id="sidebar-user-avatar" src="images/default.png" class="sidebar-user-avatar">
-                <div class="sidebar-user-info">
-                    <div class="sidebar-user-name" id="sidebar-user-name">...</div>
-                    <div class="sidebar-user-uid-text" id="sidebar-user-uid" title=""></div>
-                </div>
-                <i class="fas fa-chevron-up sidebar-user-chevron"></i>
-                <div class="sidebar-user-dropdown" id="sidebar-user-dropdown">
-                    <a href="https://apps.aurastudioitalia.it"><i class="fas fa-th-large"></i> Launchboard</a>
-                    <div style="height:1px; background:var(--border); margin:4px 0;"></div>
-                    <a href="#" style="color:#ef4444;" onclick="AuraAuth.logout(); return false;"><i class="fas fa-sign-out-alt"></i> Esci</a>
-                </div>
+        <div class="sidebar-user-card" id="sidebar-user-trigger" onclick="toggleSidebarUserDropdown()">
+            <img id="sidebar-user-avatar" src="images/default.png" class="avatar shaped" alt="">
+            <div class="sidebar-user-info">
+                <div class="sidebar-user-name" id="sidebar-user-name">...</div>
+                <div class="sidebar-user-uid-text" id="sidebar-user-uid" title=""></div>
+            </div>
+            <i class="icon" data-icon="expand_less"></i>
+            <div class="menu sidebar-user-dropdown" id="sidebar-user-dropdown">
+                <a class="menu-item" href="https://apps.aurastudioitalia.it"><i class="icon" data-icon="apps"></i> Launchboard</a>
+                <a class="menu-item danger" href="#" onclick="AuraAuth.logout(); return false;"><i class="icon" data-icon="logout"></i> Esci</a>
             </div>
         </div>
-    </div>
+    </nav>
 
-    <!-- MAIN FILE LIST AREA -->
-    <div id="dashboard-main">
+    <main id="dashboard-main">
+        <div class="search-row">
+            <button class="icon-btn" id="mobile-nav-toggle" onclick="toggleMobileSidebar()" aria-label="Apri navigazione" aria-expanded="false"><i class="icon" data-icon="menu"></i></button>
+            <label class="search-bar">
+                <i class="icon" data-icon="search"></i>
+                <input type="search" id="sidebar-search-input" placeholder="Cerca documenti" aria-label="Cerca documenti" oninput="filterDocsFromSidebar(this.value)">
+            </label>
+        </div>
+
         <aside id="desktop-announcement" aria-label="Annuncio Aura Docs Desktop">
-            <div class="desktop-announcement-message">
-                <i class="fas fa-desktop" aria-hidden="true"></i>
-                <span>È arrivata la versione desktop nativa di Aura Docs.</span>
-                <a class="desktop-announcement-link" href="desktop/index.html">Scopri e installa</a>
-            </div>
-            <button class="desktop-announcement-close" type="button" onclick="dismissDesktopAnnouncement()" aria-label="Chiudi annuncio" title="Chiudi annuncio">
-                <i class="fas fa-xmark" aria-hidden="true"></i>
-            </button>
+            <div class="announcement-icon"><i class="icon filled" data-icon="desktop_windows"></i></div>
+            <p>È arrivata la versione desktop nativa di Aura Docs.</p>
+            <a class="btn" href="desktop/index.html">Scopri e installa</a>
+            <button class="icon-btn" type="button" onclick="dismissDesktopAnnouncement()" aria-label="Chiudi annuncio" title="Chiudi annuncio"><i class="icon" data-icon="close"></i></button>
         </aside>
+
         <div class="filelist-header">
-            <button id="mobile-nav-toggle" onclick="toggleMobileSidebar()" aria-label="Apri navigazione" aria-expanded="false"><i class="fas fa-bars"></i></button>
             <h2 id="filelist-title">Recenti</h2>
-            <div class="filelist-header-actions">
-                <button class="btn-import-adx" onclick="triggerAdxImport()" title="Importa documento" aria-label="Importa documento">
-                    <i class="fas fa-file-import"></i> <span>Importa .adxe / .adxs</span>
-                </button>
-                <button class="mobile-new-doc" onclick="createNewDoc()"><i class="fas fa-plus"></i> Nuovo</button>
-            </div>
+            <button class="btn btn-surface btn-import-adx" onclick="triggerAdxImport()" title="Importa documento .adxe / .adxs" aria-label="Importa documento"><i class="icon" data-icon="upload_file"></i> <span>Importa</span></button>
         </div>
 
         <div class="filelist-table">
-            <!-- Table header -->
             <div class="filelist-table-header">
                 <div>Nome</div>
-                <div class="filelist-col-sortable filelist-col-visto">
-                    Modificato <i class="fas fa-arrow-down"></i>
-                </div>
+                <div class="filelist-col-visto">Modificato <i class="icon" data-icon="arrow_downward"></i></div>
                 <div class="filelist-col-creato">Ruolo</div>
                 <div class="filelist-col-loc">Posizione</div>
                 <div></div>
             </div>
-
-            <!-- Group label -->
-            <div class="filelist-group-label" id="filelist-group-label">Oggi</div>
-
-            <!-- Rows -->
-            <div id="filelist-rows"></div>
+            <div class="filelist-group-label" id="filelist-group-label" style="display:none;">Oggi</div>
+            <div id="filelist-rows"><div class="loading" role="status" aria-label="Caricamento dei documenti"></div></div>
         </div>
-    </div>
 
+        <button class="fab mobile-new-doc" onclick="createNewDoc()"><i class="icon" data-icon="add"></i> Nuovo</button>
+    </main>
 </div>
 
+<!-- EDITOR -->
 <div id="editor-view">
 
-    <!-- Read-only banner for .adxs files -->
-    <div id="readonly-banner">
-        <i class="fas fa-lock"></i> Documento in sola lettura — File .adxs (Aura Docs Sealed)
-    </div>
+    <div id="readonly-banner"><i class="icon filled" data-icon="lock"></i> Documento in sola lettura — File .adxs (Aura Docs Sealed)</div>
 
     <div class="toolbar-mode-row">
-        <div class="mode-switch">
+        <div class="mode-switch button-group">
             <button id="btn-visual-m" class="mode-btn active" onclick="setMode('visual')">Visuale</button>
             <button id="btn-literal-m" class="mode-btn" onclick="setMode('literal')">Letterale</button>
         </div>
-        <div id="save-status-mobile" role="status" aria-live="polite"><i class="fas fa-circle" style="font-size:6px;"></i> <span id="save-text-mobile">Salvato</span></div>
+        <div id="save-status-mobile" class="save-status" role="status" aria-live="polite"><i class="icon" data-icon="cloud_done"></i> <span id="save-text-mobile">Salvato</span></div>
     </div>
 
     <div id="editor-body">
-    <div id="editor-column">
-        <div class="toolbar" id="main-toolbar" role="toolbar" aria-label="Formattazione">
-            <select id="block-style" onchange="setBlockStyle(this.value)" title="Stile paragrafo" aria-label="Stile paragrafo">
-                <option value="P">Testo normale</option>
-                <option value="H1">Titolo 1</option>
-                <option value="H2">Titolo 2</option>
-                <option value="H3">Titolo 3</option>
-                <option value="H4">Titolo 4</option>
-            </select>
-            <select id="font-family" onchange="changeFontFamily(this.value)" title="Carattere del documento" aria-label="Carattere del documento">
-                <option value="Poppins">Poppins</option>
-                <option value="Roboto">Roboto</option>
-                <option value="Open Sans">Open Sans</option>
-                <option value="Playfair Display">Elegante</option>
-                <option value="Courier Prime">Monospace</option>
-            </select>
-            <input type="number" id="font-size" min="11" max="128" value="16" onchange="changeFontSize(this.value)" title="Dimensione del testo" aria-label="Dimensione del testo">
-            <div class="toolbar-group">
-                <button onclick="execCmd('bold')" data-state="bold" title="Grassetto (Ctrl+B)"><i class="fas fa-bold"></i></button>
-                <button onclick="execCmd('italic')" data-state="italic" title="Corsivo (Ctrl+I)"><i class="fas fa-italic"></i></button>
-                <button onclick="execCmd('underline')" data-state="underline" title="Sottolineato (Ctrl+U)"><i class="fas fa-underline"></i></button>
-                <button onclick="execCmd('strikeThrough')" data-state="strikeThrough" title="Barrato"><i class="fas fa-strikethrough"></i></button>
-                <button onclick="addLink()" data-state="link" title="Link (Ctrl+K)"><i class="fas fa-link"></i></button>
+        <div id="editor-column">
+            <div class="toolbar-dock">
+                <div class="toolbar" id="main-toolbar" role="toolbar" aria-label="Formattazione">
+                    <select id="block-style" onchange="setBlockStyle(this.value)" title="Stile paragrafo" aria-label="Stile paragrafo">
+                        <option value="P">Testo normale</option>
+                        <option value="H1">Titolo 1</option>
+                        <option value="H2">Titolo 2</option>
+                        <option value="H3">Titolo 3</option>
+                        <option value="H4">Titolo 4</option>
+                    </select>
+                    <select id="font-family" onchange="changeFontFamily(this.value)" title="Carattere del documento" aria-label="Carattere del documento">
+                        <option value="Poppins">Poppins</option>
+                        <option value="Roboto">Roboto</option>
+                        <option value="Open Sans">Open Sans</option>
+                        <option value="Playfair Display">Elegante</option>
+                        <option value="Courier Prime">Monospace</option>
+                    </select>
+                    <input type="number" id="font-size" min="11" max="128" value="16" onchange="changeFontSize(this.value)" title="Dimensione del testo" aria-label="Dimensione del testo">
+                    <div class="toolbar-group">
+                        <button onclick="execCmd('bold')" data-state="bold" title="Grassetto (Ctrl+B)"><i class="icon" data-icon="format_bold"></i></button>
+                        <button onclick="execCmd('italic')" data-state="italic" title="Corsivo (Ctrl+I)"><i class="icon" data-icon="format_italic"></i></button>
+                        <button onclick="execCmd('underline')" data-state="underline" title="Sottolineato (Ctrl+U)"><i class="icon" data-icon="format_underlined"></i></button>
+                        <button onclick="execCmd('strikeThrough')" data-state="strikeThrough" title="Barrato"><i class="icon" data-icon="strikethrough_s"></i></button>
+                        <button onclick="addLink()" data-state="link" title="Link (Ctrl+K)"><i class="icon" data-icon="link"></i></button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button onclick="execCmd('insertUnorderedList')" data-state="insertUnorderedList" title="Elenco puntato"><i class="icon" data-icon="format_list_bulleted"></i></button>
+                        <button onclick="execCmd('insertOrderedList')" data-state="insertOrderedList" title="Elenco numerato"><i class="icon" data-icon="format_list_numbered"></i></button>
+                        <button onclick="toggleBlockquote()" data-state="blockquote" title="Citazione"><i class="icon filled" data-icon="format_quote"></i></button>
+                        <button onclick="toggleCode()" data-state="code" title="Codice: parole selezionate o intero blocco"><i class="icon" data-icon="code"></i></button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button onclick="alignText('left')" data-state="left" title="Allinea a sinistra"><i class="icon" data-icon="format_align_left"></i></button>
+                        <button onclick="alignText('center')" data-state="center" title="Allinea al centro"><i class="icon" data-icon="format_align_center"></i></button>
+                        <button onclick="alignText('right')" data-state="right" title="Allinea a destra"><i class="icon" data-icon="format_align_right"></i></button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button onclick="openImageModal()" title="Inserisci immagine"><i class="icon" data-icon="image"></i></button>
+                        <button onclick="clearFormatting()" title="Rimuovi formattazione"><i class="icon" data-icon="format_clear"></i></button>
+                    </div>
+                </div>
+                <button class="fab nyra-fab" id="nyra-toolbar-btn" onclick="toggleNyraPanel()" title="Assistente Nyra AI" aria-label="Assistente Nyra AI"><i class="icon filled" data-icon="auto_awesome"></i> <span>Nyra</span></button>
             </div>
-            <div class="toolbar-group">
-                <button onclick="execCmd('insertUnorderedList')" data-state="insertUnorderedList" title="Elenco puntato"><i class="fas fa-list-ul"></i></button>
-                <button onclick="execCmd('insertOrderedList')" data-state="insertOrderedList" title="Elenco numerato"><i class="fas fa-list-ol"></i></button>
-                <button onclick="toggleBlockquote()" data-state="blockquote" title="Citazione"><i class="fas fa-quote-right"></i></button>
-                <button onclick="toggleCode()" data-state="code" title="Codice: parole selezionate o intero blocco"><i class="fas fa-code"></i></button>
-            </div>
-            <div class="toolbar-group">
-                <button onclick="alignText('left')" data-state="left" title="Allinea a sinistra"><i class="fas fa-align-left"></i></button>
-                <button onclick="alignText('center')" data-state="center" title="Allinea al centro"><i class="fas fa-align-center"></i></button>
-                <button onclick="alignText('right')" data-state="right" title="Allinea a destra"><i class="fas fa-align-right"></i></button>
-            </div>
-            <div class="toolbar-group">
-                <button onclick="openImageModal()" title="Inserisci immagine"><i class="fas fa-image"></i></button>
-                <button onclick="clearFormatting()" title="Rimuovi formattazione"><i class="fas fa-text-slash"></i></button>
-            </div>
-            <div class="toolbar-group toolbar-end">
-                <button onclick="openCollabModal()" title="Collaborazione"><i class="fas fa-user-plus"></i></button>
-                <button onclick="exportDoc()" title="Esporta"><i class="fas fa-file-export"></i></button>
-                <button id="btn-delete" onclick="deleteDoc()" title="Elimina documento" class="danger"><i class="fas fa-trash"></i></button>
-                <button class="nyra-btn" id="nyra-toolbar-btn" onclick="toggleNyraPanel()" title="Assistente Nyra AI"><i class="fas fa-wand-magic-sparkles"></i></button>
-            </div>
-        </div>
 
-    <div id="editor-main">
-        <div class="canvas" id="doc-canvas">
-            <div id="visual-editor" contenteditable="true" data-placeholder="Inizia a scrivere…" role="textbox" aria-multiline="true" aria-label="Contenuto del documento" oninput="autoSave(event.inputType === 'insertText' || event.inputType === 'deleteContentBackward')"></div>
-            <textarea id="editor-textarea" oninput="autoSave(); autoResizeTextarea(this)"></textarea>
-        </div>
-    </div>
-    </div>
-
-    <div id="nyra-panel">
-        <div class="nyra-panel-head">
-            <div class="nyra-panel-brand">
-                <div class="nyra-panel-icon">✦</div>
-                <span class="nyra-panel-title">Nyra AI</span>
-            </div>
-            <button class="nyra-panel-close" onclick="toggleNyraPanel()" title="Chiudi">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-
-        <div class="nyra-quick-actions">
-            <div class="nyra-quick-label">Azioni rapide</div>
-            <div class="nyra-quick-grid">
-                <button class="nyra-quick-btn" onclick="nyraQuickAction('migliora')">
-                    <i class="fas fa-wand-magic-sparkles"></i> Migliora testo
-                </button>
-                <button class="nyra-quick-btn" onclick="nyraQuickAction('riassumi')">
-                    <i class="fas fa-compress-alt"></i> Riassumi
-                </button>
-                <button class="nyra-quick-btn" onclick="nyraQuickAction('espandi')">
-                    <i class="fas fa-expand-alt"></i> Espandi
-                </button>
-                <button class="nyra-quick-btn" onclick="nyraQuickAction('formale')">
-                    <i class="fas fa-briefcase"></i> Tono formale
-                </button>
-                <button class="nyra-quick-btn" onclick="nyraQuickAction('informale')">
-                    <i class="fas fa-face-smile"></i> Tono informale
-                </button>
-                <button class="nyra-quick-btn" onclick="nyraQuickAction('correggi')">
-                    <i class="fas fa-spell-check"></i> Correggi errori
-                </button>
-                <button class="nyra-quick-btn" onclick="nyraQuickAction('traduci-en')">
-                    <i class="fas fa-language"></i> Traduci EN
-                </button>
-                <button class="nyra-quick-btn" onclick="nyraQuickAction('continua')">
-                    <i class="fas fa-pen-nib"></i> Continua testo
-                </button>
-            </div>
-        </div>
-
-        <div id="nyra-chat-messages">
-            <div class="nyra-msg-block bot">
-                <div class="nyra-msg-label">Nyra</div>
-                <div class="nyra-msg bot">
-                    Ciao! 👋 Sono <strong>Nyra</strong>, la tua assistente AI integrata in Aura Docs.<br><br>
-                    Puoi usare le <strong>azioni rapide</strong> per modificare il tuo documento, oppure chiedermi qualsiasi cosa qui sotto.
+            <div id="editor-main">
+                <div class="canvas" id="doc-canvas">
+                    <div id="visual-editor" contenteditable="true" data-placeholder="Inizia a scrivere…" role="textbox" aria-multiline="true" aria-label="Contenuto del documento" oninput="autoSave(event.inputType === 'insertText' || event.inputType === 'deleteContentBackward')"></div>
+                    <textarea id="editor-textarea" oninput="autoSave(); autoResizeTextarea(this)" aria-label="Contenuto del documento in Markdown"></textarea>
                 </div>
             </div>
         </div>
 
-        <div class="nyra-input-area">
-            <div id="nyra-context-indicator" style="display:none;"></div>
-            <div class="nyra-request-controls">
-                <label class="nyra-request-control" for="nyra-intent-mode">
-                    <span>Richiesta</span>
-                    <select id="nyra-intent-mode" aria-label="Tipo di richiesta">
-                        <option value="answer">Risposta</option>
-                        <option value="edit">Modifica documento</option>
-                    </select>
-                </label>
-                <label class="nyra-request-control" for="nyra-context-mode">
-                    <span>Contesto</span>
-                    <select id="nyra-context-mode" aria-label="Contesto da inviare a Nyra">
-                        <option value="document">Documento</option>
-                        <option value="selection" disabled>Selezione corrente</option>
-                        <option value="none">Nessuno</option>
-                    </select>
-                </label>
-            </div>
-            <div id="nyra-context-summary" aria-live="polite">Invierai il contenuto del documento insieme alla richiesta.</div>
-            <textarea id="nyra-context-preview" aria-label="Contesto che verrà inviato a Nyra" placeholder="Testo del contesto"></textarea>
-            <div class="nyra-session-note">I punti di ripristino delle modifiche Nyra restano disponibili solo in questa sessione.</div>
-            <div class="nyra-input-row">
-                <textarea id="nyra-input" placeholder="Chiedi a Nyra..." rows="1"
-                    oninput="nyraAutoResize(this)"
-                    onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();nyraSend();}"></textarea>
-                <button id="nyra-cancel-btn" type="button" onclick="nyraCancelRequest()" aria-label="Interrompi risposta">
-                    <i class="fas fa-stop" aria-hidden="true"></i> Interrompi
-                </button>
-                <button id="nyra-send-btn" onclick="nyraSend()">
-                    <i class="fas fa-arrow-up"></i>
-                </button>
+        <div id="nyra-panel">
+            <div class="nyra-sheet">
+                <div class="nyra-panel-head">
+                    <div class="nyra-panel-brand">
+                        <div class="nyra-panel-icon"><i class="icon filled" data-icon="auto_awesome"></i></div>
+                        <span class="nyra-panel-title">Nyra AI</span>
+                    </div>
+                    <button class="icon-btn" onclick="toggleNyraPanel()" title="Chiudi" aria-label="Chiudi Nyra"><i class="icon" data-icon="close"></i></button>
+                </div>
+
+                <div class="nyra-quick-grid" role="group" aria-label="Azioni rapide">
+                    <button class="nyra-quick-btn" onclick="nyraQuickAction('migliora')"><i class="icon" data-icon="auto_fix_high"></i> Migliora testo</button>
+                    <button class="nyra-quick-btn" onclick="nyraQuickAction('riassumi')"><i class="icon" data-icon="summarize"></i> Riassumi</button>
+                    <button class="nyra-quick-btn" onclick="nyraQuickAction('espandi')"><i class="icon" data-icon="expand_content"></i> Espandi</button>
+                    <button class="nyra-quick-btn" onclick="nyraQuickAction('formale')"><i class="icon" data-icon="work"></i> Tono formale</button>
+                    <button class="nyra-quick-btn" onclick="nyraQuickAction('informale')"><i class="icon" data-icon="mood"></i> Tono informale</button>
+                    <button class="nyra-quick-btn" onclick="nyraQuickAction('correggi')"><i class="icon" data-icon="spellcheck"></i> Correggi errori</button>
+                    <button class="nyra-quick-btn" onclick="nyraQuickAction('traduci-en')"><i class="icon" data-icon="translate"></i> Traduci EN</button>
+                    <button class="nyra-quick-btn" onclick="nyraQuickAction('continua')"><i class="icon" data-icon="ink_pen"></i> Continua testo</button>
+                </div>
+
+                <div id="nyra-chat-messages">
+                    <div class="nyra-msg-block bot">
+                        <div class="nyra-msg-label">Nyra</div>
+                        <div class="nyra-msg bot">
+                            <p>Ciao! 👋 Sono <strong>Nyra</strong>, la tua assistente AI integrata in Aura Docs.</p>
+                            <p>Puoi usare le <strong>azioni rapide</strong> per modificare il tuo documento, oppure chiedermi qualsiasi cosa qui sotto.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nyra-input-area">
+                    <div id="nyra-context-indicator" style="display:none;"></div>
+                    <div class="nyra-request-controls">
+                        <label class="nyra-request-control" for="nyra-intent-mode">
+                            <span>Richiesta</span>
+                            <select id="nyra-intent-mode" aria-label="Tipo di richiesta">
+                                <option value="answer">Risposta</option>
+                                <option value="edit">Modifica documento</option>
+                            </select>
+                        </label>
+                        <label class="nyra-request-control" for="nyra-context-mode">
+                            <span>Contesto</span>
+                            <select id="nyra-context-mode" aria-label="Contesto da inviare a Nyra">
+                                <option value="document">Documento</option>
+                                <option value="selection" disabled>Selezione corrente</option>
+                                <option value="none">Nessuno</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div id="nyra-context-summary" aria-live="polite">Invierai il contenuto del documento insieme alla richiesta.</div>
+                    <textarea id="nyra-context-preview" aria-label="Contesto che verrà inviato a Nyra" placeholder="Testo del contesto"></textarea>
+                    <div class="nyra-session-note">I punti di ripristino delle modifiche Nyra restano disponibili solo in questa sessione.</div>
+                    <div class="nyra-input-row">
+                        <textarea id="nyra-input" placeholder="Chiedi a Nyra..." aria-label="Messaggio per Nyra" rows="1"
+                            oninput="nyraAutoResize(this)"
+                            onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();nyraSend();}"></textarea>
+                        <button class="btn btn-tonal" id="nyra-cancel-btn" type="button" onclick="nyraCancelRequest()" aria-label="Interrompi risposta"><i class="icon filled" data-icon="stop"></i> Interrompi</button>
+                        <button class="icon-btn" id="nyra-send-btn" onclick="nyraSend()" aria-label="Invia a Nyra"><i class="icon" data-icon="arrow_upward"></i></button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-    </div>
 
-    <div id="nyra-preview-modal" role="dialog" aria-modal="true" aria-labelledby="nyra-preview-title" onclick="if(event.target===this)closeNyraPreview()">
-        <section class="nyra-preview-dialog">
-            <header class="nyra-preview-head">
+    <div class="scrim" id="nyra-preview-modal" role="dialog" aria-modal="true" aria-labelledby="nyra-preview-title" onclick="if(event.target===this)closeNyraPreview()">
+        <section class="dialog nyra-preview-dialog">
+            <div class="nyra-preview-head">
                 <div>
                     <h3 id="nyra-preview-title">Anteprima modifiche</h3>
                     <p>Seleziona le parti da applicare. Le modifiche non selezionate resteranno invariate.</p>
                 </div>
-                <button class="nyra-preview-close" type="button" onclick="closeNyraPreview()" aria-label="Chiudi anteprima"><i class="fas fa-times"></i></button>
-            </header>
+                <button class="icon-btn nyra-preview-close" type="button" onclick="closeNyraPreview()" aria-label="Chiudi anteprima"><i class="icon" data-icon="close"></i></button>
+            </div>
             <div id="nyra-diff-list"></div>
-            <footer class="nyra-preview-actions">
-                <button type="button" onclick="closeNyraPreview()">Annulla</button>
-                <button type="button" class="nyra-preview-apply" id="nyra-preview-apply" onclick="applySelectedNyraChanges()">Applica selezionate</button>
-            </footer>
+            <div class="nyra-preview-actions">
+                <button class="btn btn-text" type="button" onclick="closeNyraPreview()">Annulla</button>
+                <button class="btn btn-filled" type="button" id="nyra-preview-apply" onclick="applySelectedNyraChanges()">Applica selezionate</button>
+            </div>
         </section>
     </div>
 
 </div>
 
-<!-- COLLAB MODAL -->
-<div id="collab-modal" onclick="closeCollabModal(event)">
-    <div class="modal-box" onclick="event.stopPropagation()">
+<!-- COLLABORAZIONE -->
+<div class="scrim" id="collab-modal" onclick="closeCollabModal(event)">
+    <div class="dialog" role="dialog" aria-modal="true" aria-label="Collaborazione" onclick="event.stopPropagation()">
         <h3>Collaborazione</h3>
         <div class="public-link-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <div>
-                    <span style="font-weight:600; font-size:13px; display:block;">Rendi pubblico</span>
-                    <span style="font-size:11px; color:var(--text-muted);">Chiunque può visualizzare con il link</span>
+            <label class="public-link-row">
+                <div class="list-text">
+                    <strong>Rendi pubblico</strong>
+                    <span>Chiunque può visualizzare con il link</span>
                 </div>
-                <input type="checkbox" id="public-check" onchange="togglePublic()">
-            </div>
+                <input type="checkbox" role="switch" class="switch" id="public-check" onchange="togglePublic()">
+            </label>
             <div id="public-url-container" style="display:none;">
                 <div class="public-url-actions">
-                    <input type="text" id="public-url-input" readonly class="modal-input" style="font-size:11px; margin-top:4px;">
-                    <button type="button" class="public-link-copy" onclick="copyPublicLink()" title="Copia link pubblico" aria-label="Copia link pubblico">
-                        <i class="fas fa-copy" aria-hidden="true"></i>
-                    </button>
+                    <input type="text" id="public-url-input" readonly class="field" aria-label="Link pubblico">
+                    <button type="button" class="icon-btn filled-btn public-link-copy" onclick="copyPublicLink()" title="Copia link pubblico" aria-label="Copia link pubblico"><i class="icon" data-icon="content_copy"></i></button>
                 </div>
             </div>
         </div>
-        <p style="font-size: 12px; color: var(--text-secondary); margin: 18px 0 8px; font-weight: 500;">Aggiungi collaboratore</p>
-        <input type="text" id="user-search-input" placeholder="Cerca per nome e cognome..." class="modal-input">
+        <p class="dialog-label">Aggiungi collaboratore</p>
+        <input type="text" id="user-search-input" placeholder="Cerca per nome e cognome..." aria-label="Cerca un collaboratore" class="field">
         <div id="search-results" class="search-results"></div>
-        <div id="role-selector" style="display:none; margin-top:12px; background:rgba(var(--aura-rgb), 0.05); padding:12px; border-radius:var(--radius-sm);">
-            <p id="selected-user-display" style="font-weight:600; font-size:13px; margin-bottom:10px;"></p>
-            <div style="display:flex; gap:8px;">
-                <select id="collab-role" style="flex:1; padding:7px 10px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-main); color:var(--text-main); font-family:'Poppins',sans-serif; font-size:12px; outline:none;">
+        <div id="role-selector" class="role-selector">
+            <p id="selected-user-display"></p>
+            <div>
+                <select id="collab-role" class="select-pill" aria-label="Ruolo">
                     <option value="Editor">Editor</option>
                     <option value="Visualizzatore">Visualizzatore</option>
                 </select>
-                <button onclick="addCollaborator()" style="background:var(--aura-gradient); color:white; border:none; padding:7px 18px; border-radius:var(--radius-sm); font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; font-size:12px; transition:var(--transition);">Aggiungi</button>
+                <button class="btn btn-filled" onclick="addCollaborator()">Aggiungi</button>
             </div>
         </div>
         <div class="collab-list" id="active-collabs-list"></div>
-        <button class="modal-btn-close" onclick="document.getElementById('collab-modal').style.display='none'">Chiudi</button>
+        <div class="dialog-actions"><button class="btn btn-tonal" onclick="document.getElementById('collab-modal').style.display='none'">Chiudi</button></div>
     </div>
 </div>
 
-<!-- FOLDER MODAL -->
-<div id="folder-modal" onclick="if(event.target===this)closeFolderModal()">
-    <div class="folder-modal-box">
+<!-- CARTELLA -->
+<div class="scrim" id="folder-modal" onclick="if(event.target===this)closeFolderModal()">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="folder-modal-title">
         <h3 id="folder-modal-title">Nuova cartella</h3>
-        <input type="text" class="modal-input" id="folder-name-input" placeholder="Nome cartella..." style="margin-bottom:4px;">
-        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-muted); margin-top:14px; margin-bottom:0;">Colore</div>
+        <input type="text" class="field" id="folder-name-input" placeholder="Nome cartella..." aria-label="Nome cartella">
+        <p class="dialog-label">Colore</p>
         <div class="folder-color-picker" id="folder-color-picker"></div>
-        <div class="folder-modal-actions">
-            <button class="btn-folder-cancel" onclick="closeFolderModal()">Annulla</button>
-            <button class="btn-folder-save" onclick="saveFolder()">Salva</button>
+        <div class="dialog-actions">
+            <button class="btn btn-text" onclick="closeFolderModal()">Annulla</button>
+            <button class="btn btn-filled" onclick="saveFolder()">Salva</button>
         </div>
     </div>
 </div>
 
-<!-- FOLDER CONTEXT MENU -->
-<div id="folder-ctx-menu" class="folder-ctx-menu" style="display:none;">
-    <div class="folder-ctx-item" onclick="folderCtxEdit()"><i class="fas fa-pencil"></i> Rinomina / Colore</div>
-    <div class="folder-ctx-item" onclick="folderCtxShare()"><i class="fas fa-user-plus"></i> Condividi cartella</div>
-    <div class="folder-ctx-item danger" onclick="folderCtxDelete()"><i class="fas fa-trash"></i> Elimina cartella</div>
+<!-- MENU CARTELLA -->
+<div id="folder-ctx-menu" class="menu folder-ctx-menu" style="display:none;">
+    <div class="menu-item" onclick="folderCtxEdit()"><i class="icon" data-icon="edit"></i> Rinomina / Colore</div>
+    <div class="menu-item" onclick="folderCtxShare()"><i class="icon" data-icon="person_add"></i> Condividi cartella</div>
+    <div class="menu-item danger" onclick="folderCtxDelete()"><i class="icon" data-icon="delete"></i> Elimina cartella</div>
 </div>
 
-<!-- FOLDER SHARE MODAL -->
-<div id="folder-share-modal" onclick="if(event.target===this)closeFolderShareModal()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:4000; justify-content:center; align-items:center; backdrop-filter:blur(6px); animation:fadeIn 0.2s ease;">
-    <div class="modal-box" onclick="event.stopPropagation()" style="max-width:420px;">
+<!-- CONDIVISIONE CARTELLA -->
+<div class="scrim" id="folder-share-modal" onclick="if(event.target===this)closeFolderShareModal()">
+    <div class="dialog" role="dialog" aria-modal="true" aria-label="Condividi cartella" onclick="event.stopPropagation()">
         <h3>Condividi cartella</h3>
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:18px; padding:10px 12px; background:rgba(var(--aura-rgb), 0.05); border-radius:var(--radius-sm); border:1px solid rgba(var(--aura-rgb), 0.15);">
-            <div id="folder-share-dot" style="width:10px;height:10px;border-radius:50%;flex-shrink:0;"></div>
-            <span id="folder-share-name" style="font-weight:600; font-size:14px;"></span>
-            <span style="font-size:11px; color:var(--text-muted); margin-left:auto;">Cartella</span>
+        <div>
+            <div class="list-card">
+                <i class="icon filled" data-icon="folder" id="folder-share-dot"></i>
+                <div class="list-text"><strong id="folder-share-name"></strong><span>Cartella</span></div>
+            </div>
         </div>
-        <p style="font-size:12px; color:var(--text-secondary); margin-bottom:8px; font-weight:500;">Aggiungi collaboratore</p>
-        <input type="text" id="folder-share-search" placeholder="Cerca per nome e cognome..." class="modal-input" oninput="folderShareSearch(this.value)">
+        <p class="dialog-label">Aggiungi collaboratore</p>
+        <input type="text" id="folder-share-search" placeholder="Cerca per nome e cognome..." aria-label="Cerca un collaboratore" class="field" oninput="folderShareSearch(this.value)">
         <div id="folder-share-search-results" class="search-results"></div>
-        <div id="folder-share-role-selector" style="display:none; margin-top:12px; background:rgba(var(--aura-rgb), 0.05); padding:12px; border-radius:var(--radius-sm);">
-            <p id="folder-share-selected-user" style="font-weight:600; font-size:13px; margin-bottom:10px;"></p>
-            <div style="display:flex; gap:8px;">
-                <select id="folder-share-role" style="flex:1; padding:7px 10px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-main); color:var(--text-main); font-family:'Poppins',sans-serif; font-size:12px; outline:none;">
+        <div id="folder-share-role-selector" class="role-selector">
+            <p id="folder-share-selected-user"></p>
+            <div>
+                <select id="folder-share-role" class="select-pill" aria-label="Ruolo">
                     <option value="Editor">Editor</option>
                     <option value="Visualizzatore">Visualizzatore</option>
                 </select>
-                <button onclick="addFolderCollaborator()" style="background:var(--aura-gradient); color:white; border:none; padding:7px 18px; border-radius:var(--radius-sm); font-weight:600; cursor:pointer; font-family:'Poppins',sans-serif; font-size:12px; transition:var(--transition);">Aggiungi</button>
+                <button class="btn btn-filled" onclick="addFolderCollaborator()">Aggiungi</button>
             </div>
         </div>
-        <div id="folder-share-collabs-list" style="margin-top:16px; border-top:1px solid var(--border); padding-top:14px;"></div>
-        <button class="modal-btn-close" onclick="closeFolderShareModal()">Chiudi</button>
+        <div id="folder-share-collabs-list"></div>
+        <div class="dialog-actions"><button class="btn btn-tonal" onclick="closeFolderShareModal()">Chiudi</button></div>
     </div>
 </div>
 
-<!-- IMAGE MODAL -->
-<div id="image-modal" onclick="if(event.target===this)closeImageModal()">
-    <div class="image-modal-box">
+<!-- IMMAGINE -->
+<div class="scrim" id="image-modal" onclick="if(event.target===this)closeImageModal()">
+    <div class="dialog" role="dialog" aria-modal="true" aria-label="Inserisci immagine">
         <h3>Inserisci immagine</h3>
-        <div class="image-tabs">
-            <button class="image-tab active" onclick="switchImgTab('url', this)">Da URL</button>
-            <button class="image-tab" onclick="switchImgTab('gdrive', this)">Google Drive</button>
-            <button class="image-tab" onclick="switchImgTab('proton', this)">Proton Drive</button>
+        <div class="image-tabs button-group">
+            <button class="image-tab active" onclick="switchImgTab('url', this)">URL</button>
+            <button class="image-tab" onclick="switchImgTab('gdrive', this)">Drive</button>
+            <button class="image-tab" onclick="switchImgTab('proton', this)">Proton</button>
             <button class="image-tab" onclick="switchImgTab('dropbox', this)">Dropbox</button>
         </div>
 
         <div class="image-tab-content active" id="img-tab-url">
-            <input type="text" class="image-modal-input" id="img-url-input"
+            <input type="text" class="field" id="img-url-input" aria-label="Indirizzo dell'immagine"
                 placeholder="https://example.com/immagine.jpg"
                 oninput="previewImageUrl(this.value)">
-            <div class="image-modal-preview" id="img-preview-url">
-                <span>Anteprima</span>
-            </div>
+            <div class="image-modal-preview" id="img-preview-url"><span>Anteprima</span></div>
         </div>
 
         <div class="image-tab-content" id="img-tab-gdrive">
-            <input type="text" class="image-modal-input" id="img-gdrive-input"
-                placeholder="Incolla link Google Drive o ID file"
+            <input type="text" class="field" id="img-gdrive-input" aria-label="Link Google Drive"
+                placeholder="Link Google Drive o ID file"
                 oninput="previewGdrive(this.value)">
-            <p class="gdrive-hint">
-                <i class="fas fa-info-circle" style="color:var(--aura-primary);"></i>
-                Incolla il link di condivisione Drive oppure solo l'ID del file.<br>
-                Il file deve essere condiviso come «Chiunque abbia il link».
-            </p>
-            <div class="image-modal-preview" id="img-preview-gdrive">
-                <span>Anteprima</span>
+            <div class="gdrive-hint">
+                <i class="icon" data-icon="info"></i>
+                <p>Incolla il link di condivisione Drive oppure solo l'ID del file. Il file deve essere condiviso come «Chiunque abbia il link».</p>
             </div>
+            <div class="image-modal-preview" id="img-preview-gdrive"><span>Anteprima</span></div>
         </div>
 
         <div class="image-tab-content" id="img-tab-proton">
-            <input type="text" class="image-modal-input" id="img-proton-input"
-                placeholder="Incolla link di condivisione Proton Drive"
+            <input type="text" class="field" id="img-proton-input" aria-label="Link Proton Drive"
+                placeholder="Link di condivisione Proton Drive"
                 oninput="previewProton(this.value)">
-            <p class="gdrive-hint">
-                <i class="fas fa-info-circle" style="color:var(--aura-primary);"></i>
-                Apri il file su Proton Drive, clicca «Condividi» → «Ottieni link» e incolla qui il link.<br>
-                Assicurati che il link sia impostato come pubblico.
-            </p>
-            <div class="image-modal-preview" id="img-preview-proton">
-                <span>Anteprima</span>
+            <div class="gdrive-hint">
+                <i class="icon" data-icon="info"></i>
+                <p>Apri il file su Proton Drive, clicca «Condividi» → «Ottieni link» e incolla qui il link. Assicurati che sia impostato come pubblico.</p>
             </div>
+            <div class="image-modal-preview" id="img-preview-proton"><span>Anteprima</span></div>
         </div>
 
         <div class="image-tab-content" id="img-tab-dropbox">
-            <input type="text" class="image-modal-input" id="img-dropbox-input"
-                placeholder="Incolla link di condivisione Dropbox"
+            <input type="text" class="field" id="img-dropbox-input" aria-label="Link Dropbox"
+                placeholder="Link di condivisione Dropbox"
                 oninput="previewDropbox(this.value)">
-            <p class="gdrive-hint">
-                <i class="fas fa-info-circle" style="color:var(--aura-primary);"></i>
-                Copia il link di condivisione Dropbox (es. <code style="font-size:10px;">dropbox.com/s/...</code>).<br>
-                Il file verrà convertito automaticamente in link diretto.
-            </p>
-            <div class="image-modal-preview" id="img-preview-dropbox">
-                <span>Anteprima</span>
+            <div class="gdrive-hint">
+                <i class="icon" data-icon="info"></i>
+                <p>Copia il link di condivisione Dropbox (es. <code>dropbox.com/s/...</code>). Verrà convertito automaticamente in link diretto.</p>
             </div>
+            <div class="image-modal-preview" id="img-preview-dropbox"><span>Anteprima</span></div>
         </div>
 
-        <div class="image-modal-actions">
-            <button class="btn-img-cancel" onclick="closeImageModal()">Annulla</button>
-            <button class="btn-img-insert" onclick="insertImageFromModal()"><i class="fas fa-check" style="margin-right:5px;"></i>Inserisci</button>
+        <div class="dialog-actions">
+            <button class="btn btn-text" onclick="closeImageModal()">Annulla</button>
+            <button class="btn btn-filled" onclick="insertImageFromModal()">Inserisci</button>
         </div>
     </div>
 </div>
 
-<!-- SAVE ADX MODAL -->
-<div id="save-adx-modal" onclick="if(event.target===this)closeSaveAdxModal()">
-    <div class="save-adx-box">
+<!-- SALVATAGGIO FILE IMPORTATO -->
+<div class="scrim" id="save-adx-modal" onclick="if(event.target===this)closeSaveAdxModal()">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="save-adx-title">
         <h3 id="save-adx-title">Salvare il documento?</h3>
         <div id="save-adx-badge" class="save-adx-format-badge adxe"></div>
         <div class="save-adx-info" id="save-adx-info"></div>
-        <div class="save-adx-actions">
-            <button class="btn-adx-skip" onclick="closeSaveAdxModal()">
-                <i class="fas fa-times" style="margin-right:5px;"></i>Solo visualizza
-            </button>
-            <button class="btn-adx-save" onclick="confirmSaveAdx()">
-                <i class="fas fa-cloud-arrow-up" style="margin-right:5px;"></i>Salva tra i miei doc
-            </button>
+        <div class="dialog-actions">
+            <button class="btn btn-text" onclick="closeSaveAdxModal()">Solo visualizza</button>
+            <button class="btn btn-filled" onclick="confirmSaveAdx()"><i class="icon" data-icon="cloud_upload"></i> Salva tra i miei doc</button>
         </div>
     </div>
 </div>
 
-<!-- TUTORIAL OVERLAY -->
-<div id="tutorial-overlay">
-    <div class="tutorial-box">
+<!-- GUIDA -->
+<div class="scrim" id="tutorial-overlay">
+    <div class="dialog tutorial-box" role="dialog" aria-modal="true" aria-label="Guida">
         <div class="tutorial-header" id="tutorial-header"></div>
         <div class="tutorial-body" id="tutorial-body"></div>
         <div class="tutorial-progress">
             <div class="tutorial-dots" id="tutorial-dots"></div>
             <div class="tutorial-nav">
-                <button class="btn-tut-skip" onclick="closeTutorial()">Salta</button>
-                <button class="btn-tut-next" id="btn-tut-next" onclick="tutorialNext()">
-                    Avanti <i class="fas fa-arrow-right"></i>
-                </button>
+                <button class="btn btn-text btn-tut-skip" onclick="closeTutorial()">Salta</button>
+                <button class="btn btn-filled" id="btn-tut-next" onclick="tutorialNext()">Avanti</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- EXPORT SHEET -->
-<div id="export-sheet" onclick="closeExportSheet(event)">
-    <div class="export-box" onclick="event.stopPropagation()">
+<!-- ESPORTAZIONE -->
+<div class="scrim" id="export-sheet" onclick="closeExportSheet(event)">
+    <div class="dialog" role="dialog" aria-modal="true" aria-label="Esporta documento" onclick="event.stopPropagation()">
         <div class="export-handle"></div>
         <h3>Esporta documento</h3>
         <p class="export-subtitle">Scegli il formato. Ti verrà chiesto dove salvare il file.</p>
 
-        <!-- Aura Native formats -->
-        <div class="export-section-label">Formati Aura Docs</div>
-        <div class="export-options">
-            <div class="export-option" id="exp-adxe" onclick="runExport('adxe')">
-                <div class="export-icon adxe">.ADXE</div>
-                <div class="export-info">
-                    <div class="export-name">Aura Docs Editable</div>
-                    <div class="export-desc">Formato nativo modificabile — importabile in Aura Docs</div>
-                </div>
-                <i class="fas fa-chevron-right export-caret"></i>
-            </div>
-            <div class="export-option" id="exp-adxs" onclick="runExport('adxs')">
-                <div class="export-icon adxs">.ADXS</div>
-                <div class="export-info">
-                    <div class="export-name">Aura Docs Sealed</div>
-                    <div class="export-desc">Formato nativo sigillato — solo lettura, importabile</div>
-                </div>
-                <i class="fas fa-chevron-right export-caret"></i>
-            </div>
+        <div>
+            <p class="dialog-label">Formati Aura Docs</p>
+            <button class="list-card export-option" id="exp-adxe" onclick="runExport('adxe')">
+                <div class="export-icon native">.ADXE</div>
+                <div class="list-text"><strong>Aura Docs Editable</strong><span>Modificabile e importabile in Aura Docs</span></div>
+                <i class="icon export-caret" data-icon="chevron_right"></i>
+            </button>
+            <button class="list-card export-option" id="exp-adxs" onclick="runExport('adxs')">
+                <div class="export-icon native">.ADXS</div>
+                <div class="list-text"><strong>Aura Docs Sealed</strong><span>Sigillato: sola lettura, importabile</span></div>
+                <i class="icon export-caret" data-icon="chevron_right"></i>
+            </button>
         </div>
-
-        <!-- Standard formats -->
-        <div class="export-section-label" style="margin-top:18px;">Formati standard</div>
-        <div class="export-options">
-            <div class="export-option" id="exp-md" onclick="runExport('md')">
-                <div class="export-icon md">.MD</div>
-                <div class="export-info">
-                    <div class="export-name">Markdown</div>
-                    <div class="export-desc">Testo grezzo con sintassi Markdown</div>
-                </div>
-                <i class="fas fa-chevron-right export-caret"></i>
-            </div>
-            <div class="export-option" id="exp-docx" onclick="runExport('docx')">
-                <div class="export-icon docx">.DOCX</div>
-                <div class="export-info">
-                    <div class="export-name">Word Document</div>
-                    <div class="export-desc">Compatibile con Microsoft Word e Google Docs</div>
-                </div>
-                <i class="fas fa-chevron-right export-caret"></i>
-            </div>
-            <div class="export-option" id="exp-pdf" onclick="runExport('pdf')">
-                <div class="export-icon pdf">.PDF</div>
-                <div class="export-info">
-                    <div class="export-name">PDF</div>
-                    <div class="export-desc">Pronto per stampa e condivisione</div>
-                </div>
-                <i class="fas fa-chevron-right export-caret"></i>
-            </div>
+        <div>
+            <p class="dialog-label">Formati standard</p>
+            <button class="list-card export-option" id="exp-md" onclick="runExport('md')">
+                <div class="export-icon">.MD</div>
+                <div class="list-text"><strong>Markdown</strong><span>Testo grezzo con sintassi Markdown</span></div>
+                <i class="icon export-caret" data-icon="chevron_right"></i>
+            </button>
+            <button class="list-card export-option" id="exp-docx" onclick="runExport('docx')">
+                <div class="export-icon">.DOCX</div>
+                <div class="list-text"><strong>Word Document</strong><span>Compatibile con Microsoft Word e Google Docs</span></div>
+                <i class="icon export-caret" data-icon="chevron_right"></i>
+            </button>
+            <button class="list-card export-option" id="exp-pdf" onclick="runExport('pdf')">
+                <div class="export-icon">.PDF</div>
+                <div class="list-text"><strong>PDF</strong><span>Pronto per stampa e condivisione</span></div>
+                <i class="icon export-caret" data-icon="chevron_right"></i>
+            </button>
         </div>
     </div>
 </div>
@@ -1956,36 +553,36 @@ const TUTORIALS = {
         id: 'tut_welcome',
         steps: [
             {
-                icon: '✦',
+                icon: 'waving_hand',
                 label: 'Benvenuto',
                 title: 'Benvenuto in Aura Docs',
                 desc: 'Il tuo spazio di scrittura intelligente. Crea, modifica e organizza i tuoi documenti con il supporto dell\'AI.',
                 features: [
-                    { icon: 'fa-file-lines', title: 'Documenti cloud', desc: 'Salvati automaticamente e sincronizzati' },
-                    { icon: 'fa-folder', title: 'Cartelle colorate', desc: 'Organizza con cartelle personalizzabili' },
-                    { icon: 'fa-user-plus', title: 'Collaborazione', desc: 'Condividi con editor e visualizzatori' },
+                    { icon: 'description', title: 'Documenti cloud', desc: 'Salvati automaticamente e sincronizzati' },
+                    { icon: 'folder', title: 'Cartelle colorate', desc: 'Organizza con cartelle personalizzabili' },
+                    { icon: 'person_add', title: 'Collaborazione', desc: 'Condividi con editor e visualizzatori' },
                 ]
             },
             {
-                icon: '🪄',
+                icon: 'auto_fix_high',
                 label: 'Nyra AI',
                 title: 'Nyra, la tua AI personale',
                 desc: 'Nyra è integrata direttamente nell\'editor. Migliora testi, riassumi, traduci, e molto altro — in un click.',
                 features: [
-                    { icon: 'fa-wand-magic-sparkles', title: 'Azioni rapide', desc: 'Migliora, riassumi, espandi con un click' },
-                    { icon: 'fa-comment', title: 'Chat libera', desc: 'Chiedile qualsiasi cosa sul tuo documento' },
-                    { icon: 'fa-check-double', title: 'Applica al volo', desc: 'Le modifiche si applicano direttamente' },
+                    { icon: 'auto_awesome', title: 'Azioni rapide', desc: 'Migliora, riassumi, espandi con un click' },
+                    { icon: 'chat', title: 'Chat libera', desc: 'Chiedile qualsiasi cosa sul tuo documento' },
+                    { icon: 'done_all', title: 'Applica al volo', desc: 'Le modifiche si applicano direttamente' },
                 ]
             },
             {
-                icon: '📄',
+                icon: 'file_export',
                 label: 'Formati',
                 title: 'Esporta ovunque',
                 desc: 'Esporta i tuoi documenti in Markdown, Word, PDF oppure nei formati proprietari .adxe e .adxs di Aura Docs.',
                 features: [
-                    { icon: 'fa-file-word', title: '.ADXE', desc: 'Formato modificabile nativo Aura Docs' },
-                    { icon: 'fa-lock', title: '.ADXS', desc: 'Formato sigillato, solo lettura' },
-                    { icon: 'fa-file-export', title: 'MD / DOCX / PDF', desc: 'Compatibilità universale' },
+                    { icon: 'edit_document', title: '.ADXE', desc: 'Formato modificabile nativo Aura Docs' },
+                    { icon: 'lock', title: '.ADXS', desc: 'Formato sigillato, solo lettura' },
+                    { icon: 'file_export', title: 'MD / DOCX / PDF', desc: 'Compatibilità universale' },
                 ]
             }
         ]
@@ -1994,25 +591,25 @@ const TUTORIALS = {
         id: 'tut_editor',
         steps: [
             {
-                icon: '✏️',
+                icon: 'edit',
                 label: 'Editor',
                 title: 'L\'editor visuale',
                 desc: 'Scrivi normalmente in modalità Visuale. La toolbar in alto ti dà accesso a tutti gli strumenti di formattazione.',
                 features: [
-                    { icon: 'fa-bold', title: 'Formattazione ricca', desc: 'Grassetto, corsivo, titoli, liste, link' },
-                    { icon: 'fa-image', title: 'Immagini', desc: 'Inserisci da URL, Google Drive, Dropbox' },
-                    { icon: 'fa-code', title: 'Blocchi codice', desc: 'Sintassi monospace per snippet' },
+                    { icon: 'format_bold', title: 'Formattazione ricca', desc: 'Grassetto, corsivo, titoli, liste, link' },
+                    { icon: 'image', title: 'Immagini', desc: 'Inserisci da URL, Google Drive, Dropbox' },
+                    { icon: 'code', title: 'Blocchi codice', desc: 'Sintassi monospace per snippet' },
                 ]
             },
             {
-                icon: '📝',
+                icon: 'code',
                 label: 'Markdown',
                 title: 'Modalità Letterale',
                 desc: 'Passa in modalità Letterale per scrivere direttamente in Markdown. Perfetto per chi ama avere il controllo totale.',
                 features: [
-                    { icon: 'fa-arrows-left-right', title: 'Switch istantaneo', desc: 'Passa tra Visuale e Letterale in un click' },
-                    { icon: 'fa-rotate', title: 'Sincronizzazione', desc: 'I contenuti si convertono automaticamente' },
-                    { icon: 'fa-cloud-arrow-up', title: 'Salvataggio auto', desc: 'Ogni modifica viene salvata automaticamente' },
+                    { icon: 'swap_horiz', title: 'Switch istantaneo', desc: 'Passa tra Visuale e Letterale in un click' },
+                    { icon: 'sync', title: 'Sincronizzazione', desc: 'I contenuti si convertono automaticamente' },
+                    { icon: 'cloud_upload', title: 'Salvataggio auto', desc: 'Ogni modifica viene salvata automaticamente' },
                 ]
             }
         ]
@@ -2021,14 +618,14 @@ const TUTORIALS = {
         id: 'tut_nyra',
         steps: [
             {
-                icon: '✦',
+                icon: 'auto_awesome',
                 label: 'Nyra AI',
                 title: 'Hai aperto Nyra!',
                 desc: 'Nyra può aiutarti a lavorare sul tuo documento in modo intelligente. Ecco come usarla al meglio.',
                 features: [
-                    { icon: 'fa-mouse-pointer', title: 'Azioni rapide', desc: 'Usa i bottoni preimpostati per modifiche veloci' },
-                    { icon: 'fa-text-slash', title: 'Selezione testuale', desc: 'Seleziona un testo prima di usare Nyra per modificare solo quello' },
-                    { icon: 'fa-check', title: 'Applica modifiche', desc: 'Il bottone "Applica" inserisce il testo nel documento' },
+                    { icon: 'touch_app', title: 'Azioni rapide', desc: 'Usa i bottoni preimpostati per modifiche veloci' },
+                    { icon: 'text_select_start', title: 'Selezione testuale', desc: 'Seleziona un testo prima di usare Nyra per modificare solo quello' },
+                    { icon: 'check', title: 'Applica modifiche', desc: 'Il bottone "Applica" inserisce il testo nel documento' },
                 ]
             }
         ]
@@ -2037,14 +634,14 @@ const TUTORIALS = {
         id: 'tut_collab',
         steps: [
             {
-                icon: '👥',
+                icon: 'group',
                 label: 'Collaborazione',
                 title: 'Condividi i tuoi documenti',
                 desc: 'Invita collaboratori ai tuoi documenti o alle cartelle intere, con ruoli differenziati.',
                 features: [
-                    { icon: 'fa-user-pen', title: 'Editor', desc: 'Può leggere e modificare il documento' },
-                    { icon: 'fa-eye', title: 'Visualizzatore', desc: 'Può solo leggere, senza modificare' },
-                    { icon: 'fa-link', title: 'Link pubblico', desc: 'Rendi il documento accessibile a chiunque' },
+                    { icon: 'person_edit', title: 'Editor', desc: 'Può leggere e modificare il documento' },
+                    { icon: 'visibility', title: 'Visualizzatore', desc: 'Può solo leggere, senza modificare' },
+                    { icon: 'link', title: 'Link pubblico', desc: 'Rendi il documento accessibile a chiunque' },
                 ]
             }
         ]
@@ -2053,14 +650,14 @@ const TUTORIALS = {
         id: 'tut_adx_import',
         steps: [
             {
-                icon: '📦',
+                icon: 'upload_file',
                 label: 'Importazione',
                 title: 'File Aura Docs importato',
                 desc: 'Puoi aprire file .adxe (modificabili) e .adxs (sigillati) direttamente in Aura Docs.',
                 features: [
-                    { icon: 'fa-pen', title: '.ADXE — Modificabile', desc: 'Puoi editarlo e salvarlo tra i tuoi documenti' },
-                    { icon: 'fa-lock', title: '.ADXS — Sigillato', desc: 'Solo lettura — struttura protetta dalla modifica' },
-                    { icon: 'fa-cloud-arrow-up', title: 'Salva sul cloud', desc: 'Scegli se salvarlo tra i tuoi documenti Aura' },
+                    { icon: 'edit', title: '.ADXE — Modificabile', desc: 'Puoi editarlo e salvarlo tra i tuoi documenti' },
+                    { icon: 'lock', title: '.ADXS — Sigillato', desc: 'Solo lettura — struttura protetta dalla modifica' },
+                    { icon: 'cloud_upload', title: 'Salva sul cloud', desc: 'Scegli se salvarlo tra i tuoi documenti Aura' },
                 ]
             }
         ]
@@ -2097,7 +694,7 @@ function renderTutorialStep() {
     // Header
     const header = document.getElementById('tutorial-header');
     header.innerHTML = `
-        <div class="tutorial-icon">${step.icon}</div>
+        <div class="tutorial-icon"><i class="icon filled" data-icon="${step.icon}"></i></div>
         <div class="tutorial-step-label">${step.label} · ${tutorialStep + 1} di ${total}</div>
         <div class="tutorial-title">${step.title}</div>
     `;
@@ -2106,10 +703,10 @@ function renderTutorialStep() {
     const body = document.getElementById('tutorial-body');
     let featuresHtml = '';
     if (step.features && step.features.length) {
-        featuresHtml = `<div class="tutorial-features">` + step.features.map(f => `
-            <div class="tutorial-feature">
-                <div class="tutorial-feature-icon"><i class="fas ${f.icon}"></i></div>
-                <div class="tutorial-feature-text">
+        featuresHtml = `<div>` + step.features.map(f => `
+            <div class="list-card tutorial-feature">
+                <i class="icon" data-icon="${f.icon}"></i>
+                <div class="list-text">
                     <strong>${f.title}</strong>
                     <span>${f.desc}</span>
                 </div>
@@ -2130,13 +727,13 @@ function renderTutorialStep() {
     // Next button label
     const nextBtn = document.getElementById('btn-tut-next');
     if (isLast) {
-        nextBtn.innerHTML = 'Inizia <i class="fas fa-check"></i>';
+        nextBtn.textContent = 'Inizia';
     } else {
-        nextBtn.innerHTML = 'Avanti <i class="fas fa-arrow-right"></i>';
+        nextBtn.textContent = 'Avanti';
     }
 
     // Hide skip on last step
-    document.querySelector('.btn-tut-skip').style.display = isLast ? 'none' : 'block';
+    document.querySelector('.btn-tut-skip').style.display = isLast ? 'none' : '';
 }
 
 function tutorialNext() {
@@ -2184,12 +781,12 @@ function openSaveAdxModal(payload, format) {
     document.getElementById('save-adx-title').textContent = `Salvare "${title}"?`;
     const badge = document.getElementById('save-adx-badge');
     badge.className = `save-adx-format-badge ${format}`;
-    badge.innerHTML = `<i class="fas ${isSealed ? 'fa-lock' : 'fa-file-pen'}"></i> .${format.toUpperCase()} — ${isSealed ? 'Aura Docs Sealed' : 'Aura Docs Editable'}`;
+    badge.innerHTML = `<i class="icon filled" data-icon="${isSealed ? 'lock' : 'edit_document'}"></i> .${format.toUpperCase()} — ${isSealed ? 'Aura Docs Sealed' : 'Aura Docs Editable'}`;
     const info = document.getElementById('save-adx-info');
     if (isSealed) {
-        info.innerHTML = `<i class="fas fa-info-circle"></i> Questo file <strong>.adxs</strong> è sigillato e rimarrà in <strong>sola lettura</strong> anche dopo il salvataggio. Non potrai modificarne il contenuto.`;
+        info.innerHTML = `Questo file <strong>.adxs</strong> è sigillato e rimarrà in <strong>sola lettura</strong> anche dopo il salvataggio. Non potrai modificarne il contenuto.`;
     } else {
-        info.innerHTML = `<i class="fas fa-info-circle"></i> Questo file <strong>.adxe</strong> verrà salvato tra i tuoi documenti e sarà <strong>liberamente modificabile</strong> come un documento normale.`;
+        info.innerHTML = `Questo file <strong>.adxe</strong> verrà salvato tra i tuoi documenti e sarà <strong>liberamente modificabile</strong> come un documento normale.`;
     }
     document.getElementById('save-adx-modal').style.display = 'flex';
 }
@@ -2392,16 +989,15 @@ document.getElementById('user-search-input').addEventListener('input', async (e)
     const snap = await db.collection('users').where('nome', '>=', val).where('nome', '<=', val + '\uf8ff').limit(5).get();
     resultsBox.innerHTML = '';
     if (snap.empty) {
-        resultsBox.innerHTML = '<div class="search-item" style="color:var(--text-muted);">Nessun utente trovato</div>';
+        resultsBox.innerHTML = '<div class="list-empty">Nessun utente trovato</div>';
         resultsBox.style.display = 'block';
     } else {
         snap.forEach(doc => {
             const u = doc.data();
             const div = document.createElement('div');
             div.className = 'search-item';
-            div.style.cssText = 'display:flex; align-items:center; gap:10px;';
             const photoUrl = u.profileImage || 'images/default.png';
-            div.innerHTML = `<img src="${escapeHtml(photoUrl)}" style="width:26px; height:26px; border-radius:50%; object-fit:cover; border:1px solid var(--border);"><span>${escapeHtml(`${u.nome} ${u.cognome}`)}</span>`;
+            div.innerHTML = `<img class="avatar" alt="" src="${escapeHtml(photoUrl)}"><span>${escapeHtml(`${u.nome} ${u.cognome}`)}</span>`;
             div.onclick = () => {
                 tempSelectedUser = { id: doc.id, name: `${u.nome} ${u.cognome}` };
                 document.getElementById('selected-user-display').textContent = tempSelectedUser.name;
@@ -2439,6 +1035,14 @@ async function removeCollaborator(uid) {
     }
 }
 
+// Una persona nell'elenco dei collaboratori; senza onRoleChange il ruolo è fisso.
+function collabRowHtml(photo, name, role, onRoleChange, onRemove) {
+    const controls = onRoleChange
+        ? `<div class="collab-controls"><select class="select-pill" aria-label="Ruolo" onchange="${onRoleChange}"><option value="Editor" ${role === 'Editor' ? 'selected' : ''}>Editor</option><option value="Visualizzatore" ${role === 'Visualizzatore' ? 'selected' : ''}>Visualizzatore</option></select><button class="icon-btn danger" onclick="${onRemove}" title="Rimuovi" aria-label="Rimuovi"><i class="icon" data-icon="delete"></i></button></div>`
+        : `<span class="role-badge">${escapeHtml(role)}</span>`;
+    return `<div class="list-card collab-user"><div class="person"><img class="avatar" alt="" src="${escapeHtml(photo)}"><span>${escapeHtml(name)}</span></div>${controls}</div>`;
+}
+
 async function renderCollabsList() {
     const doc = await db.collection('documents').doc(currentDocId).get();
     const listDiv = document.getElementById('active-collabs-list');
@@ -2446,7 +1050,7 @@ async function renderCollabsList() {
     document.getElementById('public-check').checked = data.isPublic || false;
     document.getElementById('public-url-container').style.display = data.isPublic ? 'block' : 'none';
     if (data.isPublic) document.getElementById('public-url-input').value = `https://docs.aurastudioitalia.it/document?id=${currentDocId}`;
-    listDiv.innerHTML = '<p style="font-weight:600; font-size:12px; margin-bottom:10px; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px;">Collaboratori</p>';
+    listDiv.innerHTML = '<p class="dialog-label">Collaboratori</p>';
     const collabs = data.collaborators;
     for (const [uid, role] of Object.entries(collabs)) {
         const uDoc = await db.collection('users').doc(uid).get();
@@ -2456,14 +1060,7 @@ async function renderCollabsList() {
             name = `${uData.nome} ${uData.cognome}`;
             photoUrl = uData.profileImage || 'images/default.png';
         }
-        const isOwner = role === 'Proprietario';
-        let roleControls = '';
-        if (isOwner) {
-            roleControls = `<span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; padding:3px 8px; border-radius:20px; background:rgba(var(--aura-rgb), 0.1); color:var(--aura-primary);">${role}</span>`;
-        } else {
-            roleControls = `<div style="display:flex; align-items:center; gap:8px;"><select onchange="updateCollaboratorRole('${uid}', this.value)" style="font-size:10px; padding:4px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-main); color:var(--text-main); outline:none;"><option value="Editor" ${role==='Editor'?'selected':''}>Editor</option><option value="Visualizzatore" ${role==='Visualizzatore'?'selected':''}>Visualizzatore</option></select><button onclick="removeCollaborator('${uid}')" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:12px;" title="Rimuovi"><i class="fas fa-trash"></i></button></div>`;
-        }
-        listDiv.innerHTML += `<div class="collab-user"><div style="display:flex; align-items:center; gap:10px;"><img src="${escapeHtml(photoUrl)}" style="width:28px; height:28px; border-radius:50%; object-fit:cover; border:1.5px solid var(--aura-primary);"><span style="font-weight:500;">${escapeHtml(name)}</span></div>${roleControls}</div>`;
+        listDiv.innerHTML += collabRowHtml(photoUrl, name, role, role === 'Proprietario' ? null : `updateCollaboratorRole('${uid}', this.value)`, `removeCollaborator('${uid}')`);
     }
 }
 
@@ -2484,7 +1081,8 @@ function showSaveStatus(state) {
     [[el, text], [mobileEl, mobileText]].forEach(([status, label]) => {
         if (!status || !label) return;
         status.style.display = 'flex';
-        status.className = state;
+        status.className = `save-status ${state}`;
+        status.querySelector('.icon').dataset.icon = { saving: 'sync', saved: 'cloud_done', error: 'cloud_off' }[state];
         status.onclick = state === 'error' ? autoSave : null;
         status.title = state === 'error' ? 'Clicca per riprovare il salvataggio' : '';
         if (state === 'saving') label.textContent = 'Salvataggio...';
@@ -2656,7 +1254,7 @@ document.addEventListener('selectionchange', () => {
 });
 
 // Premere un pulsante non deve spostare il cursore fuori dal testo.
-document.getElementById('main-toolbar').addEventListener('mousedown', event => {
+document.querySelector('.toolbar-dock').addEventListener('mousedown', event => {
     if (event.target.closest('button')) event.preventDefault();
 });
 
@@ -3049,7 +1647,7 @@ function previewImageUrl(url) {
     const prev = document.getElementById('img-preview-url');
     if (!url) { prev.innerHTML = '<span>Anteprima</span>'; pendingImageSrc = ''; return; }
     pendingImageSrc = url;
-    prev.innerHTML = `<img src="${escapeHtml(url)}" onerror="this.parentNode.innerHTML='<span style=\\'color:#ef4444;\\'>Immagine non caricabile</span>'" alt="preview">`;
+    prev.innerHTML = `<img src="${escapeHtml(url)}" onerror="this.parentNode.innerHTML='<span>Immagine non caricabile</span>'" alt="preview">`;
 }
 
 function gdriveIdFromInput(val) {
@@ -3066,7 +1664,7 @@ function previewGdrive(val) {
     if (!id) { prev.innerHTML = '<span>Anteprima</span>'; pendingImageSrc = ''; return; }
     const src = `https://drive.google.com/thumbnail?id=${id}&sz=w600`;
     pendingImageSrc = src;
-    prev.innerHTML = `<img src="${escapeHtml(src)}" onerror="this.parentNode.innerHTML='<span style=\\'color:#ef4444;\\'>File non accessibile. Controlla i permessi di condivisione.</span>'" alt="preview">`;
+    prev.innerHTML = `<img src="${escapeHtml(src)}" onerror="this.parentNode.innerHTML='<span>File non accessibile. Controlla i permessi di condivisione.</span>'" alt="preview">`;
 }
 
 function previewProton(val) {
@@ -3075,7 +1673,7 @@ function previewProton(val) {
     if (!val) { prev.innerHTML = '<span>Anteprima</span>'; pendingImageSrc = ''; return; }
     let src = val;
     pendingImageSrc = src;
-    prev.innerHTML = `<img src="${escapeHtml(src)}" onerror="this.parentNode.innerHTML='<span style=\\'color:#ef4444;\\'>Anteprima non disponibile. L\\'immagine verrà inserita con il link fornito.</span>'" alt="preview">`;
+    prev.innerHTML = `<img src="${escapeHtml(src)}" onerror="this.parentNode.innerHTML='<span>Anteprima non disponibile. L\\'immagine verrà inserita con il link fornito.</span>'" alt="preview">`;
 }
 
 function dropboxDirectUrl(val) {
@@ -3097,7 +1695,7 @@ function previewDropbox(val) {
     const src = dropboxDirectUrl(val);
     if (!src) { prev.innerHTML = '<span>Anteprima</span>'; pendingImageSrc = ''; return; }
     pendingImageSrc = src;
-    prev.innerHTML = `<img src="${escapeHtml(src)}" onerror="this.parentNode.innerHTML='<span style=\\'color:#ef4444;\\'>File non accessibile. Controlla il link e i permessi.</span>'" alt="preview">`;
+    prev.innerHTML = `<img src="${escapeHtml(src)}" onerror="this.parentNode.innerHTML='<span>File non accessibile. Controlla il link e i permessi.</span>'" alt="preview">`;
 }
 
 function insertImageFromModal() {
@@ -3140,11 +1738,10 @@ function createImageWrapper(src, width, { align = 'left', alt = '' } = {}) {
     const tb = document.createElement('div');
     tb.className = 'img-toolbar';
     tb.innerHTML = `
-        <button onclick="imgAlign(this,'left')" title="Sinistra"${align === 'left' ? ' class="active"' : ''}><i class="fas fa-align-left"></i></button>
-        <button onclick="imgAlign(this,'center')" title="Centro"${align === 'center' ? ' class="active"' : ''}><i class="fas fa-align-center"></i></button>
-        <button onclick="imgAlign(this,'right')" title="Destra"${align === 'right' ? ' class="active"' : ''}><i class="fas fa-align-right"></i></button>
-        <div class="img-tb-divider"></div>
-        <button onclick="imgRemove(this)" title="Rimuovi immagine" style="color:#ef4444;"><i class="fas fa-trash"></i></button>
+        <button onclick="imgAlign(this,'left')" title="Sinistra"${align === 'left' ? ' class="active"' : ''}><i class="icon" data-icon="format_align_left"></i></button>
+        <button onclick="imgAlign(this,'center')" title="Centro"${align === 'center' ? ' class="active"' : ''}><i class="icon" data-icon="format_align_center"></i></button>
+        <button onclick="imgAlign(this,'right')" title="Destra"${align === 'right' ? ' class="active"' : ''}><i class="icon" data-icon="format_align_right"></i></button>
+        <button onclick="imgRemove(this)" title="Rimuovi immagine"><i class="icon" data-icon="delete"></i></button>
     `;
     const handle = document.createElement('div');
     handle.className = 'img-resize-handle';
@@ -3302,12 +1899,12 @@ function renderSidebarFolders() {
         const isOwned = f._owned;
         const isShared = f._shared;
         const btn = document.createElement('button');
-        btn.className = 'sidebar-folder-item' + (sidebarFilter === id ? ' active' : '');
+        btn.className = 'nav-item sidebar-folder-item' + (sidebarFilter === id ? ' active' : '');
         btn.dataset.folderId = id;
         btn.innerHTML = `
-            <div class="sidebar-folder-dot" style="background:${escapeHtml(f.color || '#e008f6')};"></div>
+            <i class="icon filled" data-icon="folder" style="color:${escapeHtml(f.color || '#e008f6')};"></i>
             <span class="sidebar-folder-name">${escapeHtml(f.name)}</span>
-            ${isShared ? `<i class="fas fa-share-nodes" style="font-size:9px;color:var(--text-muted);flex-shrink:0;" title="Condivisa con te"></i>` : ''}
+            ${isShared ? `<i class="icon folder-shared" data-icon="group" title="Condivisa con te"></i>` : ''}
             <span class="sidebar-folder-count" id="sfolder-count-${id}"></span>
         `;
         btn.onclick = () => setSidebarFilter(id);
@@ -3389,8 +1986,8 @@ function renderFileList() {
         groupLabel.style.display = 'none';
         const isFirstDocument = allDocsCache.length === 0 && !searchQuery && (sidebarFilter === 'recenti' || sidebarFilter === 'docs');
         container.innerHTML = isFirstDocument
-            ? `<div class="filelist-empty first-document"><div class="empty-state-icon"><i class="fas fa-file-lines"></i></div><h3>Crea il tuo primo documento</h3><p>Appunti, progetti e idee: tutto quello che scrivi, in un unico posto.</p><button class="empty-create-doc" onclick="createNewDoc()"><i class="fas fa-plus"></i> Nuovo documento</button></div>`
-            : `<div class="filelist-empty"><div class="empty-state-icon"><i class="fas fa-magnifying-glass"></i></div><h3>Nessun documento trovato</h3><p>Prova con un altro termine o seleziona una cartella diversa.</p></div>`;
+            ? `<div class="filelist-empty first-document"><div class="empty-state-icon"><i class="icon filled" data-icon="description"></i></div><h3>Crea il tuo primo documento</h3><p>Appunti, progetti e idee: tutto quello che scrivi, in un unico posto.</p><button class="btn btn-filled btn-lg" onclick="createNewDoc()"><i class="icon" data-icon="add"></i> Nuovo documento</button></div>`
+            : `<div class="filelist-empty"><div class="empty-state-icon"><i class="icon" data-icon="search"></i></div><h3>Nessun documento trovato</h3><p>Prova con un altro termine o seleziona una cartella diversa.</p></div>`;
         return;
     }
 
@@ -3422,7 +2019,9 @@ function renderFileList() {
 function renderFileRow(container, id, data) {
     const row = document.createElement('div');
     row.className = 'filelist-row';
+    row.tabIndex = 0;
     row.onclick = () => openDoc(id, data);
+    row.onkeydown = (e) => { if (e.key === 'Enter' && e.target === row) openDoc(id, data); };
     row.oncontextmenu = (e) => { if (Object.keys(allFolders).length > 0) openDocFolderMenu(e, id); };
 
     const timeStr = formatRelativeTime(data.updatedAt);
@@ -3432,27 +2031,23 @@ function renderFileRow(container, id, data) {
     let locationHtml = '';
     if (data.folderId && allFolders[data.folderId]) {
         const f = allFolders[data.folderId];
-        locationHtml = `<span style="width:8px;height:8px;border-radius:50%;background:${escapeHtml(f.color)};display:inline-block;flex-shrink:0;"></span> <span class="filelist-location-name">${escapeHtml(f.name)}</span>`;
+        locationHtml = `<i class="icon filled" data-icon="folder" style="color:${escapeHtml(f.color)};"></i> <span class="filelist-location-name">${escapeHtml(f.name)}</span>`;
     } else {
-        locationHtml = `<i class="fas fa-inbox"></i> I miei file`;
+        locationHtml = `<i class="icon" data-icon="inbox"></i> I miei file`;
     }
 
     row.innerHTML = `
         <div class="filelist-name">
-            <div class="filelist-icon${data.isSealed ? ' adxs' : ''}"><i class="fas ${data.isSealed ? 'fa-lock' : 'fa-file-lines'}"></i></div>
+            <div class="filelist-icon${data.isSealed ? ' adxs' : ''}"><i class="icon filled" data-icon="${data.isSealed ? 'lock' : 'description'}"></i></div>
             <span class="filelist-title">${escapeHtml(data.title || 'Senza titolo')}</span>
         </div>
         <div class="filelist-cell filelist-cell-visto">${timeStr}</div>
         <div class="filelist-cell filelist-cell-creato">
-            <i class="fas ${isMe ? 'fa-user' : role === 'Editor' ? 'fa-pen' : 'fa-eye'}" aria-hidden="true"></i>
+            <i class="icon" data-icon="${isMe ? 'person' : role === 'Editor' ? 'edit' : 'visibility'}"></i>
             <span>${isMe ? 'Proprietario' : escapeHtml(role)}</span>
         </div>
-        <div class="filelist-location filelist-cell-loc">${locationHtml}</div>
-        <div style="display:flex; justify-content:center;">
-            <button class="filelist-menu-btn" title="Sposta in cartella" aria-label="Sposta in cartella" onclick="event.stopPropagation(); openDocFolderMenu(event, '${id}')">
-                <i class="fas fa-ellipsis-v"></i>
-            </button>
-        </div>
+        <div class="filelist-cell filelist-cell-loc">${locationHtml}</div>
+        <button class="icon-btn filelist-menu-btn" title="Sposta in cartella" aria-label="Sposta in cartella" onclick="event.stopPropagation(); openDocFolderMenu(event, '${id}')"><i class="icon" data-icon="more_vert"></i></button>
     `;
 
     container.appendChild(row);
@@ -3519,9 +2114,7 @@ function openDoc(id, data) {
     document.getElementById('btn-delete').style.display = (role === 'Proprietario') ? 'flex' : 'none';
     document.getElementById('dashboard-view').style.display = 'none';
     document.getElementById('editor-view').style.display = 'flex';
-    document.getElementById('doc-title-container').style.display = 'flex';
-    document.getElementById('close-editor').style.display = 'flex';
-    document.getElementById('user-trigger').classList.add('editor-visible');
+    document.body.classList.add('editing');
     document.getElementById('doc-title-input').value = data.title || 'Senza titolo';
     applyDocumentFont(data.fontFamily, data.fontSize);
     loadEditorContent(data.content);
@@ -3590,9 +2183,14 @@ function renderColorPicker() {
     const picker = document.getElementById('folder-color-picker');
     picker.innerHTML = '';
     FOLDER_COLORS.forEach(color => {
-        const swatch = document.createElement('div');
-        swatch.className = 'folder-color-swatch' + (color === selectedFolderColor ? ' selected' : '');
+        const swatch = document.createElement('button');
+        const isSelected = color === selectedFolderColor;
+        swatch.type = 'button';
+        swatch.className = 'folder-color-swatch' + (isSelected ? ' selected' : '');
         swatch.style.background = color;
+        swatch.setAttribute('aria-label', `Colore ${color}`);
+        swatch.setAttribute('aria-pressed', String(isSelected));
+        if (isSelected) swatch.innerHTML = '<i class="icon" data-icon="check"></i>';
         swatch.onclick = () => { selectedFolderColor = color; renderColorPicker(); };
         picker.appendChild(swatch);
     });
@@ -3622,7 +2220,7 @@ function openFolderCtxMenu(e, folderId) {
     const rect = e.currentTarget ? e.currentTarget.getBoundingClientRect() : null;
     let left = rect ? rect.left : e.clientX;
     let top = rect ? rect.bottom + 4 : e.clientY + 4;
-    if (left + 180 > window.innerWidth) left = window.innerWidth - 190;
+    if (left + 232 > window.innerWidth) left = window.innerWidth - 240;
     menu.style.left = left + 'px';
     menu.style.top = top + 'px';
 }
@@ -3662,7 +2260,7 @@ function openFolderShareModal(folderId) {
     const f = allFolders[folderId];
     if (!f) return;
     ctxMenuFolderId = folderId;
-    document.getElementById('folder-share-dot').style.background = f.color || '#e008f6';
+    document.getElementById('folder-share-dot').style.color = f.color || '#e008f6';
     document.getElementById('folder-share-name').textContent = f.name;
     document.getElementById('folder-share-search').value = '';
     document.getElementById('folder-share-search-results').style.display = 'none';
@@ -3687,7 +2285,7 @@ async function folderShareSearch(val) {
         .where('nome', '>=', val).where('nome', '<=', val + '\uf8ff').limit(5).get();
     resultsBox.innerHTML = '';
     if (snap.empty) {
-        resultsBox.innerHTML = '<div class="search-item" style="color:var(--text-muted);">Nessun utente trovato</div>';
+        resultsBox.innerHTML = '<div class="list-empty">Nessun utente trovato</div>';
         resultsBox.style.display = 'block';
     } else {
         snap.forEach(doc => {
@@ -3695,9 +2293,8 @@ async function folderShareSearch(val) {
             if (doc.id === auth.currentUser.uid) return;
             const div = document.createElement('div');
             div.className = 'search-item';
-            div.style.cssText = 'display:flex; align-items:center; gap:10px;';
             const photoUrl = u.profileImage || 'images/default.png';
-            div.innerHTML = `<img src="${escapeHtml(photoUrl)}" style="width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid var(--border);"><span>${escapeHtml(`${u.nome} ${u.cognome}`)}</span>`;
+            div.innerHTML = `<img class="avatar" alt="" src="${escapeHtml(photoUrl)}"><span>${escapeHtml(`${u.nome} ${u.cognome}`)}</span>`;
             div.onclick = () => {
                 folderShareTempUser = { id: doc.id, name: `${u.nome} ${u.cognome}`, photo: photoUrl };
                 document.getElementById('folder-share-selected-user').textContent = folderShareTempUser.name;
@@ -3736,7 +2333,7 @@ async function addFolderCollaborator() {
 
 async function renderFolderShareCollabs(folderId) {
     const listDiv = document.getElementById('folder-share-collabs-list');
-    listDiv.innerHTML = '<p style="font-weight:600; font-size:12px; margin-bottom:10px; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px;">Collaboratori</p>';
+    listDiv.innerHTML = '<p class="dialog-label">Collaboratori</p>';
     const folderDoc = await db.collection('folders').doc(folderId).get();
     const data = folderDoc.data();
     const collabs = data.collaborators || {};
@@ -3748,14 +2345,7 @@ async function renderFolderShareCollabs(folderId) {
         ownerName = `${od.nome} ${od.cognome}`;
         ownerPhoto = od.profileImage || 'images/default.png';
     }
-    listDiv.innerHTML += `
-        <div class="collab-user">
-            <div style="display:flex;align-items:center;gap:10px;">
-                <img src="${escapeHtml(ownerPhoto)}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--aura-primary);">
-                <span style="font-weight:500;">${ownerDoc.id === auth.currentUser.uid ? 'Io' : escapeHtml(ownerName)}</span>
-            </div>
-            <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;padding:3px 8px;border-radius:20px;background:rgba(var(--aura-rgb), 0.1);color:var(--aura-primary);">Proprietario</span>
-        </div>`;
+    listDiv.innerHTML += collabRowHtml(ownerPhoto, ownerDoc.id === auth.currentUser.uid ? 'Io' : ownerName, 'Proprietario');
     for (const [uid, role] of Object.entries(collabs)) {
         const uDoc = await db.collection('users').doc(uid).get();
         let name = uid, photo = 'images/default.png';
@@ -3764,23 +2354,10 @@ async function renderFolderShareCollabs(folderId) {
             name = `${ud.nome} ${ud.cognome}`;
             photo = ud.profileImage || 'images/default.png';
         }
-        listDiv.innerHTML += `
-            <div class="collab-user">
-                <div style="display:flex;align-items:center;gap:10px;">
-                    <img src="${escapeHtml(photo)}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border);">
-                    <span style="font-weight:500;">${escapeHtml(name)}</span>
-                </div>
-                <div style="display:flex;align-items:center;gap:8px;">
-                    <select onchange="updateFolderCollabRole('${folderId}','${uid}',this.value)" style="font-size:10px;padding:4px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-main);color:var(--text-main);outline:none;">
-                        <option value="Editor" ${role==='Editor'?'selected':''}>Editor</option>
-                        <option value="Visualizzatore" ${role==='Visualizzatore'?'selected':''}>Visualizzatore</option>
-                    </select>
-                    <button onclick="removeFolderCollab('${folderId}','${uid}')" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:12px;" title="Rimuovi"><i class="fas fa-trash"></i></button>
-                </div>
-            </div>`;
+        listDiv.innerHTML += collabRowHtml(photo, name, role, `updateFolderCollabRole('${folderId}','${uid}',this.value)`, `removeFolderCollab('${folderId}','${uid}')`);
     }
     if (Object.keys(collabs).length === 0) {
-        listDiv.innerHTML += `<p style="font-size:12px; color:var(--text-muted); text-align:center; padding:12px 0;">Nessun collaboratore ancora.</p>`;
+        listDiv.innerHTML += `<p class="list-empty">Nessun collaboratore ancora.</p>`;
     }
 }
 
@@ -3817,14 +2394,11 @@ function openDocFolderMenu(e, docId) {
     document.querySelectorAll('.doc-folder-popup').forEach(el => el.remove());
     const folderIds = Object.keys(allFolders);
     const menu = document.createElement('div');
-    menu.className = 'folder-ctx-menu doc-folder-popup';
-    const x = Math.min(e.clientX, window.innerWidth - 180);
-    const y = e.clientY + 4;
-    menu.style.cssText = `position:fixed; z-index:9999; left:${x}px; top:${y}px;`;
-    menu.innerHTML = `<div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-muted); padding:6px 12px 4px;">Sposta in cartella</div>`;
+    menu.className = 'menu folder-ctx-menu doc-folder-popup';
+    menu.innerHTML = `<div class="menu-title">Sposta in cartella</div>`;
     const noneItem = document.createElement('div');
-    noneItem.className = 'folder-ctx-item';
-    noneItem.innerHTML = `<i class="fas fa-times" style="color:var(--text-muted);"></i> Nessuna cartella`;
+    noneItem.className = 'menu-item';
+    noneItem.innerHTML = `<i class="icon" data-icon="close"></i> Nessuna cartella`;
     noneItem.onclick = async () => {
         await db.collection('documents').doc(docId).update({ folderId: firebase.firestore.FieldValue.delete() });
         menu.remove();
@@ -3833,8 +2407,8 @@ function openDocFolderMenu(e, docId) {
     folderIds.forEach(fid => {
         const f = allFolders[fid];
         const item = document.createElement('div');
-        item.className = 'folder-ctx-item';
-        item.innerHTML = `<span style="width:10px;height:10px;border-radius:50%;background:${escapeHtml(f.color)};display:inline-block;flex-shrink:0;"></span> <span class="filelist-location-name">${escapeHtml(f.name)}</span>`;
+        item.className = 'menu-item';
+        item.innerHTML = `<i class="icon filled" data-icon="folder" style="color:${escapeHtml(f.color)};"></i> <span class="filelist-location-name">${escapeHtml(f.name)}</span>`;
         item.onclick = async () => {
             await db.collection('documents').doc(docId).update({ folderId: fid });
             menu.remove();
@@ -3842,6 +2416,8 @@ function openDocFolderMenu(e, docId) {
         menu.appendChild(item);
     });
     document.body.appendChild(menu);
+    menu.style.left = Math.max(8, Math.min(e.clientX, window.innerWidth - menu.offsetWidth - 8)) + 'px';
+    menu.style.top = Math.max(8, Math.min(e.clientY + 4, window.innerHeight - menu.offsetHeight - 8)) + 'px';
     setTimeout(() => document.addEventListener('click', () => menu.remove(), { once: true }), 0);
 }
 
@@ -3865,17 +2441,17 @@ function getMarkdownContent() {
 }
 function showSpinner(optId) {
     const caret = document.querySelector(`#${optId} .export-caret`);
-    if (caret) caret.outerHTML = '<div class="export-spinner"></div>';
+    if (caret) caret.outerHTML = '<div class="loading small export-spinner"></div>';
     document.getElementById(optId).classList.add('busy');
 }
 function showCaret(optId) {
     const spinner = document.querySelector(`#${optId} .export-spinner`);
-    if (spinner) spinner.outerHTML = '<i class="fas fa-chevron-right export-caret"></i>';
+    if (spinner) spinner.outerHTML = '<i class="icon export-caret" data-icon="chevron_right"></i>';
     document.getElementById(optId).classList.remove('busy');
 }
 function showToast(msg) {
     const el = document.createElement('div');
-    el.className = 'export-toast';
+    el.className = 'snackbar';
     el.textContent = msg;
     document.body.appendChild(el);
     setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, 2800);
@@ -4058,9 +2634,7 @@ function openAdxDocument(payload) {
 
     document.getElementById('dashboard-view').style.display = 'none';
     document.getElementById('editor-view').style.display = 'flex';
-    document.getElementById('doc-title-container').style.display = 'flex';
-    document.getElementById('close-editor').style.display = 'flex';
-    document.getElementById('user-trigger').classList.add('editor-visible');
+    document.body.classList.add('editing');
     document.getElementById('doc-title-input').value = title;
 
     document.getElementById('main-toolbar').style.display = 'flex';
@@ -4097,26 +2671,13 @@ function applySealedUi(isSealed) {
 
 // canManage: il contenuto è bloccato, ma condivisione ed eliminazione restano possibili.
 function disableToolbarForReadOnly(canManage = false) {
-    const toolbar = document.getElementById('main-toolbar');
-    // Disable ALL interactive elements in toolbar
-    const all = toolbar.querySelectorAll('button, select, input');
-    all.forEach(el => {
-        el.disabled = true;
-        el.style.opacity = '0.3';
-        el.style.pointerEvents = 'none';
-        el.style.cursor = 'not-allowed';
-    });
-    // Re-enable only Export and Nyra (read-only mode)
-    const exportBtns = toolbar.querySelectorAll(canManage ? '[title="Esporta"], [title="Collaborazione"], #btn-delete' : '[title="Esporta"]');
-    exportBtns.forEach(b => { b.disabled = false; b.style.opacity = '1'; b.style.pointerEvents = 'auto'; b.style.cursor = 'pointer'; });
-    const nyraBtn = document.getElementById('nyra-toolbar-btn');
-    if (nyraBtn) { nyraBtn.disabled = false; nyraBtn.style.opacity = '1'; nyraBtn.style.pointerEvents = 'auto'; nyraBtn.style.cursor = 'pointer'; }
+    document.querySelectorAll('#main-toolbar :is(button, select, input)').forEach(el => { el.disabled = true; });
+    document.getElementById('btn-share').disabled = !canManage;
 }
 
 function enableToolbarForEdit() {
-    const toolbar = document.getElementById('main-toolbar');
-    const all = toolbar.querySelectorAll('button, select, input');
-    all.forEach(el => { el.disabled = false; el.style.opacity = ''; el.style.pointerEvents = ''; });
+    document.querySelectorAll('#main-toolbar :is(button, select, input)').forEach(el => { el.disabled = false; });
+    document.getElementById('btn-share').disabled = false;
 }
 
 async function deleteDoc() {
@@ -4245,22 +2806,22 @@ function nyraAppendMessage(role, html, actions = {}) {
     else { bubble.textContent = html; }
     if (actions.proposal) {
         const previewBtn = document.createElement('button');
-        previewBtn.className = 'nyra-preview-btn';
-        previewBtn.innerHTML = '<i class="fas fa-code-compare" aria-hidden="true"></i> Anteprima modifiche';
+        previewBtn.className = 'btn nyra-preview-btn';
+        previewBtn.innerHTML = '<i class="icon" data-icon="compare"></i> Anteprima modifiche';
         previewBtn.onclick = () => openNyraPreview(actions.proposal);
         bubble.appendChild(previewBtn);
     }
     if (actions.retry) {
         const retryBtn = document.createElement('button');
-        retryBtn.className = 'nyra-retry-btn';
-        retryBtn.innerHTML = '<i class="fas fa-rotate-right" aria-hidden="true"></i> Riprova';
+        retryBtn.className = 'btn nyra-retry-btn';
+        retryBtn.innerHTML = '<i class="icon" data-icon="refresh"></i> Riprova';
         retryBtn.onclick = () => nyraRetryLastRequest();
         bubble.appendChild(retryBtn);
     }
     if (actions.restorePointId) {
         const restoreBtn = document.createElement('button');
-        restoreBtn.className = 'nyra-restore-btn';
-        restoreBtn.innerHTML = '<i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Ripristina versione precedente';
+        restoreBtn.className = 'btn nyra-restore-btn';
+        restoreBtn.innerHTML = '<i class="icon" data-icon="history"></i> Ripristina versione precedente';
         restoreBtn.title = 'Punto di ripristino disponibile solo per questa sessione';
         restoreBtn.onclick = () => restoreNyraPoint(actions.restorePointId);
         bubble.appendChild(restoreBtn);
@@ -4281,8 +2842,7 @@ function nyraShowTyping() {
     label.textContent = 'Nyra';
     block.appendChild(label);
     const typing = document.createElement('div');
-    typing.className = 'nyra-typing';
-    typing.innerHTML = '<span></span><span></span><span></span>';
+    typing.className = 'loading small nyra-typing';
     block.appendChild(typing);
     container.appendChild(block);
     container.scrollTop = container.scrollHeight;
@@ -4757,7 +3317,7 @@ function openNyraPreview(proposal) {
     if (!changeNumber) {
         const empty = document.createElement('p');
         empty.textContent = 'La proposta non introduce differenze rispetto al documento.';
-        empty.style.cssText = 'padding:24px 12px;text-align:center;color:var(--text-secondary);font-size:13px;';
+        empty.className = 'list-empty';
         list.appendChild(empty);
     }
 
@@ -4820,8 +3380,8 @@ function applySelectedNyraChanges() {
     applyTextToDoc(nextDocument);
 
     const restoreButton = document.createElement('button');
-    restoreButton.className = 'nyra-restore-btn';
-    restoreButton.innerHTML = '<i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Ripristina versione precedente';
+    restoreButton.className = 'btn nyra-restore-btn';
+    restoreButton.innerHTML = '<i class="icon" data-icon="history"></i> Ripristina versione precedente';
     restoreButton.title = 'Punto di ripristino disponibile solo per questa sessione';
     restoreButton.onclick = () => restoreNyraPoint(restorePoint.id);
     proposal.bubble?.appendChild(document.createElement('br'));
