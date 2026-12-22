@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aura Docs</title>
     <link rel="icon" href="images/auradocs.svg" type="image/png">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Roboto:wght@300;400;700&family=Open+Sans:wght@300;400;600&family=Playfair+Display:wght@400;700&family=Courier+Prime&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://account.aurastudioitalia.it/aura-auth.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/diff@5.2.0/dist/diff.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/turndown/7.1.2/turndown.min.js"></script>
@@ -17,13 +17,14 @@
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="aura-format.js"></script>
 
     <style>
         :root {
             --aura-primary: #e008f6;
             --aura-secondary: #803afb;
             --aura-gradient: linear-gradient(135deg, #e008f6 0%, #803afb 100%);
-            --aura-glow: 0 0 20px rgba(224, 8, 246, 0.25);
+            --aura-glow: 0 0 20px rgba(var(--aura-rgb), 0.25);
             --bg-main: #f4f5f8;
             --bg-card: #ffffff;
             --bg-hover: #fafafa;
@@ -31,7 +32,7 @@
             --text-secondary: #6b7280;
             --text-muted: #9ca3af;
             --border: #e5e7eb;
-            --border-focus: rgba(224, 8, 246, 0.4);
+            --border-focus: rgba(var(--aura-rgb), 0.4);
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
             --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
             --shadow-lg: 0 12px 40px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.06);
@@ -54,7 +55,7 @@
                 --text-secondary: #8b95a1;
                 --text-muted: #5a6272;
                 --border: #252830;
-                --border-focus: rgba(224, 8, 246, 0.5);
+                --border-focus: rgba(var(--aura-rgb), 0.5);
                 --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
                 --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
                 --shadow-lg: 0 12px 40px rgba(0,0,0,0.5);
@@ -66,7 +67,7 @@
         body { background-color: var(--bg-main); color: var(--text-main); height: 100vh; overflow: hidden; }
 
         /* ── HEADER ── */
-        header {
+        body > header {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -94,7 +95,7 @@
             background: transparent;
             font-size: 13px;
         }
-        #close-editor:hover { background: rgba(224, 8, 246, 0.08); color: var(--aura-primary); border-color: var(--border-focus); }
+        #close-editor:hover { background: rgba(var(--aura-rgb), 0.08); color: var(--aura-primary); border-color: var(--border-focus); }
 
         .brand-logo { width: 36px; height: 36px; cursor: pointer; transition: var(--transition); border-radius: 10px; }
         .brand-logo:hover { transform: scale(1.05); }
@@ -113,7 +114,7 @@
             max-width: 280px;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
-        #doc-title-input:focus { background: rgba(224, 8, 246, 0.04); border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(224, 8, 246, 0.08); }
+        #doc-title-input:focus { background: rgba(var(--aura-rgb), 0.04); border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(var(--aura-rgb), 0.08); }
 
         .mode-switch {
             display: flex; background: var(--bg-main);
@@ -129,7 +130,7 @@
             transition: var(--transition);
             text-transform: uppercase; letter-spacing: 0.6px;
         }
-        .mode-btn.active { background: var(--aura-gradient); color: white; box-shadow: 0 2px 10px rgba(224, 8, 246, 0.35); }
+        .mode-btn.active { background: var(--aura-gradient); color: white; box-shadow: 0 2px 10px rgba(var(--aura-rgb), 0.35); }
 
         #save-status {
             font-size: 11px; color: var(--text-muted);
@@ -209,10 +210,10 @@
             font-size: 13px; font-weight: 600;
             background: var(--aura-gradient); color: white;
             border: none; cursor: pointer; transition: var(--transition);
-            box-shadow: 0 4px 14px rgba(224, 8, 246, 0.3);
+            box-shadow: 0 4px 14px rgba(var(--aura-rgb), 0.3);
             margin-bottom: 16px; width: 100%;
         }
-        .sidebar-btn-new:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(224, 8, 246, 0.4); }
+        .sidebar-btn-new:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(var(--aura-rgb), 0.4); }
         .sidebar-btn-new:active { transform: translateY(0); }
 
         .sidebar-section-label {
@@ -239,7 +240,7 @@
             text-decoration: none; border: none; background: none; width: 100%; text-align: left;
         }
         .sidebar-nav-item:hover { background: var(--bg-hover); color: var(--text-main); }
-        .sidebar-nav-item.active { background: rgba(224,8,246,0.08); color: var(--aura-primary); font-weight: 600; }
+        .sidebar-nav-item.active { background: rgba(var(--aura-rgb), 0.08); color: var(--aura-primary); font-weight: 600; }
         .sidebar-nav-item i { width: 16px; text-align: center; font-size: 13px; flex-shrink: 0; }
 
         .sidebar-folders-scroll { flex: 1; overflow-y: auto; margin-top: 4px; }
@@ -254,7 +255,7 @@
             border: none; background: none; width: 100%; text-align: left;
         }
         .sidebar-folder-item:hover { background: var(--bg-hover); color: var(--text-main); }
-        .sidebar-folder-item.active { background: rgba(224,8,246,0.07); color: var(--text-main); font-weight: 600; }
+        .sidebar-folder-item.active { background: rgba(var(--aura-rgb), 0.07); color: var(--text-main); font-weight: 600; }
         .sidebar-folder-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
         .sidebar-folder-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .sidebar-folder-count {
@@ -321,8 +322,8 @@
             justify-content: space-between;
             gap: 12px;
             padding: 6px 18px;
-            border-bottom: 1px solid rgba(224, 8, 246, 0.12);
-            background: rgba(224, 8, 246, 0.045);
+            border-bottom: 1px solid rgba(var(--aura-rgb), 0.12);
+            background: rgba(var(--aura-rgb), 0.045);
             color: var(--text-secondary);
             font-size: 12px;
             flex-shrink: 0;
@@ -354,13 +355,13 @@
             display: flex; align-items: center; gap: 7px;
             padding: 7px 14px; border-radius: 50px;
             font-size: 12px; font-weight: 600;
-            border: 1.5px solid rgba(224,8,246,0.35);
-            background: rgba(224,8,246,0.06);
+            border: 1.5px solid rgba(var(--aura-rgb), 0.35);
+            background: rgba(var(--aura-rgb), 0.06);
             color: var(--aura-primary);
             cursor: pointer; transition: var(--transition);
             font-family: 'Poppins', sans-serif;
         }
-        .btn-import-adx:hover { background: rgba(224,8,246,0.12); border-color: var(--aura-primary); }
+        .btn-import-adx:hover { background: rgba(var(--aura-rgb), 0.12); border-color: var(--aura-primary); }
         .btn-import-adx i { font-size: 11px; }
         .mobile-new-doc {
             align-items: center; justify-content: center; gap: 7px;
@@ -418,19 +419,18 @@
         }
         .filelist-icon {
             width: 28px; height: 28px; border-radius: 6px;
-            background: rgba(224,8,246,0.08);
+            background: rgba(var(--aura-rgb), 0.08);
             display: grid; place-items: center;
             color: var(--aura-primary); font-size: 13px; flex-shrink: 0;
         }
         /* ADXS icon style */
         .filelist-icon.adxs {
-            background: rgba(128,58,251,0.1);
+            background: rgba(var(--aura-rgb), 0.1);
             color: var(--aura-secondary);
         }
         .filelist-title { font-size: 13px; font-weight: 500; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         .filelist-cell { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
-        .filelist-creator-avatar { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
 
         .filelist-location { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
         .filelist-location i { font-size: 12px; color: var(--text-muted); }
@@ -509,29 +509,29 @@
             cursor: pointer; border-radius: var(--radius-sm); transition: var(--transition);
             outline: none; font-size: 12px; flex-shrink: 0;
         }
-        .toolbar button:hover { background: rgba(224, 8, 246, 0.1); color: var(--aura-primary); }
+        .toolbar button:hover { background: rgba(var(--aura-rgb), 0.1); color: var(--aura-primary); }
         .toolbar button.danger:hover { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
-        .toolbar button.active-format { background: rgba(224, 8, 246, 0.12); color: var(--aura-primary); }
+        .toolbar button.active-format { background: rgba(var(--aura-rgb), 0.12); color: var(--aura-primary); }
 
         .toolbar button.nyra-btn {
             width: 30px; height: 30px;
             font-size: 12px;
-            background: rgba(224, 8, 246, 0.08);
+            background: rgba(var(--aura-rgb), 0.08);
             color: var(--aura-primary);
-            border: 1px solid rgba(224, 8, 246, 0.2);
+            border: 1px solid rgba(var(--aura-rgb), 0.2);
             border-radius: var(--radius-sm);
         }
         .toolbar button.nyra-btn:hover {
             background: var(--aura-gradient);
             color: white;
             border-color: transparent;
-            box-shadow: 0 4px 14px rgba(224, 8, 246, 0.35);
+            box-shadow: 0 4px 14px rgba(var(--aura-rgb), 0.35);
         }
         .toolbar button.nyra-btn.active {
             background: var(--aura-gradient);
             color: white;
             border-color: transparent;
-            box-shadow: 0 4px 14px rgba(224, 8, 246, 0.35);
+            box-shadow: 0 4px 14px rgba(var(--aura-rgb), 0.35);
         }
 
         .toolbar select {
@@ -577,35 +577,6 @@
             color: var(--text-main);
         }
         #visual-editor:focus-visible { outline: none; }
-        #visual-editor h1 { font-size: 2em; font-weight: 700; margin: 0.8em 0 0.4em; letter-spacing: -0.5px; }
-        #visual-editor h2 { font-size: 1.5em; font-weight: 600; margin: 0.8em 0 0.4em; }
-        #visual-editor p { margin-bottom: 0.8em; }
-        #visual-editor ul, #visual-editor ol { padding-left: 1.5em; margin-bottom: 0.8em; }
-        #visual-editor li { margin-bottom: 0.3em; }
-        #visual-editor a { color: var(--aura-primary); text-decoration: underline; text-underline-offset: 3px; }
-        #visual-editor strong { font-weight: 700; }
-        #visual-editor em { font-style: italic; }
-        #visual-editor code { font-family: 'Courier Prime', monospace; font-size: 0.88em; background: rgba(224, 8, 246, 0.07); padding: 2px 6px; border-radius: 4px; color: var(--aura-primary); }
-        #visual-editor blockquote { border-left: 3px solid var(--aura-primary); padding-left: 16px; color: var(--text-secondary); font-style: italic; margin: 1em 0; }
-        #visual-editor pre {
-            background: #1e1e2e;
-            border-radius: 8px;
-            padding: 16px 18px;
-            margin: 1em 0;
-            overflow-x: auto;
-            border: 1px solid rgba(224,8,246,0.15);
-        }
-        #visual-editor pre code {
-            background: transparent;
-            color: #cdd6f4;
-            font-size: 0.85em;
-            padding: 0;
-            border-radius: 0;
-            display: block;
-            white-space: pre;
-            font-family: 'Courier Prime', 'Courier New', monospace;
-        }
-
         /* ── IMAGES IN EDITOR ── */
         .doc-image-wrapper {
             display: block;
@@ -629,17 +600,7 @@
         }
         .doc-image-wrapper.selected img {
             outline: 2px solid var(--aura-primary);
-            box-shadow: 0 0 0 4px rgba(224,8,246,0.15), var(--shadow-md);
-        }
-
-        /* Plain img tags from markdown (not yet wrapped) */
-        #visual-editor img:not(.doc-image-wrapper img) {
-            display: block;
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: var(--shadow-md);
-            margin: 16px 0;
+            box-shadow: 0 0 0 4px rgba(var(--aura-rgb), 0.15), var(--shadow-md);
         }
 
         .img-toolbar {
@@ -666,8 +627,8 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 11px; transition: var(--transition);
         }
-        .img-toolbar button:hover { background: rgba(224,8,246,0.1); color: var(--aura-primary); }
-        .img-toolbar button.active { background: rgba(224,8,246,0.15); color: var(--aura-primary); }
+        .img-toolbar button:hover { background: rgba(var(--aura-rgb), 0.1); color: var(--aura-primary); }
+        .img-toolbar button.active { background: rgba(var(--aura-rgb), 0.15); color: var(--aura-primary); }
         .img-toolbar .img-tb-divider { width: 1px; height: 16px; background: var(--border); margin: 0 2px; }
 
         .img-resize-handle {
@@ -678,6 +639,7 @@
             background: var(--aura-primary);
             border-radius: 3px;
             cursor: se-resize;
+            touch-action: none;
             z-index: 301;
         }
         .doc-image-wrapper.selected .img-resize-handle { display: block; }
@@ -719,7 +681,7 @@
             background: var(--aura-gradient);
             display: grid; place-items: center;
             font-size: 13px; color: #fff;
-            box-shadow: 0 4px 12px rgba(224,8,246,0.3);
+            box-shadow: 0 4px 12px rgba(var(--aura-rgb), 0.3);
             flex-shrink: 0;
         }
         .nyra-panel-title {
@@ -764,8 +726,8 @@
         }
         .nyra-quick-btn i { font-size: 12px; color: var(--aura-primary); flex-shrink: 0; }
         .nyra-quick-btn:hover {
-            background: rgba(224, 8, 246, 0.06);
-            border-color: rgba(224, 8, 246, 0.25);
+            background: rgba(var(--aura-rgb), 0.06);
+            border-color: rgba(var(--aura-rgb), 0.25);
             color: var(--text-main);
         }
         .nyra-quick-btn:active { transform: scale(0.97); }
@@ -798,8 +760,8 @@
         @keyframes nyraIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
 
         .nyra-msg.user {
-            background: rgba(224, 8, 246, 0.1);
-            border: 1px solid rgba(224, 8, 246, 0.18);
+            background: rgba(var(--aura-rgb), 0.1);
+            border: 1px solid rgba(var(--aura-rgb), 0.18);
             border-bottom-right-radius: 4px; color: var(--text-main);
         }
         .nyra-msg.bot {
@@ -810,7 +772,7 @@
         .nyra-msg.bot p:last-child { margin-bottom: 0; }
         .nyra-msg.bot strong { font-weight: 700; }
         .nyra-msg.bot em { font-style: italic; }
-        .nyra-msg.bot code { font-family: 'Courier Prime', monospace; font-size: 0.85em; background: rgba(224,8,246,0.07); padding: 1px 5px; border-radius: 3px; color: var(--aura-primary); }
+        .nyra-msg.bot code { font-family: 'Courier Prime', monospace; font-size: 0.85em; background: rgba(var(--aura-rgb), 0.07); padding: 1px 5px; border-radius: 3px; color: var(--aura-primary); }
 
         .nyra-apply-btn {
             display: inline-flex; align-items: center; gap: 5px;
@@ -820,9 +782,9 @@
             font-family: 'Poppins', sans-serif;
             font-size: 11px; font-weight: 600;
             transition: var(--transition);
-            box-shadow: 0 3px 10px rgba(224,8,246,0.25);
+            box-shadow: 0 3px 10px rgba(var(--aura-rgb), 0.25);
         }
-        .nyra-apply-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(224,8,246,0.35); }
+        .nyra-apply-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(var(--aura-rgb), 0.35); }
         .nyra-apply-btn:active { transform: scale(0.96); }
         .nyra-apply-btn i { font-size: 10px; }
 
@@ -852,7 +814,7 @@
             border-radius: 16px; padding: 6px 6px 6px 12px;
             transition: var(--transition);
         }
-        .nyra-input-row:focus-within { border-color: rgba(224, 8, 246, 0.4); background: var(--bg-card); }
+        .nyra-input-row:focus-within { border-color: rgba(var(--aura-rgb), 0.4); background: var(--bg-card); }
         #nyra-input {
             flex: 1; background: none; border: none;
             color: var(--text-main); font-family: 'Poppins', sans-serif;
@@ -870,7 +832,7 @@
             display: grid; place-items: center;
             flex-shrink: 0; font-size: 12px;
             transition: var(--transition);
-            box-shadow: 0 3px 10px rgba(224,8,246,0.3);
+            box-shadow: 0 3px 10px rgba(var(--aura-rgb), 0.3);
         }
         #nyra-send-btn:hover { transform: scale(1.08); }
         #nyra-send-btn:active { transform: scale(0.92); }
@@ -880,8 +842,8 @@
             display: flex; align-items: center; gap: 5px;
             font-size: 10px; color: var(--aura-primary);
             font-weight: 600; padding: 4px 8px;
-            background: rgba(224,8,246,0.07);
-            border-radius: 20px; border: 1px solid rgba(224,8,246,0.15);
+            background: rgba(var(--aura-rgb), 0.07);
+            border-radius: 20px; border: 1px solid rgba(var(--aura-rgb), 0.15);
             margin-bottom: 7px; width: fit-content;
         }
         .nyra-context-badge i { font-size: 9px; }
@@ -940,12 +902,12 @@
         .search-results { background: var(--bg-main); border-radius: var(--radius-sm); margin-top: 5px; max-height: 160px; overflow-y: auto; border: 1px solid var(--border); display: none; box-shadow: var(--shadow-md); }
         .search-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid var(--border); font-size: 13px; transition: var(--transition); }
         .search-item:last-child { border-bottom: none; }
-        .search-item:hover { background: rgba(224, 8, 246, 0.06); }
+        .search-item:hover { background: rgba(var(--aura-rgb), 0.06); }
         .collab-list { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px; }
         .collab-user { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-main); }
-        .public-link-box { margin-top: 20px; padding: 16px; background: rgba(224, 8, 246, 0.04); border-radius: var(--radius-md); border: 1px dashed rgba(224, 8, 246, 0.3); }
+        .public-link-box { margin-top: 20px; padding: 16px; background: rgba(var(--aura-rgb), 0.04); border-radius: var(--radius-md); border: 1px dashed rgba(var(--aura-rgb), 0.3); }
         .modal-input { width: 100%; padding: 11px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); outline: none; background: var(--bg-main); color: var(--text-main); font-size: 13px; font-family: 'Poppins', sans-serif; transition: var(--transition); }
-        .modal-input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(224, 8, 246, 0.1); }
+        .modal-input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(var(--aura-rgb), 0.1); }
         .modal-btn-close { width: 100%; margin-top: 16px; padding: 11px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-main); color: var(--text-main); font-weight: 600; cursor: pointer; transition: var(--transition); font-family: 'Poppins', sans-serif; font-size: 13px; }
         .modal-btn-close:hover { border-color: var(--border-focus); }
 
@@ -989,8 +951,8 @@
         }
         .btn-folder-cancel { background: var(--bg-main); color: var(--text-secondary); border: 1px solid var(--border) !important; }
         .btn-folder-cancel:hover { border-color: var(--border-focus) !important; }
-        .btn-folder-save { background: var(--aura-gradient); color: white; box-shadow: 0 3px 10px rgba(224,8,246,0.25); }
-        .btn-folder-save:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(224,8,246,0.35); }
+        .btn-folder-save { background: var(--aura-gradient); color: white; box-shadow: 0 3px 10px rgba(var(--aura-rgb), 0.25); }
+        .btn-folder-save:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(var(--aura-rgb), 0.35); }
 
         /* Folder context menu */
         .folder-ctx-menu {
@@ -1034,11 +996,11 @@
             background: transparent; color: var(--text-secondary);
             transition: var(--transition); font-family: 'Poppins', sans-serif;
         }
-        .image-tab.active { background: var(--aura-gradient); color: white; box-shadow: 0 2px 8px rgba(224,8,246,0.3); }
+        .image-tab.active { background: var(--aura-gradient); color: white; box-shadow: 0 2px 8px rgba(var(--aura-rgb), 0.3); }
         .image-tab-content { display: none; }
         .image-tab-content.active { display: block; }
         .image-modal-input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-main); color: var(--text-main); font-size: 13px; outline: none; font-family: 'Poppins', sans-serif; transition: var(--transition); }
-        .image-modal-input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(224,8,246,0.08); }
+        .image-modal-input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(var(--aura-rgb), 0.08); }
         .image-modal-preview { margin-top: 10px; border-radius: var(--radius-sm); overflow: hidden; max-height: 140px; background: var(--bg-main); border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; min-height: 80px; }
         .image-modal-preview img { max-width: 100%; max-height: 140px; object-fit: contain; }
         .image-modal-preview span { font-size: 12px; color: var(--text-muted); }
@@ -1047,8 +1009,8 @@
         .image-modal-actions button { flex: 1; padding: 10px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; transition: var(--transition); border: none; }
         .btn-img-cancel { background: var(--bg-main); color: var(--text-secondary); border: 1px solid var(--border) !important; }
         .btn-img-cancel:hover { border-color: var(--border-focus) !important; }
-        .btn-img-insert { background: var(--aura-gradient); color: white; box-shadow: 0 3px 10px rgba(224,8,246,0.25); }
-        .btn-img-insert:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(224,8,246,0.35); }
+        .btn-img-insert { background: var(--aura-gradient); color: white; box-shadow: 0 3px 10px rgba(var(--aura-rgb), 0.25); }
+        .btn-img-insert:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(var(--aura-rgb), 0.35); }
 
         /* ── EXPORT SHEET ── */
         #export-sheet {
@@ -1082,21 +1044,21 @@
             position: relative; overflow: hidden;
         }
         .export-option:active { transform: scale(0.98); border-color: var(--aura-primary); }
-        @media (hover: hover) { .export-option:hover { border-color: rgba(224,8,246,0.4); background: rgba(224,8,246,0.04); } }
+        @media (hover: hover) { .export-option:hover { border-color: rgba(var(--aura-rgb), 0.4); background: rgba(var(--aura-rgb), 0.04); } }
         .export-option.busy { pointer-events: none; opacity: 0.7; }
         .export-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 12px; font-weight: 800; letter-spacing: -0.5px; flex-shrink: 0; }
         .export-icon.md   { background: rgba(99,102,241,0.1);  color: #6366f1; }
         .export-icon.docx { background: rgba(37,99,235,0.1);   color: #2563eb; }
         .export-icon.pdf  { background: rgba(239,68,68,0.1);   color: #ef4444; }
         /* New Aura formats */
-        .export-icon.adxe { background: rgba(224,8,246,0.1);   color: var(--aura-primary); }
-        .export-icon.adxs { background: rgba(128,58,251,0.1);  color: var(--aura-secondary); }
+        .export-icon.adxe { background: rgba(var(--aura-rgb), 0.1);   color: var(--aura-primary); }
+        .export-icon.adxs { background: rgba(var(--aura-rgb), 0.1);  color: var(--aura-secondary); }
         .export-info { flex: 1; min-width: 0; }
         .export-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
         .export-desc { font-size: 11px; color: var(--text-muted); }
         .export-caret { color: var(--text-muted); font-size: 11px; flex-shrink: 0; transition: var(--transition); }
         .export-option:active .export-caret { color: var(--aura-primary); transform: translateX(3px); }
-        .export-spinner { width: 16px; height: 16px; border: 2px solid rgba(224,8,246,0.25); border-top-color: var(--aura-primary); border-radius: 50%; flex-shrink: 0; animation: exportSpin 0.7s linear infinite; }
+        .export-spinner { width: 16px; height: 16px; border: 2px solid rgba(var(--aura-rgb), 0.25); border-top-color: var(--aura-primary); border-radius: 50%; flex-shrink: 0; animation: exportSpin 0.7s linear infinite; }
         @keyframes exportSpin { to { transform: rotate(360deg); } }
         .export-section-label {
             font-size: 10px; font-weight: 700; text-transform: uppercase;
@@ -1144,8 +1106,8 @@
             font-size: 11px; font-weight: 700;
             margin-bottom: 16px;
         }
-        .save-adx-format-badge.adxe { background: rgba(224,8,246,0.1); color: var(--aura-primary); }
-        .save-adx-format-badge.adxs { background: rgba(128,58,251,0.1); color: var(--aura-secondary); }
+        .save-adx-format-badge.adxe { background: rgba(var(--aura-rgb), 0.1); color: var(--aura-primary); }
+        .save-adx-format-badge.adxs { background: rgba(var(--aura-rgb), 0.1); color: var(--aura-secondary); }
         .save-adx-info {
             font-size: 12px; color: var(--text-secondary);
             background: var(--bg-main); border-radius: var(--radius-sm);
@@ -1157,8 +1119,8 @@
         .save-adx-actions button { flex: 1; padding: 11px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; transition: var(--transition); border: none; }
         .btn-adx-skip { background: var(--bg-main); color: var(--text-secondary); border: 1px solid var(--border) !important; }
         .btn-adx-skip:hover { border-color: var(--border-focus) !important; }
-        .btn-adx-save { background: var(--aura-gradient); color: white; box-shadow: 0 3px 10px rgba(224,8,246,0.25); }
-        .btn-adx-save:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(224,8,246,0.35); }
+        .btn-adx-save { background: var(--aura-gradient); color: white; box-shadow: 0 3px 10px rgba(var(--aura-rgb), 0.25); }
+        .btn-adx-save:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(var(--aura-rgb), 0.35); }
 
         /* ── TUTORIAL OVERLAY ── */
         #tutorial-overlay {
@@ -1185,7 +1147,7 @@
             background: var(--aura-gradient);
             display: grid; place-items: center;
             font-size: 22px; color: #fff;
-            box-shadow: 0 6px 20px rgba(224,8,246,0.35);
+            box-shadow: 0 6px 20px rgba(var(--aura-rgb), 0.35);
             margin-bottom: 16px;
         }
         .tutorial-step-label {
@@ -1217,7 +1179,7 @@
         }
         .tutorial-feature-icon {
             width: 32px; height: 32px; border-radius: 9px;
-            background: rgba(224,8,246,0.1);
+            background: rgba(var(--aura-rgb), 0.1);
             display: grid; place-items: center;
             color: var(--aura-primary); font-size: 13px; flex-shrink: 0;
         }
@@ -1237,7 +1199,7 @@
             background: var(--border); transition: var(--transition);
         }
         .tutorial-dot.active { background: var(--aura-primary); width: 20px; border-radius: 4px; }
-        .tutorial-dot.done { background: rgba(224,8,246,0.35); }
+        .tutorial-dot.done { background: rgba(var(--aura-rgb), 0.35); }
         .tutorial-nav { display: flex; gap: 8px; align-items: center; }
         .btn-tut-skip {
             background: none; border: none; cursor: pointer;
@@ -1251,18 +1213,18 @@
             padding: 9px 20px; border-radius: 50px;
             font-size: 13px; font-weight: 600; cursor: pointer;
             font-family: 'Poppins', sans-serif; transition: var(--transition);
-            box-shadow: 0 4px 14px rgba(224,8,246,0.3);
+            box-shadow: 0 4px 14px rgba(var(--aura-rgb), 0.3);
             display: flex; align-items: center; gap: 7px;
         }
-        .btn-tut-next:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(224,8,246,0.4); }
+        .btn-tut-next:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(var(--aura-rgb), 0.4); }
         .btn-tut-next i { font-size: 11px; }
 
         /* ── VIEW-ONLY BANNER ── */
         #readonly-banner {
             display: none;
             padding: 8px 20px;
-            background: linear-gradient(135deg, rgba(128,58,251,0.08) 0%, rgba(224,8,246,0.08) 100%);
-            border-bottom: 1px solid rgba(128,58,251,0.2);
+            background: linear-gradient(135deg, rgba(var(--aura-rgb), 0.08) 0%, rgba(var(--aura-rgb), 0.08) 100%);
+            border-bottom: 1px solid rgba(var(--aura-rgb), 0.2);
             font-size: 12px; font-weight: 600; color: var(--aura-secondary);
             text-align: center; gap: 8px; align-items: center; justify-content: center;
             flex-shrink: 0;
@@ -1331,7 +1293,7 @@
             .filelist-menu-btn { opacity: 1; width: 38px; height: 38px; }
             #editor-view { height: calc(100vh - 58px); height: calc(100dvh - 58px); flex-direction: column; }
             .brand-group { gap: 8px; min-width: 0; flex: 1; }
-            header { padding: 0 12px; }
+            body > header { padding: 0 12px; }
             #doc-title-container { min-width: 0; flex: 1; gap: 0; }
             #doc-title-input { min-width: 0; max-width: none; flex: 1; font-size: 13px; }
             #doc-title-container .mode-switch, #doc-title-container #save-status { display: none !important; }
@@ -1423,7 +1385,7 @@
         <!-- Search -->
         <div class="sidebar-search">
             <i class="fas fa-search"></i>
-            <input type="text" id="sidebar-search-input" placeholder="Cerca recenti" oninput="filterDocsFromSidebar(this.value)">
+            <input type="text" id="sidebar-search-input" placeholder="Cerca documenti" oninput="filterDocsFromSidebar(this.value)">
         </div>
 
         <!-- New button -->
@@ -1433,7 +1395,7 @@
 
         <!-- Recents section -->
         <div class="sidebar-section-label">
-            <span>Recenti</span>
+            <span>Libreria</span>
             <button onclick="loadDocs()" title="Aggiorna"><i class="fas fa-rotate-right"></i></button>
         </div>
 
@@ -1445,6 +1407,7 @@
         </button>
 
         <!-- Folders list -->
+        <div class="sidebar-section-label sidebar-folders-label"><span>Cartelle</span></div>
         <div class="sidebar-folders-scroll" id="sidebar-folders-list"></div>
 
         <!-- New folder button -->
@@ -1498,10 +1461,10 @@
             <div class="filelist-table-header">
                 <div>Nome</div>
                 <div class="filelist-col-sortable filelist-col-visto">
-                    Visto <i class="fas fa-arrow-down"></i>
+                    Modificato <i class="fas fa-arrow-down"></i>
                 </div>
-                <div class="filelist-col-creato">Creato da</div>
-                <div class="filelist-col-loc">Localizzazione</div>
+                <div class="filelist-col-creato">Ruolo</div>
+                <div class="filelist-col-loc">Posizione</div>
                 <div></div>
             </div>
 
@@ -1530,49 +1493,60 @@
         <div id="save-status-mobile" role="status" aria-live="polite"><i class="fas fa-circle" style="font-size:6px;"></i> <span id="save-text-mobile">Salvato</span></div>
     </div>
 
-    <div id="editor-main">
-        <div class="toolbar" id="main-toolbar">
-            <select id="font-family" onchange="execCmd('fontName', this.value)" title="Carattere">
+    <div id="editor-body">
+    <div id="editor-column">
+        <div class="toolbar" id="main-toolbar" role="toolbar" aria-label="Formattazione">
+            <select id="block-style" onchange="setBlockStyle(this.value)" title="Stile paragrafo" aria-label="Stile paragrafo">
+                <option value="P">Testo normale</option>
+                <option value="H1">Titolo 1</option>
+                <option value="H2">Titolo 2</option>
+                <option value="H3">Titolo 3</option>
+                <option value="H4">Titolo 4</option>
+            </select>
+            <select id="font-family" onchange="changeFontFamily(this.value)" title="Carattere del documento" aria-label="Carattere del documento">
                 <option value="Poppins">Poppins</option>
                 <option value="Roboto">Roboto</option>
                 <option value="Open Sans">Open Sans</option>
                 <option value="Playfair Display">Elegante</option>
                 <option value="Courier Prime">Monospace</option>
             </select>
-            <input type="number" id="font-size" min="11" max="128" value="16" onchange="changeFontSize(this.value)" title="Dimensione">
-            <div class="toolbar-divider"></div>
-            <button onclick="execCmd('bold')" title="Grassetto"><i class="fas fa-bold"></i></button>
-            <button onclick="execCmd('italic')" title="Corsivo"><i class="fas fa-italic"></i></button>
-            <button onclick="execCmd('underline')" title="Sottolineato"><i class="fas fa-underline"></i></button>
-            <div class="toolbar-divider"></div>
-            <button onclick="execCmd('formatBlock', 'H1')" title="Titolo 1"><b style="font-size:10px;">H1</b></button>
-            <button onclick="execCmd('formatBlock', 'H2')" title="Titolo 2"><b style="font-size:10px;">H2</b></button>
-            <button onclick="execCmd('formatBlock', 'H3')" title="Titolo 3"><b style="font-size:10px;">H3</b></button>
-            <div class="toolbar-divider"></div>
-            <button onclick="execCmd('insertUnorderedList')" title="Lista"><i class="fas fa-list-ul"></i></button>
-            <button onclick="execCmd('insertOrderedList')" title="Lista numerata"><i class="fas fa-list-ol"></i></button>
-            <button onclick="addLink()" title="Inserisci link"><i class="fas fa-link"></i></button>
-            <div class="toolbar-divider"></div>
-            <button onclick="insertBlockquote()" title="Citazione (>)"><i class="fas fa-quote-right"></i></button>
-            <button onclick="insertCodeBlock()" title="Blocco codice (```)"><i class="fas fa-code"></i></button>
-            <div class="toolbar-divider"></div>
-            <button onclick="execCmd('justifyLeft')" title="Allinea sinistra"><i class="fas fa-align-left"></i></button>
-            <button onclick="execCmd('justifyCenter')" title="Allinea centro"><i class="fas fa-align-center"></i></button>
-            <button onclick="execCmd('justifyRight')" title="Allinea destra"><i class="fas fa-align-right"></i></button>
-            <div class="toolbar-divider"></div>
-            <button onclick="openImageModal()" title="Inserisci immagine"><i class="fas fa-image"></i></button>
-            <div class="toolbar-divider"></div>
-            <button onclick="openCollabModal()" title="Collaborazione"><i class="fas fa-user-plus"></i></button>
-            <button onclick="exportDoc()" title="Esporta"><i class="fas fa-file-export"></i></button>
-            <button id="btn-delete" onclick="deleteDoc()" title="Elimina documento" class="danger"><i class="fas fa-trash"></i></button>
-            <div class="toolbar-divider"></div>
-            <button class="nyra-btn" id="nyra-toolbar-btn" onclick="toggleNyraPanel()" title="Assistente Nyra AI"><i class="fas fa-wand-magic-sparkles"></i></button>
+            <input type="number" id="font-size" min="11" max="128" value="16" onchange="changeFontSize(this.value)" title="Dimensione del testo" aria-label="Dimensione del testo">
+            <div class="toolbar-group">
+                <button onclick="execCmd('bold')" data-state="bold" title="Grassetto (Ctrl+B)"><i class="fas fa-bold"></i></button>
+                <button onclick="execCmd('italic')" data-state="italic" title="Corsivo (Ctrl+I)"><i class="fas fa-italic"></i></button>
+                <button onclick="execCmd('underline')" data-state="underline" title="Sottolineato (Ctrl+U)"><i class="fas fa-underline"></i></button>
+                <button onclick="execCmd('strikeThrough')" data-state="strikeThrough" title="Barrato"><i class="fas fa-strikethrough"></i></button>
+                <button onclick="addLink()" data-state="link" title="Link (Ctrl+K)"><i class="fas fa-link"></i></button>
+            </div>
+            <div class="toolbar-group">
+                <button onclick="execCmd('insertUnorderedList')" data-state="insertUnorderedList" title="Elenco puntato"><i class="fas fa-list-ul"></i></button>
+                <button onclick="execCmd('insertOrderedList')" data-state="insertOrderedList" title="Elenco numerato"><i class="fas fa-list-ol"></i></button>
+                <button onclick="toggleBlockquote()" data-state="blockquote" title="Citazione"><i class="fas fa-quote-right"></i></button>
+                <button onclick="toggleCode()" data-state="code" title="Codice: parole selezionate o intero blocco"><i class="fas fa-code"></i></button>
+            </div>
+            <div class="toolbar-group">
+                <button onclick="alignText('left')" data-state="left" title="Allinea a sinistra"><i class="fas fa-align-left"></i></button>
+                <button onclick="alignText('center')" data-state="center" title="Allinea al centro"><i class="fas fa-align-center"></i></button>
+                <button onclick="alignText('right')" data-state="right" title="Allinea a destra"><i class="fas fa-align-right"></i></button>
+            </div>
+            <div class="toolbar-group">
+                <button onclick="openImageModal()" title="Inserisci immagine"><i class="fas fa-image"></i></button>
+                <button onclick="clearFormatting()" title="Rimuovi formattazione"><i class="fas fa-text-slash"></i></button>
+            </div>
+            <div class="toolbar-group toolbar-end">
+                <button onclick="openCollabModal()" title="Collaborazione"><i class="fas fa-user-plus"></i></button>
+                <button onclick="exportDoc()" title="Esporta"><i class="fas fa-file-export"></i></button>
+                <button id="btn-delete" onclick="deleteDoc()" title="Elimina documento" class="danger"><i class="fas fa-trash"></i></button>
+                <button class="nyra-btn" id="nyra-toolbar-btn" onclick="toggleNyraPanel()" title="Assistente Nyra AI"><i class="fas fa-wand-magic-sparkles"></i></button>
+            </div>
         </div>
 
+    <div id="editor-main">
         <div class="canvas" id="doc-canvas">
-            <div id="visual-editor" contenteditable="true" oninput="autoSave()"></div>
+            <div id="visual-editor" contenteditable="true" data-placeholder="Inizia a scrivere…" role="textbox" aria-multiline="true" aria-label="Contenuto del documento" oninput="autoSave(event.inputType === 'insertText' || event.inputType === 'deleteContentBackward')"></div>
             <textarea id="editor-textarea" oninput="autoSave(); autoResizeTextarea(this)"></textarea>
         </div>
+    </div>
     </div>
 
     <div id="nyra-panel">
@@ -1602,7 +1576,7 @@
                     <i class="fas fa-briefcase"></i> Tono formale
                 </button>
                 <button class="nyra-quick-btn" onclick="nyraQuickAction('informale')">
-                    <i class="fas fa-comment-smile"></i> Tono informale
+                    <i class="fas fa-face-smile"></i> Tono informale
                 </button>
                 <button class="nyra-quick-btn" onclick="nyraQuickAction('correggi')">
                     <i class="fas fa-spell-check"></i> Correggi errori
@@ -1661,6 +1635,7 @@
             </div>
         </div>
     </div>
+    </div>
 
     <div id="nyra-preview-modal" role="dialog" aria-modal="true" aria-labelledby="nyra-preview-title" onclick="if(event.target===this)closeNyraPreview()">
         <section class="nyra-preview-dialog">
@@ -1705,7 +1680,7 @@
         <p style="font-size: 12px; color: var(--text-secondary); margin: 18px 0 8px; font-weight: 500;">Aggiungi collaboratore</p>
         <input type="text" id="user-search-input" placeholder="Cerca per nome e cognome..." class="modal-input">
         <div id="search-results" class="search-results"></div>
-        <div id="role-selector" style="display:none; margin-top:12px; background:rgba(224, 8, 246, 0.05); padding:12px; border-radius:var(--radius-sm);">
+        <div id="role-selector" style="display:none; margin-top:12px; background:rgba(var(--aura-rgb), 0.05); padding:12px; border-radius:var(--radius-sm);">
             <p id="selected-user-display" style="font-weight:600; font-size:13px; margin-bottom:10px;"></p>
             <div style="display:flex; gap:8px;">
                 <select id="collab-role" style="flex:1; padding:7px 10px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-main); color:var(--text-main); font-family:'Poppins',sans-serif; font-size:12px; outline:none;">
@@ -1745,7 +1720,7 @@
 <div id="folder-share-modal" onclick="if(event.target===this)closeFolderShareModal()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:4000; justify-content:center; align-items:center; backdrop-filter:blur(6px); animation:fadeIn 0.2s ease;">
     <div class="modal-box" onclick="event.stopPropagation()" style="max-width:420px;">
         <h3>Condividi cartella</h3>
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:18px; padding:10px 12px; background:rgba(224,8,246,0.05); border-radius:var(--radius-sm); border:1px solid rgba(224,8,246,0.15);">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:18px; padding:10px 12px; background:rgba(var(--aura-rgb), 0.05); border-radius:var(--radius-sm); border:1px solid rgba(var(--aura-rgb), 0.15);">
             <div id="folder-share-dot" style="width:10px;height:10px;border-radius:50%;flex-shrink:0;"></div>
             <span id="folder-share-name" style="font-weight:600; font-size:14px;"></span>
             <span style="font-size:11px; color:var(--text-muted); margin-left:auto;">Cartella</span>
@@ -1753,7 +1728,7 @@
         <p style="font-size:12px; color:var(--text-secondary); margin-bottom:8px; font-weight:500;">Aggiungi collaboratore</p>
         <input type="text" id="folder-share-search" placeholder="Cerca per nome e cognome..." class="modal-input" oninput="folderShareSearch(this.value)">
         <div id="folder-share-search-results" class="search-results"></div>
-        <div id="folder-share-role-selector" style="display:none; margin-top:12px; background:rgba(224,8,246,0.05); padding:12px; border-radius:var(--radius-sm);">
+        <div id="folder-share-role-selector" style="display:none; margin-top:12px; background:rgba(var(--aura-rgb), 0.05); padding:12px; border-radius:var(--radius-sm);">
             <p id="folder-share-selected-user" style="font-weight:600; font-size:13px; margin-bottom:10px;"></p>
             <div style="display:flex; gap:8px;">
                 <select id="folder-share-role" style="flex:1; padding:7px 10px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-main); color:var(--text-main); font-family:'Poppins',sans-serif; font-size:12px; outline:none;">
@@ -1943,10 +1918,7 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
-const turndownService = new TurndownService();
-function renderMarkdown(markdown) {
-    return DOMPurify.sanitize(marked.parse(markdown || ''), { USE_PROFILES: { html: true } });
-}
+const { render: renderMarkdown, serialize: toMarkdown, escapeHtml } = AuraFormat;
 
 // ── STATE ──
 let currentDocId = null;
@@ -2253,6 +2225,10 @@ async function confirmSaveAdx() {
         const docRef = await db.collection('documents').add(newDocData);
         currentDocId = docRef.id;
         showToast(`✓ Documento salvato${isSealed ? ' (sola lettura)' : ''}`);
+        if (isSealed) {
+            document.getElementById('btn-delete').style.display = 'flex';
+            disableToolbarForReadOnly(true);
+        }
         // Enable auto-save for adxe
         if (!isSealed) {
             document.getElementById('save-status').style.display = 'none';
@@ -2355,10 +2331,26 @@ function filterDocsFromSidebar(query) {
 // ── FONT SIZE ──
 function changeFontSize(size) {
     if (!nyraCanEdit || isReadOnly) return;
-    if (currentMode === 'visual') {
-        document.getElementById('visual-editor').style.fontSize = size + "px";
-        autoSave();
-    }
+    const px = Math.min(128, Math.max(11, parseInt(size) || 16));
+    document.getElementById('font-size').value = px;
+    document.getElementById('visual-editor').style.fontSize = px + 'px';
+    autoSave();
+}
+
+// Il carattere, come la dimensione, vale per tutto il documento.
+function applyDocumentFont(fontFamily, fontSize) {
+    const visual = document.getElementById('visual-editor');
+    const family = AuraFormat.cleanFont(fontFamily);
+    visual.style.fontFamily = `"${family}"`;
+    visual.style.fontSize = fontSize || '16px';
+    document.getElementById('font-family').value = family;
+    document.getElementById('font-size').value = parseInt(fontSize) || 16;
+}
+
+function changeFontFamily(family) {
+    if (!nyraCanEdit || isReadOnly) return;
+    document.getElementById('visual-editor').style.fontFamily = `"${family}"`;
+    autoSave();
 }
 
 // ── PUBLIC ──
@@ -2401,6 +2393,7 @@ document.getElementById('user-search-input').addEventListener('input', async (e)
     resultsBox.innerHTML = '';
     if (snap.empty) {
         resultsBox.innerHTML = '<div class="search-item" style="color:var(--text-muted);">Nessun utente trovato</div>';
+        resultsBox.style.display = 'block';
     } else {
         snap.forEach(doc => {
             const u = doc.data();
@@ -2408,7 +2401,7 @@ document.getElementById('user-search-input').addEventListener('input', async (e)
             div.className = 'search-item';
             div.style.cssText = 'display:flex; align-items:center; gap:10px;';
             const photoUrl = u.profileImage || 'images/default.png';
-            div.innerHTML = `<img src="${photoUrl}" style="width:26px; height:26px; border-radius:50%; object-fit:cover; border:1px solid var(--border);"><span>${u.nome} ${u.cognome}</span>`;
+            div.innerHTML = `<img src="${escapeHtml(photoUrl)}" style="width:26px; height:26px; border-radius:50%; object-fit:cover; border:1px solid var(--border);"><span>${escapeHtml(`${u.nome} ${u.cognome}`)}</span>`;
             div.onclick = () => {
                 tempSelectedUser = { id: doc.id, name: `${u.nome} ${u.cognome}` };
                 document.getElementById('selected-user-display').textContent = tempSelectedUser.name;
@@ -2466,11 +2459,11 @@ async function renderCollabsList() {
         const isOwner = role === 'Proprietario';
         let roleControls = '';
         if (isOwner) {
-            roleControls = `<span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; padding:3px 8px; border-radius:20px; background:rgba(224,8,246,0.1); color:var(--aura-primary);">${role}</span>`;
+            roleControls = `<span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; padding:3px 8px; border-radius:20px; background:rgba(var(--aura-rgb), 0.1); color:var(--aura-primary);">${role}</span>`;
         } else {
             roleControls = `<div style="display:flex; align-items:center; gap:8px;"><select onchange="updateCollaboratorRole('${uid}', this.value)" style="font-size:10px; padding:4px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-main); color:var(--text-main); outline:none;"><option value="Editor" ${role==='Editor'?'selected':''}>Editor</option><option value="Visualizzatore" ${role==='Visualizzatore'?'selected':''}>Visualizzatore</option></select><button onclick="removeCollaborator('${uid}')" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:12px;" title="Rimuovi"><i class="fas fa-trash"></i></button></div>`;
         }
-        listDiv.innerHTML += `<div class="collab-user"><div style="display:flex; align-items:center; gap:10px;"><img src="${photoUrl}" style="width:28px; height:28px; border-radius:50%; object-fit:cover; border:1.5px solid var(--aura-primary);"><span style="font-weight:500;">${name}</span></div>${roleControls}</div>`;
+        listDiv.innerHTML += `<div class="collab-user"><div style="display:flex; align-items:center; gap:10px;"><img src="${escapeHtml(photoUrl)}" style="width:28px; height:28px; border-radius:50%; object-fit:cover; border:1.5px solid var(--aura-primary);"><span style="font-weight:500;">${escapeHtml(name)}</span></div>${roleControls}</div>`;
     }
 }
 
@@ -2504,88 +2497,522 @@ function showSaveStatus(state) {
 }
 
 // ── MODE ──
-function setMode(mode) {
-    currentMode = mode;
+function applyModeUi() {
+    const isVisual = currentMode === 'visual';
     const textarea = document.getElementById('editor-textarea');
-    const visual = document.getElementById('visual-editor');
     ['btn-visual', 'btn-literal', 'btn-visual-m', 'btn-literal-m'].forEach(id => {
         const button = document.getElementById(id);
-        if (button) button.classList.toggle('active', id.includes('visual') === (mode === 'visual'));
+        if (button) button.classList.toggle('active', id.includes('visual') === isVisual);
     });
-    if (mode === 'visual') {
-        visual.innerHTML = renderMarkdown(textarea.value);
-        rewrapImages();
-        visual.style.display = 'block';
-        textarea.style.display = 'none';
-    } else {
-        textarea.value = turndownService.turndown(visual.innerHTML);
-        visual.style.display = 'none';
-        textarea.style.display = 'block';
-        setTimeout(() => autoResizeTextarea(textarea), 10);
+    document.getElementById('visual-editor').style.display = isVisual ? 'block' : 'none';
+    textarea.style.display = isVisual ? 'none' : 'block';
+    textarea.readOnly = !nyraCanEdit || isReadOnly;
+    if (isVisual) updatePlaceholder();
+    else autoResizeTextarea(textarea);
+    updateToolbarState();
+}
+
+function setModeSwitchEnabled(enabled) {
+    document.querySelectorAll('.mode-switch').forEach(el => {
+        el.style.opacity = enabled ? '' : '0.4';
+        el.style.pointerEvents = enabled ? '' : 'none';
+    });
+}
+
+function loadEditorContent(markdown) {
+    document.getElementById('editor-textarea').value = markdown || '';
+    document.getElementById('visual-editor').innerHTML = renderMarkdown(markdown);
+    rewrapImages();
+    currentMode = 'visual';
+    applyModeUi();
+    resetHistory();
+}
+
+function setMode(mode) {
+    // Ricaricare la modalità già attiva sovrascriverebbe le modifiche con una copia vecchia.
+    if (mode === currentMode) return;
+    const textarea = document.getElementById('editor-textarea');
+    const visual = document.getElementById('visual-editor');
+    if (mode === 'visual') { loadEditorContent(textarea.value); return; }
+    textarea.value = toMarkdown(visual);
+    currentMode = 'literal';
+    applyModeUi();
+}
+
+// ── EDITOR: SELEZIONE E BLOCCHI ──
+const canFormat = () => nyraCanEdit && !isReadOnly && currentMode === 'visual';
+let lastEditorRange = null;
+
+function editorRange() {
+    const visual = document.getElementById('visual-editor');
+    const sel = window.getSelection();
+    if (sel.rangeCount && visual.contains(sel.getRangeAt(0).commonAncestorContainer)) return sel.getRangeAt(0);
+    return null;
+}
+
+// I menu a tendina tolgono il focus al testo: qui si ripristina l'ultima selezione.
+function focusEditor() {
+    const visual = document.getElementById('visual-editor');
+    const range = editorRange() || (lastEditorRange && visual.contains(lastEditorRange.commonAncestorContainer) ? lastEditorRange : null);
+    visual.focus({ preventScroll: true });
+    if (range) {
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
     }
+    ensureParagraph();
+}
+
+function emptyParagraph() {
+    const p = document.createElement('p');
+    p.appendChild(document.createElement('br'));
+    return p;
+}
+
+function isEmptyBlock(block) {
+    return !block.textContent.trim() && !block.querySelector('img, hr, table, input') && !/^(HR|TABLE|IMG)$/.test(block.nodeName);
+}
+
+function placeCaret(node, atEnd = false) {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    range.collapse(!atEnd);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+}
+
+// In un documento vuoto il testo deve nascere dentro a un paragrafo.
+function ensureParagraph() {
+    const visual = document.getElementById('visual-editor');
+    if (visual.children.length && !(visual.children.length === 1 && visual.firstElementChild.nodeName === 'BR')) return;
+    if (visual.textContent.trim()) return;
+    const p = emptyParagraph();
+    visual.replaceChildren(p);
+    placeCaret(p);
+}
+
+function topBlock(node) {
+    const visual = document.getElementById('visual-editor');
+    if (!node || node === visual || !visual.contains(node)) return node === visual ? visual.lastElementChild : null;
+    while (node.parentNode !== visual) node = node.parentNode;
+    return node;
+}
+
+function selectedBlocks() {
+    const range = editorRange();
+    if (!range) return [];
+    const visual = document.getElementById('visual-editor');
+    // Testo sciolto al primo livello: va prima racchiuso in un paragrafo.
+    if ([...visual.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) document.execCommand('formatBlock', false, 'P');
+    const current = editorRange();
+    const blocks = [...visual.children].filter(el => current.intersectsNode(el));
+    // Il triplo clic arriva fino all'inizio del blocco seguente: non contarlo.
+    if (blocks.length > 1 && current.endOffset === 0 && topBlock(current.endContainer) === blocks[blocks.length - 1]) blocks.pop();
+    return blocks;
+}
+
+function selectionAncestor(selector) {
+    const range = editorRange();
+    if (!range) return null;
+    const node = range.commonAncestorContainer;
+    const el = node.nodeType === 1 ? node : node.parentElement;
+    const found = el.closest(selector);
+    return found && document.getElementById('visual-editor').contains(found) && found.id !== 'visual-editor' ? found : null;
+}
+
+function updatePlaceholder() {
+    const visual = document.getElementById('visual-editor');
+    visual.classList.toggle('is-empty', !visual.textContent.trim() && visual.children.length <= 1 && !visual.querySelector('img, hr, table, ul, ol, pre, blockquote'));
+}
+
+function updateToolbarState() {
+    const active = currentMode === 'visual' && !!editorRange();
+    const quote = active && selectionAncestor('blockquote'), code = active && selectionAncestor('pre, code');
+    const heading = active && selectionAncestor('h1, h2, h3, h4');
+    const block = active && selectionAncestor('p, h1, h2, h3, h4, div');
+    const align = active ? (block && AuraFormat.alignOf(block)) || 'left' : '';
+    document.querySelectorAll('#main-toolbar [data-state]').forEach(button => {
+        const state = button.dataset.state;
+        let on = false;
+        if (active) {
+            if (state === 'blockquote') on = !!quote;
+            else if (state === 'code') on = !!code;
+            else if (state === 'link') on = !!selectionAncestor('a');
+            else if (['left', 'center', 'right'].includes(state)) on = align === state;
+            else if (!(state === 'bold' && heading)) on = document.queryCommandState(state);
+        }
+        button.classList.toggle('active-format', on);
+        button.setAttribute('aria-pressed', String(on));
+    });
+    if (active) document.getElementById('block-style').value = heading ? heading.nodeName : 'P';
+}
+
+document.addEventListener('selectionchange', () => {
+    const range = editorRange();
+    if (!range) return;
+    lastEditorRange = range.cloneRange();
+    updateToolbarState();
+});
+
+// Premere un pulsante non deve spostare il cursore fuori dal testo.
+document.getElementById('main-toolbar').addEventListener('mousedown', event => {
+    if (event.target.closest('button')) event.preventDefault();
+});
+
+function afterFormat() {
+    updateToolbarState();
+    autoSave();
 }
 
 function execCmd(cmd, val = null) {
-    if (!nyraCanEdit || isReadOnly) return;
-    if (currentMode === 'visual') { document.execCommand(cmd, false, val); autoSave(); }
+    if (!canFormat()) return;
+    focusEditor();
+    if (selectionAncestor('pre')) { showToast('Nei blocchi di codice la formattazione non è disponibile.'); return; }
+    if (/List$|dent$/.test(cmd)) applyListCommand(cmd);
+    else document.execCommand(cmd, false, val);
+    afterFormat();
+}
+
+// Il comando può ricreare i nodi di testo: la posizione si conta in caratteri.
+function editorTextNodes() {
+    const walker = document.createTreeWalker(document.getElementById('visual-editor'), NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) nodes.push(walker.currentNode);
+    return nodes;
+}
+
+function textPosition(node, offset) {
+    let total = 0;
+    for (const current of editorTextNodes()) {
+        if (current === node) return { total: total + offset, atStart: offset === 0 };
+        total += current.length;
+    }
+    return null;
+}
+
+function textPoint(position) {
+    let rest = position ? position.total : -1;
+    if (rest < 0) return null;
+    for (const node of editorTextNodes()) {
+        if (rest < node.length || (rest === node.length && !position.atStart)) return [node, rest];
+        rest -= node.length;
+    }
+    return null;
+}
+
+// Chrome lascia l'elenco dentro al paragrafo e riporta il cursore a inizio riga.
+function applyListCommand(cmd) {
+    const caret = saveCaret();
+    const isText = caret && caret[0].nodeType === 3 && caret[2].nodeType === 3;
+    const position = isText && [textPosition(caret[0], caret[1]), textPosition(caret[2], caret[3])];
+    historyPaused = true; // non registrare lo stato intermedio
+    document.execCommand(cmd);
+    historyPaused = false;
+    const after = saveCaret();
+    document.querySelectorAll('#visual-editor p > ul, #visual-editor p > ol').forEach(list => {
+        const p = list.parentNode;
+        if (p?.nodeName === 'P') p.replaceWith(...p.childNodes);
+    });
+    const visual = document.getElementById('visual-editor');
+    // Togliendo l'elenco le righe restano sciolte, separate da <br>: ognuna torna un paragrafo.
+    let p = null;
+    [...visual.childNodes].forEach(node => {
+        if (node.nodeName === 'BR') { if (p) node.remove(); else node.replaceWith(emptyParagraph()); p = null; return; }
+        if (node.nodeType === 1 && getComputedStyle(node).display !== 'inline') { p = null; return; }
+        if (node.nodeType === 3 && !node.nodeValue.trim()) return;
+        if (!p) { p = document.createElement('p'); node.before(p); }
+        p.appendChild(node);
+    });
+    const start = position && textPoint(position[0]), end = position && textPoint(position[1]);
+    restoreCaret(start && end ? [...start, ...end] : after);
+}
+
+function setBlockStyle(tag) {
+    if (!canFormat()) return;
+    focusEditor();
+    if (selectionAncestor('pre')) toggleCode();
+    document.execCommand('formatBlock', false, tag);
+    afterFormat();
+}
+
+function alignText(align) {
+    if (!canFormat()) return;
+    focusEditor();
+    if (selectionAncestor('li, pre, table')) { showToast('Allineamento disponibile solo per paragrafi e titoli.'); updateToolbarState(); return; }
+    document.execCommand({ left: 'justifyLeft', center: 'justifyCenter', right: 'justifyRight' }[align]);
+    afterFormat();
+}
+
+function clearFormatting() {
+    if (!canFormat()) return;
+    focusEditor();
+    document.execCommand('removeFormat');
+    document.execCommand('unlink');
+    afterFormat();
 }
 
 function addLink() {
-    if (!nyraCanEdit || isReadOnly || currentMode !== 'visual') return;
-    const url = prompt('Inserisci URL:');
-    if (url) execCmd('createLink', url);
+    if (!canFormat()) return;
+    focusEditor();
+    if (selectionAncestor('pre')) return;
+    const existing = selectionAncestor('a');
+    const range = editorRange()?.cloneRange();
+    const input = prompt(existing ? 'Modifica URL (lascia vuoto per rimuovere il link):' : 'Inserisci URL:', existing?.getAttribute('href') || '');
+    if (input === null || !range) return;
+    let url = input.trim();
+    if (existing) {
+        if (!url) { existing.replaceWith(...existing.childNodes); afterFormat(); return; }
+    } else if (!url) return;
+    if (/^[^\s@/:]+@[^\s@/]+\.[^\s@/]+$/.test(url)) url = 'mailto:' + url;
+    else if (!/^(https?:|mailto:|tel:|#|\/)/i.test(url)) {
+        if (/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(url)) { showToast('Tipo di link non supportato.'); return; }
+        url = 'https://' + url;
+    }
+    if (existing) { existing.setAttribute('href', url); afterFormat(); return; }
+    lastEditorRange = range;
+    window.getSelection().removeAllRanges();
+    focusEditor();
+    if (range.collapsed) document.execCommand('insertHTML', false, `<a href="${escapeHtml(url)}">${escapeHtml(url.replace(/^mailto:/, ''))}</a>`);
+    else document.execCommand('createLink', false, url);
+    afterFormat();
 }
 
-function insertBlockquote() {
-    if (!nyraCanEdit || isReadOnly || currentMode !== 'visual') return;
+function toggleBlockquote() {
+    if (!canFormat()) return;
+    focusEditor();
+    const quote = selectionAncestor('blockquote');
+    const blocks = quote ? [] : selectedBlocks();
+    const caret = saveCaret();
+    if (quote) {
+        if ([...quote.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) {
+            const p = document.createElement('p');
+            p.append(...quote.childNodes);
+            quote.append(p);
+        }
+        quote.replaceWith(...quote.childNodes);
+    } else {
+        if (!blocks.length) return;
+        const bq = document.createElement('blockquote');
+        blocks[0].before(bq);
+        bq.append(...blocks);
+        if (!bq.nextElementSibling) bq.after(emptyParagraph());
+    }
+    restoreCaret(caret);
+    afterFormat();
+}
+
+// Un Range si azzera quando i suoi nodi vengono spostati: si ricordano nodi e posizioni.
+function saveCaret() {
+    const r = editorRange();
+    return r && [r.startContainer, r.startOffset, r.endContainer, r.endOffset];
+}
+
+function restoreCaret(saved) {
     const visual = document.getElementById('visual-editor');
-    visual.focus();
-    const sel = window.getSelection();
-    const selectedText = sel ? sel.toString() : '';
-    const bq = document.createElement('blockquote');
-    bq.textContent = selectedText || 'Testo della citazione';
-    if (sel && sel.rangeCount > 0) {
-        const range = sel.getRangeAt(0);
+    if (!saved || !visual.contains(saved[0]) || !visual.contains(saved[2])) return;
+    window.getSelection().setBaseAndExtent(...saved);
+}
+
+function blockText(block) {
+    return /^(UL|OL|TABLE|BLOCKQUOTE)$/.test(block.nodeName) ? toMarkdown(block.outerHTML) : block.innerText.replace(/\n$/, '');
+}
+
+function toggleCode() {
+    if (!canFormat()) return;
+    focusEditor();
+    const pre = selectionAncestor('pre');
+    if (pre) {
+        const paragraphs = pre.innerText.replace(/\n$/, '').split('\n').map(line => {
+            const p = emptyParagraph();
+            if (line.trim()) p.textContent = line;
+            return p;
+        });
+        pre.replaceWith(...paragraphs);
+        placeCaret(paragraphs[0]);
+        afterFormat();
+        return;
+    }
+    const inline = selectionAncestor('code');
+    if (inline) { inline.replaceWith(...inline.childNodes); afterFormat(); return; }
+    const blocks = selectedBlocks();
+    const range = editorRange();
+    if (!range || !blocks.length) return;
+    const selected = range.toString();
+    const inListOrTable = selectionAncestor('li, td, th');
+    if (selected && blocks.length === 1 && (inListOrTable || selected.trim() !== blocks[0].textContent.trim())) {
+        const code = document.createElement('code');
+        code.textContent = selected;
         range.deleteContents();
-        range.insertNode(bq);
-        const newRange = document.createRange();
-        newRange.setStartAfter(bq);
-        newRange.collapse(true);
-        sel.removeAllRanges();
-        sel.addRange(newRange);
-    } else { visual.appendChild(bq); }
-    const p = document.createElement('p');
-    p.innerHTML = '<br>';
-    bq.parentNode.insertBefore(p, bq.nextSibling);
-    autoSave();
-}
-
-function insertCodeBlock() {
-    if (!nyraCanEdit || isReadOnly || currentMode !== 'visual') return;
-    const visual = document.getElementById('visual-editor');
-    visual.focus();
-    const sel = window.getSelection();
-    const selectedText = sel ? sel.toString() : '';
-    const pre = document.createElement('pre');
+        range.insertNode(code);
+        placeCaret(code, true);
+        afterFormat();
+        return;
+    }
+    if (blocks.some(b => b.classList.contains('doc-image-wrapper'))) return;
+    const block = document.createElement('pre');
     const code = document.createElement('code');
-    code.textContent = selectedText || '// Il tuo codice qui';
-    code.contentEditable = 'true';
-    pre.appendChild(code);
-    if (sel && sel.rangeCount > 0) {
-        const range = sel.getRangeAt(0);
-        range.deleteContents();
-        range.insertNode(pre);
-        const newRange = document.createRange();
-        newRange.setStart(code, 0);
-        newRange.setEnd(code, code.childNodes.length);
-        sel.removeAllRanges();
-        sel.addRange(newRange);
-    } else { visual.appendChild(pre); }
-    const p = document.createElement('p');
-    p.innerHTML = '<br>';
-    pre.parentNode.insertBefore(p, pre.nextSibling);
+    code.textContent = blocks.map(blockText).join('\n');
+    if (!code.textContent.trim()) code.replaceChildren(document.createElement('br'));
+    block.appendChild(code);
+    blocks[0].before(block);
+    blocks.forEach(b => b.remove());
+    if (!block.nextElementSibling) block.after(emptyParagraph());
+    placeCaret(code, !!code.textContent);
+    afterFormat();
+}
+
+// ── EDITOR: ANNULLA / RIPRISTINA ──
+// La cronologia del browser ignora le modifiche fatte da codice e, mescolata a esse, può perdere testo.
+let historyPaused = false;
+let editHistory = { entries: [], index: -1, typedAt: 0 };
+
+function historyEntry() {
+    const caret = saveCaret();
+    return {
+        html: document.getElementById('visual-editor').innerHTML,
+        caret: caret && caret[2].nodeType === 3 ? textPosition(caret[2], caret[3]) : null
+    };
+}
+
+function resetHistory() {
+    editHistory = { entries: [historyEntry()], index: 0, typedAt: 0 };
+}
+
+function recordHistory(isTyping) {
+    if (historyPaused) return;
+    const entry = historyEntry();
+    const current = editHistory.entries[editHistory.index];
+    if (current?.html === entry.html) return;
+    const now = Date.now();
+    // Le battute ravvicinate formano un solo passo.
+    const merge = isTyping && now - editHistory.typedAt < 700 && editHistory.index > 0;
+    editHistory.entries.length = editHistory.index + 1;
+    if (merge) editHistory.entries[editHistory.index] = entry;
+    else editHistory.entries.push(entry);
+    if (editHistory.entries.length > 100) editHistory.entries.shift();
+    editHistory.index = editHistory.entries.length - 1;
+    editHistory.typedAt = isTyping ? now : 0;
+}
+
+function stepHistory(delta) {
+    const entry = editHistory.entries[editHistory.index + delta];
+    if (!entry || !canFormat()) return;
+    editHistory.index += delta;
+    editHistory.typedAt = 0;
+    const visual = document.getElementById('visual-editor');
+    visual.innerHTML = entry.html;
+    // I comandi delle immagini vanno ricollegati.
+    visual.querySelectorAll('.doc-image-wrapper').forEach(old => {
+        const img = old.querySelector('img');
+        if (!img) { old.remove(); return; }
+        const align = (old.className.match(/align-(left|center|right)/) || [])[1];
+        old.replaceWith(createImageWrapper(img.getAttribute('src'), AuraFormat.imageWidth(img), { align, alt: img.alt }));
+    });
+    entry.html = visual.innerHTML; // il browser può normalizzarlo: non è una nuova modifica
+    const point = entry.caret && textPoint(entry.caret);
+    if (point) restoreCaret([...point, ...point]);
+    else placeCaret(visual.lastElementChild || visual, true);
+    updateToolbarState();
     autoSave();
 }
+
+// ── EDITOR: TASTIERA E INCOLLA ──
+function insertInCode(text) {
+    const range = editorRange();
+    const pre = selectionAncestor('pre');
+    const code = pre.querySelector('code') || pre;
+    const before = document.createRange();
+    before.selectNodeContents(code);
+    before.setEnd(range.startContainer, range.startOffset);
+    const after = document.createRange();
+    after.selectNodeContents(code);
+    after.setStart(range.endContainer, range.endOffset);
+    const head = before.toString() + text;
+    // L'ultimo a capo è visibile solo se seguito da un altro.
+    const tail = after.toString() || '\n';
+    code.textContent = head + tail;
+    const caret = document.createRange();
+    caret.setStart(code.firstChild, head.length);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(caret);
+}
+
+document.getElementById('visual-editor').addEventListener('beforeinput', event => {
+    if (event.inputType !== 'historyUndo' && event.inputType !== 'historyRedo') return;
+    event.preventDefault();
+    stepHistory(event.inputType === 'historyUndo' ? -1 : 1);
+});
+
+['focus', 'beforeinput'].forEach(type => document.getElementById('visual-editor').addEventListener(type, () => { if (canFormat()) ensureParagraph(); }));
+
+document.getElementById('visual-editor').addEventListener('keydown', event => {
+    if (!canFormat() || event.isComposing) return;
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && /^[zy]$/i.test(event.key)) {
+        event.preventDefault();
+        stepHistory(event.key.toLowerCase() === 'y' || event.shiftKey ? 1 : -1);
+        return;
+    }
+    const pre = selectionAncestor('pre');
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); addLink(); return; }
+    if (event.key === 'Tab' && !event.ctrlKey && !event.altKey) {
+        if (pre && !event.shiftKey) { event.preventDefault(); insertInCode('  '); autoSave(); }
+        else if (selectionAncestor('li')) { event.preventDefault(); execCmd(event.shiftKey ? 'outdent' : 'indent'); }
+        return;
+    }
+    if (event.key !== 'Enter' || event.ctrlKey || event.metaKey) return;
+    const range = editorRange();
+    if (pre) {
+        event.preventDefault();
+        const before = document.createRange();
+        before.selectNodeContents(pre);
+        before.setEnd(range.startContainer, range.startOffset);
+        const after = document.createRange();
+        after.selectNodeContents(pre);
+        after.setStart(range.endContainer, range.endOffset);
+        // Invio su una riga vuota in fondo: si esce dal blocco.
+        if (!event.shiftKey && /\n$/.test(before.toString()) && !after.toString().trim()) {
+            const code = pre.querySelector('code') || pre;
+            code.textContent = code.textContent.replace(/\n+$/, '');
+            const p = emptyParagraph();
+            pre.after(p);
+            placeCaret(p);
+        } else insertInCode('\n');
+        afterFormat();
+        return;
+    }
+    const quote = selectionAncestor('blockquote');
+    const line = quote && selectionAncestor('p, div');
+    if (quote && line?.parentNode === quote && range.collapsed && !event.shiftKey && isEmptyBlock(line) && !line.nextElementSibling) {
+        event.preventDefault();
+        quote.after(line);
+        if (!quote.children.length) quote.remove();
+        placeCaret(line);
+        afterFormat();
+    }
+});
+
+document.getElementById('visual-editor').addEventListener('paste', event => {
+    if (!canFormat()) return;
+    const text = event.clipboardData.getData('text/plain');
+    const html = event.clipboardData.getData('text/html');
+    if (selectionAncestor('pre')) { event.preventDefault(); insertInCode(text.replace(/\r\n?/g, '\n')); afterFormat(); return; }
+    if (!html) return;
+    // Solo gli stili che il documento sa conservare: gli altri sparirebbero alla riapertura.
+    const clean = AuraFormat.cleanPaste(html);
+    if (!clean) return;
+    event.preventDefault();
+    ensureParagraph();
+    document.execCommand('insertHTML', false, clean);
+    if (/<img/i.test(clean)) rewrapImages();
+    afterFormat();
+});
+
+document.getElementById('visual-editor').addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (link && (event.ctrlKey || event.metaKey || !nyraCanEdit)) { event.preventDefault(); window.open(link.href, '_blank', 'noopener'); }
+});
 
 // ── IMAGE INSERT ──
 let currentImgTab = 'url';
@@ -2622,7 +3049,7 @@ function previewImageUrl(url) {
     const prev = document.getElementById('img-preview-url');
     if (!url) { prev.innerHTML = '<span>Anteprima</span>'; pendingImageSrc = ''; return; }
     pendingImageSrc = url;
-    prev.innerHTML = `<img src="${url}" onerror="this.parentNode.innerHTML='<span style=\\'color:#ef4444;\\'>Immagine non caricabile</span>'" alt="preview">`;
+    prev.innerHTML = `<img src="${escapeHtml(url)}" onerror="this.parentNode.innerHTML='<span style=\\'color:#ef4444;\\'>Immagine non caricabile</span>'" alt="preview">`;
 }
 
 function gdriveIdFromInput(val) {
@@ -2639,7 +3066,7 @@ function previewGdrive(val) {
     if (!id) { prev.innerHTML = '<span>Anteprima</span>'; pendingImageSrc = ''; return; }
     const src = `https://drive.google.com/thumbnail?id=${id}&sz=w600`;
     pendingImageSrc = src;
-    prev.innerHTML = `<img src="${src}" onerror="this.parentNode.innerHTML='<span style=\\'color:#ef4444;\\'>File non accessibile. Controlla i permessi di condivisione.</span>'" alt="preview">`;
+    prev.innerHTML = `<img src="${escapeHtml(src)}" onerror="this.parentNode.innerHTML='<span style=\\'color:#ef4444;\\'>File non accessibile. Controlla i permessi di condivisione.</span>'" alt="preview">`;
 }
 
 function previewProton(val) {
@@ -2648,7 +3075,7 @@ function previewProton(val) {
     if (!val) { prev.innerHTML = '<span>Anteprima</span>'; pendingImageSrc = ''; return; }
     let src = val;
     pendingImageSrc = src;
-    prev.innerHTML = `<img src="${src}" onerror="this.parentNode.innerHTML='<span style=\\'color:#ef4444;\\'>Anteprima non disponibile. L\\'immagine verrà inserita con il link fornito.</span>'" alt="preview">`;
+    prev.innerHTML = `<img src="${escapeHtml(src)}" onerror="this.parentNode.innerHTML='<span style=\\'color:#ef4444;\\'>Anteprima non disponibile. L\\'immagine verrà inserita con il link fornito.</span>'" alt="preview">`;
 }
 
 function dropboxDirectUrl(val) {
@@ -2670,7 +3097,7 @@ function previewDropbox(val) {
     const src = dropboxDirectUrl(val);
     if (!src) { prev.innerHTML = '<span>Anteprima</span>'; pendingImageSrc = ''; return; }
     pendingImageSrc = src;
-    prev.innerHTML = `<img src="${src}" onerror="this.parentNode.innerHTML='<span style=\\'color:#ef4444;\\'>File non accessibile. Controlla il link e i permessi.</span>'" alt="preview">`;
+    prev.innerHTML = `<img src="${escapeHtml(src)}" onerror="this.parentNode.innerHTML='<span style=\\'color:#ef4444;\\'>File non accessibile. Controlla il link e i permessi.</span>'" alt="preview">`;
 }
 
 function insertImageFromModal() {
@@ -2684,21 +3111,13 @@ function insertImageIntoEditor(src) {
     const visual = document.getElementById('visual-editor');
     visual.focus();
     const wrapper = createImageWrapper(src, 400);
-    if (savedSelectionRange) {
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(savedSelectionRange);
-        const range = sel.getRangeAt(0);
-        range.deleteContents();
-        range.insertNode(wrapper);
-        const p = document.createElement('p');
-        p.innerHTML = '<br>';
-        wrapper.parentNode.insertBefore(p, wrapper.nextSibling);
-        const newRange = document.createRange();
-        newRange.setStartAfter(p);
-        newRange.collapse(true);
-        sel.removeAllRanges();
-        sel.addRange(newRange);
+    const anchorBlock = savedSelectionRange && topBlock(savedSelectionRange.endContainer);
+    if (anchorBlock) {
+        // Sempre tra un blocco e l'altro: dentro a un paragrafo lo spezzerebbe.
+        const p = emptyParagraph();
+        anchorBlock.after(wrapper, p);
+        if (isEmptyBlock(anchorBlock)) anchorBlock.remove();
+        placeCaret(p);
         savedSelectionRange = null;
     } else {
         visual.appendChild(wrapper);
@@ -2709,20 +3128,21 @@ function insertImageIntoEditor(src) {
     autoSave();
 }
 
-function createImageWrapper(src, width) {
+function createImageWrapper(src, width, { align = 'left', alt = '' } = {}) {
     const wrapper = document.createElement('div');
-    wrapper.className = 'doc-image-wrapper align-left';
+    wrapper.className = `doc-image-wrapper align-${align}`;
     wrapper.contentEditable = 'false';
     const img = document.createElement('img');
     img.src = src;
-    img.style.width = width + 'px';
+    img.alt = alt;
+    if (width) img.style.width = width + 'px';
     img.draggable = false;
     const tb = document.createElement('div');
     tb.className = 'img-toolbar';
     tb.innerHTML = `
-        <button onclick="imgAlign(this,'left')" title="Sinistra" class="active"><i class="fas fa-align-left"></i></button>
-        <button onclick="imgAlign(this,'center')" title="Centro"><i class="fas fa-align-center"></i></button>
-        <button onclick="imgAlign(this,'right')" title="Destra"><i class="fas fa-align-right"></i></button>
+        <button onclick="imgAlign(this,'left')" title="Sinistra"${align === 'left' ? ' class="active"' : ''}><i class="fas fa-align-left"></i></button>
+        <button onclick="imgAlign(this,'center')" title="Centro"${align === 'center' ? ' class="active"' : ''}><i class="fas fa-align-center"></i></button>
+        <button onclick="imgAlign(this,'right')" title="Destra"${align === 'right' ? ' class="active"' : ''}><i class="fas fa-align-right"></i></button>
         <div class="img-tb-divider"></div>
         <button onclick="imgRemove(this)" title="Rimuovi immagine" style="color:#ef4444;"><i class="fas fa-trash"></i></button>
     `;
@@ -2738,7 +3158,7 @@ function createImageWrapper(src, width) {
         deselectAllImages();
         wrapper.classList.add('selected');
     });
-    handle.addEventListener('mousedown', (e) => {
+    handle.addEventListener('pointerdown', (e) => {
         if (!nyraCanEdit || isReadOnly) return;
         e.preventDefault();
         e.stopPropagation();
@@ -2772,36 +3192,59 @@ function deselectAllImages() {
 document.addEventListener('click', (e) => {
     if (!e.target.closest('.doc-image-wrapper')) deselectAllImages();
 });
-document.addEventListener('mousemove', (e) => {
+document.addEventListener('pointermove', (e) => {
     if (!resizingImg) return;
     const dx = e.clientX - resizeStartX;
-    resizingImg.style.width = Math.max(60, resizeStartW + dx) + 'px';
+    resizingImg.style.width = Math.round(Math.min(document.getElementById('visual-editor').clientWidth, Math.max(60, resizeStartW + dx))) + 'px';
 });
-document.addEventListener('mouseup', () => { if (resizingImg) { resizingImg = null; autoSave(); } });
+['pointerup', 'pointercancel'].forEach(type => document.addEventListener(type, () => { if (resizingImg) { resizingImg = null; autoSave(); } }));
 
 // ── AUTOSAVE ──
-function autoSave() {
+// Una modifica è al sicuro solo quando la scrittura è confermata, non quando parte.
+let editVersion = 0;
+let savedVersion = 0;
+const hasUnsavedEdits = () => editVersion !== savedVersion;
+
+function autoSave(isTyping) {
     if (!nyraCanEdit || isReadOnly) return;
+    updatePlaceholder();
+    if (currentMode === 'visual') recordHistory(isTyping === true);
+    if (!currentDocId) return; // file importato non ancora salvato
+    editVersion++;
     showSaveStatus('saving');
     clearTimeout(saveTimeout);
-    saveTimeout = setTimeout(() => {
-        if (!currentDocId) return;
-        const visualDiv = document.getElementById('visual-editor');
-        const content = currentMode === 'visual'
-            ? turndownService.turndown(visualDiv.innerHTML)
-            : document.getElementById('editor-textarea').value;
-        db.collection('documents').doc(currentDocId).update({
-            title: document.getElementById('doc-title-input').value,
-            content,
-            fontSize: visualDiv.style.fontSize || "16px",
-            fontFamily: visualDiv.style.fontFamily || "Poppins",
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }).then(() => showSaveStatus('saved')).catch(error => {
-            console.error('Errore durante il salvataggio del documento:', error);
-            showSaveStatus('error');
-        });
-    }, 1000);
+    saveTimeout = setTimeout(saveNow, 1000);
 }
+
+async function saveNow() {
+    clearTimeout(saveTimeout);
+    if (!hasUnsavedEdits() || !currentDocId) return true;
+    const version = editVersion;
+    const visualDiv = document.getElementById('visual-editor');
+    try {
+        await db.collection('documents').doc(currentDocId).update({
+            title: document.getElementById('doc-title-input').value,
+            content: getMarkdownContent(),
+            fontSize: visualDiv.style.fontSize || '16px',
+            fontFamily: AuraFormat.cleanFont(visualDiv.style.fontFamily),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        savedVersion = Math.max(savedVersion, version);
+        if (!hasUnsavedEdits()) showSaveStatus('saved');
+        return true;
+    } catch (error) {
+        console.error('Errore durante il salvataggio del documento:', error);
+        showSaveStatus('error');
+        return false;
+    }
+}
+
+window.addEventListener('beforeunload', event => {
+    if (!hasUnsavedEdits()) return;
+    saveNow();
+    event.preventDefault();
+    event.returnValue = '';
+});
 
 // ── AUTH ──
 auth.onAuthStateChanged(user => {
@@ -2862,9 +3305,10 @@ function renderSidebarFolders() {
         btn.className = 'sidebar-folder-item' + (sidebarFilter === id ? ' active' : '');
         btn.dataset.folderId = id;
         btn.innerHTML = `
-            <div class="sidebar-folder-dot" style="background:${f.color || '#e008f6'};"></div>
-            <span class="sidebar-folder-name">${f.name}</span>
+            <div class="sidebar-folder-dot" style="background:${escapeHtml(f.color || '#e008f6')};"></div>
+            <span class="sidebar-folder-name">${escapeHtml(f.name)}</span>
             ${isShared ? `<i class="fas fa-share-nodes" style="font-size:9px;color:var(--text-muted);flex-shrink:0;" title="Condivisa con te"></i>` : ''}
+            <span class="sidebar-folder-count" id="sfolder-count-${id}"></span>
         `;
         btn.onclick = () => setSidebarFilter(id);
         if (isOwned) {
@@ -2879,7 +3323,8 @@ async function updateSidebarFolderCounts() {
     if (!auth.currentUser) return;
     const counts = {};
     allDocsCache.forEach(d => {
-        if (d.folderId) counts[d.folderId] = (counts[d.folderId] || 0) + 1;
+        const folderId = d.data.folderId;
+        if (folderId) counts[folderId] = (counts[folderId] || 0) + 1;
     });
     Object.keys(allFolders).forEach(id => {
         const el = document.getElementById('sfolder-count-' + id);
@@ -2898,7 +3343,7 @@ function formatRelativeTime(ts) {
     const days = Math.floor(diff / 86400000);
     if (mins < 1) return 'Proprio ora';
     if (mins < 60) return `${mins} min fa`;
-    if (hours < 24) return `${hours} ore fa`;
+    if (hours < 24) return hours === 1 ? '1 ora fa' : `${hours} ore fa`;
     if (days === 1) return 'Ieri';
     if (days < 7) return `${days} giorni fa`;
     return date.toLocaleDateString('it-IT');
@@ -2928,7 +3373,8 @@ function renderFileList() {
     let docs = [...allDocsCache];
 
     if (sidebarFilter === 'recenti') {
-        docs = docs.slice(0, 3);
+        // La ricerca guarda tutti i documenti, non solo gli ultimi.
+        if (!searchQuery) docs = docs.slice(0, 8);
     } else if (sidebarFilter === 'docs') {
         // All docs
     } else {
@@ -2986,24 +3432,24 @@ function renderFileRow(container, id, data) {
     let locationHtml = '';
     if (data.folderId && allFolders[data.folderId]) {
         const f = allFolders[data.folderId];
-        locationHtml = `<span style="width:8px;height:8px;border-radius:50%;background:${f.color};display:inline-block;flex-shrink:0;"></span> ${f.name}`;
+        locationHtml = `<span style="width:8px;height:8px;border-radius:50%;background:${escapeHtml(f.color)};display:inline-block;flex-shrink:0;"></span> <span class="filelist-location-name">${escapeHtml(f.name)}</span>`;
     } else {
         locationHtml = `<i class="fas fa-inbox"></i> I miei file`;
     }
 
     row.innerHTML = `
         <div class="filelist-name">
-            <div class="filelist-icon"><i class="fas fa-file-lines"></i></div>
-            <span class="filelist-title">${data.title || 'Senza titolo'}</span>
+            <div class="filelist-icon${data.isSealed ? ' adxs' : ''}"><i class="fas ${data.isSealed ? 'fa-lock' : 'fa-file-lines'}"></i></div>
+            <span class="filelist-title">${escapeHtml(data.title || 'Senza titolo')}</span>
         </div>
         <div class="filelist-cell filelist-cell-visto">${timeStr}</div>
         <div class="filelist-cell filelist-cell-creato">
-            <img class="filelist-creator-avatar" src="images/default.png" alt="">
-            <span>${isMe ? 'Io' : role}</span>
+            <i class="fas ${isMe ? 'fa-user' : role === 'Editor' ? 'fa-pen' : 'fa-eye'}" aria-hidden="true"></i>
+            <span>${isMe ? 'Proprietario' : escapeHtml(role)}</span>
         </div>
         <div class="filelist-location filelist-cell-loc">${locationHtml}</div>
         <div style="display:flex; justify-content:center;">
-            <button class="filelist-menu-btn" onclick="event.stopPropagation(); openDocFolderMenu(event, '${id}')">
+            <button class="filelist-menu-btn" title="Sposta in cartella" aria-label="Sposta in cartella" onclick="event.stopPropagation(); openDocFolderMenu(event, '${id}')">
                 <i class="fas fa-ellipsis-v"></i>
             </button>
         </div>
@@ -3013,9 +3459,11 @@ function renderFileRow(container, id, data) {
 }
 
 // ── LOAD DOCS ──
+let unsubscribeDocs = null;
 function loadDocs() {
     if (!auth.currentUser) return;
-    db.collection('documents')
+    unsubscribeDocs?.();
+    unsubscribeDocs = db.collection('documents')
         .where(`collaborators.${auth.currentUser.uid}`, 'in', ['Proprietario', 'Editor', 'Visualizzatore'])
         .onSnapshot(snap => {
             allDocsCache = [];
@@ -3033,13 +3481,24 @@ function loadDocs() {
 // ── REWRAP PLAIN IMAGES ──
 function rewrapImages() {
     const visual = document.getElementById('visual-editor');
-    const imgs = visual.querySelectorAll('img:not(.doc-image-wrapper img)');
-    imgs.forEach(img => {
-        const src = img.src || img.getAttribute('src');
-        if (!src) return;
-        const width = img.naturalWidth || img.offsetWidth || 400;
-        const wrapper = createImageWrapper(src, Math.min(width, 680));
-        img.parentNode.replaceChild(wrapper, img);
+    visual.querySelectorAll('img').forEach(img => {
+        if (img.closest('.doc-image-wrapper, li, td, th, a, blockquote')) return;
+        const block = topBlock(img);
+        const src = img.getAttribute('src');
+        if (!src || !block) return;
+        const align = AuraFormat.alignOf(block);
+        const wrapper = createImageWrapper(src, AuraFormat.imageWidth(img), { align: align === 'justify' || !align ? 'left' : align, alt: img.alt });
+        if (block === img) { img.replaceWith(wrapper); return; }
+        // Il testo dopo l'immagine passa in un paragrafo a sé.
+        const range = document.createRange();
+        range.setStartAfter(img);
+        range.setEndAfter(block.lastChild);
+        const rest = block.cloneNode(false);
+        rest.appendChild(range.extractContents());
+        img.remove();
+        block.after(wrapper);
+        if (rest.textContent.trim() || rest.querySelector('img')) wrapper.after(rest);
+        if (!block.textContent.trim() && !block.querySelector('img')) block.remove();
     });
 }
 
@@ -3047,9 +3506,12 @@ function openDoc(id, data) {
     currentDocId = id;
     nyraDocumentSessionId = `document:${id}`;
     nyraHistory = [];
-    isReadOnly = false;
+    // Un documento sigillato (.adxs) resta in sola lettura per tutti, proprietario compreso.
+    const isSealed = data.isSealed === true;
+    isReadOnly = isSealed;
     const role = data.collaborators[auth.currentUser.uid];
-    const canEdit = role === 'Proprietario' || role === 'Editor';
+    const canManage = role === 'Proprietario' || role === 'Editor';
+    const canEdit = canManage && !isSealed;
     nyraCanEdit = canEdit;
     const visual = document.getElementById('visual-editor');
     visual.contentEditable = canEdit;
@@ -3057,33 +3519,20 @@ function openDoc(id, data) {
     document.getElementById('btn-delete').style.display = (role === 'Proprietario') ? 'flex' : 'none';
     document.getElementById('dashboard-view').style.display = 'none';
     document.getElementById('editor-view').style.display = 'flex';
-    document.getElementById('readonly-banner').style.display = 'none';
     document.getElementById('doc-title-container').style.display = 'flex';
     document.getElementById('close-editor').style.display = 'flex';
     document.getElementById('user-trigger').classList.add('editor-visible');
     document.getElementById('doc-title-input').value = data.title || 'Senza titolo';
-    document.getElementById('editor-textarea').value = data.content || '';
-    visual.style.fontSize = data.fontSize || "16px";
-    visual.style.fontFamily = data.fontFamily || "Poppins";
-    document.getElementById('font-size').value = parseInt(data.fontSize) || 16;
-    document.getElementById('font-family').value = data.fontFamily || "Poppins";
-    visual.innerHTML = renderMarkdown(data.content || "");
-    rewrapImages();
-    setMode('visual');
+    applyDocumentFont(data.fontFamily, data.fontSize);
+    loadEditorContent(data.content);
     nyraResetRequestContext(id, canEdit);
     // Show toolbar
     document.getElementById('main-toolbar').style.display = 'flex';
     if (canEdit) enableToolbarForEdit();
-    else disableToolbarForReadOnly();
+    else disableToolbarForReadOnly(canManage);
+    applySealedUi(isSealed);
     // First-time editor tutorial
-    setTimeout(() => showTutorial('editor'), 600);
-    // Reset Nyra quick buttons (in case previously opened a sealed doc)
-    document.querySelectorAll('.nyra-quick-btn').forEach(btn => {
-        btn.style.opacity = ''; btn.style.pointerEvents = ''; btn.title = '';
-    });
-    // Reset mode switch
-    document.querySelector('.mode-switch').style.opacity = '';
-    document.querySelector('.mode-switch').style.pointerEvents = '';
+    if (!isSealed) setTimeout(() => showTutorial('editor'), 600);
 }
 
 async function createNewDoc() {
@@ -3103,7 +3552,15 @@ async function createNewDoc() {
     openDoc(docRef.id, doc.data());
 }
 
-function closeEditor() { location.reload(); }
+async function closeEditor() {
+    if (hasUnsavedEdits()) {
+        // Offline la scrittura resta in sospeso: non bloccare l'uscita all'infinito.
+        const saved = await Promise.race([saveNow(), new Promise(resolve => setTimeout(() => resolve(false), 5000))]);
+        if (!saved && !confirm('Le ultime modifiche non sono state salvate. Uscire comunque?')) return;
+        savedVersion = editVersion;
+    }
+    location.reload();
+}
 function closeCollabModal(e) { document.getElementById('collab-modal').style.display = 'none'; }
 
 // ── FOLDER MODAL ──
@@ -3231,6 +3688,7 @@ async function folderShareSearch(val) {
     resultsBox.innerHTML = '';
     if (snap.empty) {
         resultsBox.innerHTML = '<div class="search-item" style="color:var(--text-muted);">Nessun utente trovato</div>';
+        resultsBox.style.display = 'block';
     } else {
         snap.forEach(doc => {
             const u = doc.data();
@@ -3239,7 +3697,7 @@ async function folderShareSearch(val) {
             div.className = 'search-item';
             div.style.cssText = 'display:flex; align-items:center; gap:10px;';
             const photoUrl = u.profileImage || 'images/default.png';
-            div.innerHTML = `<img src="${photoUrl}" style="width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid var(--border);"><span>${u.nome} ${u.cognome}</span>`;
+            div.innerHTML = `<img src="${escapeHtml(photoUrl)}" style="width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid var(--border);"><span>${escapeHtml(`${u.nome} ${u.cognome}`)}</span>`;
             div.onclick = () => {
                 folderShareTempUser = { id: doc.id, name: `${u.nome} ${u.cognome}`, photo: photoUrl };
                 document.getElementById('folder-share-selected-user').textContent = folderShareTempUser.name;
@@ -3293,10 +3751,10 @@ async function renderFolderShareCollabs(folderId) {
     listDiv.innerHTML += `
         <div class="collab-user">
             <div style="display:flex;align-items:center;gap:10px;">
-                <img src="${ownerPhoto}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--aura-primary);">
-                <span style="font-weight:500;">${ownerDoc.id === auth.currentUser.uid ? 'Io' : ownerName}</span>
+                <img src="${escapeHtml(ownerPhoto)}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--aura-primary);">
+                <span style="font-weight:500;">${ownerDoc.id === auth.currentUser.uid ? 'Io' : escapeHtml(ownerName)}</span>
             </div>
-            <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;padding:3px 8px;border-radius:20px;background:rgba(224,8,246,0.1);color:var(--aura-primary);">Proprietario</span>
+            <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;padding:3px 8px;border-radius:20px;background:rgba(var(--aura-rgb), 0.1);color:var(--aura-primary);">Proprietario</span>
         </div>`;
     for (const [uid, role] of Object.entries(collabs)) {
         const uDoc = await db.collection('users').doc(uid).get();
@@ -3309,8 +3767,8 @@ async function renderFolderShareCollabs(folderId) {
         listDiv.innerHTML += `
             <div class="collab-user">
                 <div style="display:flex;align-items:center;gap:10px;">
-                    <img src="${photo}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border);">
-                    <span style="font-weight:500;">${name}</span>
+                    <img src="${escapeHtml(photo)}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border);">
+                    <span style="font-weight:500;">${escapeHtml(name)}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;">
                     <select onchange="updateFolderCollabRole('${folderId}','${uid}',this.value)" style="font-size:10px;padding:4px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-main);color:var(--text-main);outline:none;">
@@ -3376,7 +3834,7 @@ function openDocFolderMenu(e, docId) {
         const f = allFolders[fid];
         const item = document.createElement('div');
         item.className = 'folder-ctx-item';
-        item.innerHTML = `<span style="width:10px;height:10px;border-radius:50%;background:${f.color};display:inline-block;flex-shrink:0;"></span> ${f.name}`;
+        item.innerHTML = `<span style="width:10px;height:10px;border-radius:50%;background:${escapeHtml(f.color)};display:inline-block;flex-shrink:0;"></span> <span class="filelist-location-name">${escapeHtml(f.name)}</span>`;
         item.onclick = async () => {
             await db.collection('documents').doc(docId).update({ folderId: fid });
             menu.remove();
@@ -3403,7 +3861,7 @@ function closeExportSheet(e) {
 function getDocTitle() { return document.getElementById('doc-title-input').value.trim() || 'documento'; }
 function getMarkdownContent() {
     if (currentMode === 'literal') return document.getElementById('editor-textarea').value;
-    return turndownService.turndown(document.getElementById('visual-editor').innerHTML);
+    return toMarkdown(document.getElementById('visual-editor'));
 }
 function showSpinner(optId) {
     const caret = document.querySelector(`#${optId} .export-caret`);
@@ -3443,28 +3901,31 @@ async function saveFile(blob, filename, mime) {
 async function runExport(format) {
     const optId = { md: 'exp-md', docx: 'exp-docx', pdf: 'exp-pdf', adxe: 'exp-adxe', adxs: 'exp-adxs' }[format];
     showSpinner(optId);
+    // I caratteri vietati nei nomi di file farebbero fallire il salvataggio.
     const title = getDocTitle();
+    const fileName = title.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/^\.+|\.+$/g, '') || 'documento';
+    const { fontFamily, fontSize } = document.getElementById('visual-editor').style;
     const md = getMarkdownContent();
     try {
         if (format === 'md') {
             const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
-            const saved = await saveFile(blob, title + '.md', 'text/markdown');
+            const saved = await saveFile(blob, fileName + '.md', 'text/markdown');
             if (saved) { document.getElementById('export-sheet').style.display = 'none'; showToast('✓ Markdown salvato'); }
         } else if (format === 'docx') {
-            const blob = await buildDocx(md);
-            const saved = await saveFile(blob, title + '.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+            const blob = await AuraFormat.toDocx(md, { fontFamily, fontSize });
+            const saved = await saveFile(blob, fileName + '.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
             if (saved) { document.getElementById('export-sheet').style.display = 'none'; showToast('✓ Word salvato'); }
         } else if (format === 'pdf') {
-            const blob = await buildPdf(md, title);
-            const saved = await saveFile(blob, title + '.pdf', 'application/pdf');
+            const blob = await AuraFormat.toPdf(md, { title, fontFamily, fontSize });
+            const saved = await saveFile(blob, fileName + '.pdf', 'application/pdf');
             if (saved) { document.getElementById('export-sheet').style.display = 'none'; showToast('✓ PDF salvato'); }
         } else if (format === 'adxe') {
             const blob = buildAdxe(title, md);
-            const saved = await saveFile(blob, title + '.adxe', 'application/x-auradocs-editable');
+            const saved = await saveFile(blob, fileName + '.adxe', 'application/x-auradocs-editable');
             if (saved) { document.getElementById('export-sheet').style.display = 'none'; showToast('✓ File .adxe salvato'); }
         } else if (format === 'adxs') {
             const blob = buildAdxs(title, md);
-            const saved = await saveFile(blob, title + '.adxs', 'application/x-auradocs-sealed');
+            const saved = await saveFile(blob, fileName + '.adxs', 'application/x-auradocs-sealed');
             if (saved) { document.getElementById('export-sheet').style.display = 'none'; showToast('✓ File .adxs salvato'); }
         }
     } catch (err) {
@@ -3490,7 +3951,7 @@ async function runExport(format) {
 
 function buildAdxe(title, md) {
     const visualEl = document.getElementById('visual-editor');
-    const blocks = parseBlocksFromMarkdown(md);
+    const blocks = AuraFormat.contentBlocks(md);
     const payload = {
         adx_format: 'adxe',
         adx_version: 1,
@@ -3498,7 +3959,7 @@ function buildAdxe(title, md) {
             title: title,
             exported_at: new Date().toISOString(),
             exported_by: auth.currentUser ? auth.currentUser.uid : 'unknown',
-            font_family: visualEl.style.fontFamily || 'Poppins',
+            font_family: AuraFormat.cleanFont(visualEl.style.fontFamily),
             font_size: visualEl.style.fontSize || '16px',
             app: 'Aura Docs',
             app_url: 'https://docs.aurastudioitalia.it'
@@ -3520,7 +3981,7 @@ function buildAdxe(title, md) {
 
 function buildAdxs(title, md) {
     const visualEl = document.getElementById('visual-editor');
-    const blocks = parseBlocksFromMarkdown(md);
+    const blocks = AuraFormat.contentBlocks(md);
     // Simple checksum: sum of char codes mod 2^32, encoded as hex
     let checksum = 0;
     for (let i = 0; i < md.length; i++) checksum = (checksum + md.charCodeAt(i)) >>> 0;
@@ -3535,7 +3996,7 @@ function buildAdxs(title, md) {
             title: title,
             exported_at: new Date().toISOString(),
             exported_by: auth.currentUser ? auth.currentUser.uid : 'unknown',
-            font_family: visualEl.style.fontFamily || 'Poppins',
+            font_family: AuraFormat.cleanFont(visualEl.style.fontFamily),
             font_size: visualEl.style.fontSize || '16px',
             app: 'Aura Docs',
             app_url: 'https://docs.aurastudioitalia.it'
@@ -3545,66 +4006,6 @@ function buildAdxs(title, md) {
     };
     const json = JSON.stringify(payload, null, 2);
     return new Blob([json], { type: 'application/x-auradocs-sealed;charset=utf-8' });
-}
-
-// Parse markdown into structured block objects optimized for Aura Docs rendering.
-// Block types: heading1, heading2, heading3, heading4, paragraph, bullet,
-//              ordered, blockquote, code, hr, blank
-function parseBlocksFromMarkdown(md) {
-    const lines = md.split('\n');
-    const blocks = [];
-    let inCode = false, codeLang = '', codeLines = [];
-    for (const raw of lines) {
-        const line = raw.trimEnd();
-        // Code block
-        if (line.startsWith('```')) {
-            if (!inCode) {
-                inCode = true;
-                codeLang = line.slice(3).trim();
-                codeLines = [];
-            } else {
-                blocks.push({ type: 'code', lang: codeLang, text: codeLines.join('\n') });
-                inCode = false; codeLang = ''; codeLines = [];
-            }
-            continue;
-        }
-        if (inCode) { codeLines.push(raw); continue; }
-        // Headings
-        if (/^#### /.test(line)) { blocks.push({ type: 'heading4', text: line.slice(5), inline: parseInline(line.slice(5)) }); continue; }
-        if (/^### /.test(line))  { blocks.push({ type: 'heading3', text: line.slice(4), inline: parseInline(line.slice(4)) }); continue; }
-        if (/^## /.test(line))   { blocks.push({ type: 'heading2', text: line.slice(3), inline: parseInline(line.slice(3)) }); continue; }
-        if (/^# /.test(line))    { blocks.push({ type: 'heading1', text: line.slice(2), inline: parseInline(line.slice(2)) }); continue; }
-        // Blockquote
-        if (/^> /.test(line))    { blocks.push({ type: 'blockquote', text: line.slice(2), inline: parseInline(line.slice(2)) }); continue; }
-        // Lists
-        if (/^[-*+] /.test(line))       { blocks.push({ type: 'bullet', text: line.slice(2), inline: parseInline(line.slice(2)) }); continue; }
-        if (/^\d+\. /.test(line))       { blocks.push({ type: 'ordered', text: line.replace(/^\d+\. /, ''), inline: parseInline(line.replace(/^\d+\. /, '')) }); continue; }
-        // HR
-        if (/^(---|\*\*\*|___)$/.test(line.trim())) { blocks.push({ type: 'hr' }); continue; }
-        // Blank
-        if (line.trim() === '')  { blocks.push({ type: 'blank' }); continue; }
-        // Paragraph
-        blocks.push({ type: 'paragraph', text: line, inline: parseInline(line) });
-    }
-    return blocks;
-}
-
-// Parse inline markdown into array of spans for Aura Docs renderer.
-function parseInline(text) {
-    const spans = [];
-    const re = /(\[([^\]]*)\]\(([^)]*)\)|~~([^~]*)~~|`([^`]*)`|\*\*([^*]*)\*\*|__([^_]*)__|_([^_]*)_|\*([^*]*)\*|([^`*_~\[\]]+))/g;
-    let m;
-    while ((m = re.exec(text)) !== null) {
-        if (m[2] != null)  spans.push({ t: 'link',   text: m[2], href: m[3] });
-        else if (m[4] != null)  spans.push({ t: 's',     text: m[4] });
-        else if (m[5] != null)  spans.push({ t: 'code',  text: m[5] });
-        else if (m[6] != null)  spans.push({ t: 'b',     text: m[6] });
-        else if (m[7] != null)  spans.push({ t: 'b',     text: m[7] });
-        else if (m[8] != null)  spans.push({ t: 'i',     text: m[8] });
-        else if (m[9] != null)  spans.push({ t: 'i',     text: m[9] });
-        else if (m[10] != null) spans.push({ t: 'text',  text: m[10] });
-    }
-    return spans;
 }
 
 // ── IMPORT .adxe / .adxs ──
@@ -3652,13 +4053,6 @@ function openAdxDocument(payload) {
     const visual = document.getElementById('visual-editor');
     // Completely block contenteditable for sealed files
     visual.contentEditable = isSealed ? 'false' : 'true';
-    // Also block keyboard input at the element level for adxs
-    if (isSealed) {
-        visual.setAttribute('data-sealed', 'true');
-    } else {
-        visual.removeAttribute('data-sealed');
-    }
-
     document.getElementById('doc-title-input').disabled = isSealed;
     document.getElementById('btn-delete').style.display = 'none';
 
@@ -3669,49 +4063,16 @@ function openAdxDocument(payload) {
     document.getElementById('user-trigger').classList.add('editor-visible');
     document.getElementById('doc-title-input').value = title;
 
-    // Read-only banner
-    const banner = document.getElementById('readonly-banner');
-    if (isSealed) {
-        banner.style.display = 'flex';
-        disableToolbarForReadOnly();
-        // Also hide the mode switch (no literal mode for sealed)
-        document.querySelector('.mode-switch').style.opacity = '0.4';
-        document.querySelector('.mode-switch').style.pointerEvents = 'none';
-    } else {
-        banner.style.display = 'none';
-        document.getElementById('main-toolbar').style.display = 'flex';
-        enableToolbarForEdit();
-        document.querySelector('.mode-switch').style.opacity = '';
-        document.querySelector('.mode-switch').style.pointerEvents = '';
-    }
+    document.getElementById('main-toolbar').style.display = 'flex';
+    if (isSealed) disableToolbarForReadOnly();
+    else enableToolbarForEdit();
 
     // Load content
-    visual.style.fontSize = fontSize;
-    visual.style.fontFamily = fontFamily;
-    document.getElementById('font-size').value = parseInt(fontSize) || 16;
-    document.getElementById('font-family').value = fontFamily;
-    document.getElementById('editor-textarea').value = md;
-    visual.innerHTML = renderMarkdown(md);
-    rewrapImages();
-
-    // Both adxe and adxs open in Visual mode by default
-    setMode('visual');
+    applyDocumentFont(fontFamily, fontSize);
+    loadEditorContent(md);
     nyraResetRequestContext(null, !isSealed);
 
-    // For sealed docs: grey out editing quick-action buttons in Nyra
-    const editActionKeys = ['migliora','espandi','formale','informale','correggi','traduci-en','continua'];
-    document.querySelectorAll('.nyra-quick-btn').forEach(btn => {
-        const action = btn.getAttribute('onclick')?.match(/nyraQuickAction\('([^']+)'\)/)?.[1];
-        if (isSealed && action && editActionKeys.includes(action)) {
-            btn.style.opacity = '0.35';
-            btn.style.pointerEvents = 'none';
-            btn.title = 'Non disponibile per documenti sigillati';
-        } else {
-            btn.style.opacity = '';
-            btn.style.pointerEvents = '';
-            btn.title = '';
-        }
-    });
+    applySealedUi(isSealed);
 
     // Show adx import tutorial first, then the save modal
     setTimeout(() => {
@@ -3722,7 +4083,20 @@ function openAdxDocument(payload) {
     }, 400);
 }
 
-function disableToolbarForReadOnly() {
+// Avviso, modalità letterale e azioni di Nyra per i documenti sigillati.
+function applySealedUi(isSealed) {
+    document.getElementById('readonly-banner').style.display = isSealed ? 'flex' : 'none';
+    setModeSwitchEnabled(!isSealed);
+    document.querySelectorAll('.nyra-quick-btn').forEach(btn => {
+        const blocked = isSealed && !btn.getAttribute('onclick')?.includes("nyraQuickAction('riassumi')");
+        btn.style.opacity = blocked ? '0.35' : '';
+        btn.style.pointerEvents = blocked ? 'none' : '';
+        btn.title = blocked ? 'Non disponibile per documenti sigillati' : '';
+    });
+}
+
+// canManage: il contenuto è bloccato, ma condivisione ed eliminazione restano possibili.
+function disableToolbarForReadOnly(canManage = false) {
     const toolbar = document.getElementById('main-toolbar');
     // Disable ALL interactive elements in toolbar
     const all = toolbar.querySelectorAll('button, select, input');
@@ -3733,7 +4107,7 @@ function disableToolbarForReadOnly() {
         el.style.cursor = 'not-allowed';
     });
     // Re-enable only Export and Nyra (read-only mode)
-    const exportBtns = toolbar.querySelectorAll('[title="Esporta"]');
+    const exportBtns = toolbar.querySelectorAll(canManage ? '[title="Esporta"], [title="Collaborazione"], #btn-delete' : '[title="Esporta"]');
     exportBtns.forEach(b => { b.disabled = false; b.style.opacity = '1'; b.style.pointerEvents = 'auto'; b.style.cursor = 'pointer'; });
     const nyraBtn = document.getElementById('nyra-toolbar-btn');
     if (nyraBtn) { nyraBtn.disabled = false; nyraBtn.style.opacity = '1'; nyraBtn.style.pointerEvents = 'auto'; nyraBtn.style.cursor = 'pointer'; }
@@ -3745,134 +4119,10 @@ function enableToolbarForEdit() {
     all.forEach(el => { el.disabled = false; el.style.opacity = ''; el.style.pointerEvents = ''; });
 }
 
-// ── MD → DOCX ──
-async function buildDocx(md) {
-    function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-    const linkRels = [];
-    function inlineToXml(text) {
-        let xml = '';
-        const re = /(\[([^\]]*)\]\(([^)]*)\)|~~([^~]*)~~|`([^`]*)`|\*\*([^*]*)\*\*|__([^_]*)__|_([^_]*)_|\*([^*]*)\*|([^`*_~\[\]]+))/g;
-        let m;
-        while ((m = re.exec(text)) !== null) {
-            if (m[2] != null) { const rId = 'lnk' + (linkRels.length + 1); linkRels.push({ id: rId, url: m[3] }); xml += `<w:hyperlink r:id="${rId}" w:history="1"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr><w:t xml:space="preserve">${esc(m[2])}</w:t></w:r></w:hyperlink>`; }
-            else if (m[4] != null) { xml += `<w:r><w:rPr><w:strike/></w:rPr><w:t xml:space="preserve">${esc(m[4])}</w:t></w:r>`; }
-            else if (m[5] != null) { xml += `<w:r><w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/><w:sz w:val="18"/><w:color w:val="B005DB"/></w:rPr><w:t xml:space="preserve">${esc(m[5])}</w:t></w:r>`; }
-            else if (m[6] != null || m[7] != null) { xml += `<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">${esc(m[6] != null ? m[6] : m[7])}</w:t></w:r>`; }
-            else if (m[8] != null || m[9] != null) { xml += `<w:r><w:rPr><w:i/></w:rPr><w:t xml:space="preserve">${esc(m[8] != null ? m[8] : m[9])}</w:t></w:r>`; }
-            else if (m[10] != null) { xml += `<w:r><w:t xml:space="preserve">${esc(m[10])}</w:t></w:r>`; }
-        }
-        return xml || `<w:r><w:t xml:space="preserve">${esc(text)}</w:t></w:r>`;
-    }
-    function para(styleId, content, extraPPr) { return `<w:p><w:pPr><w:pStyle w:val="${styleId}"/>${extraPPr || ''}</w:pPr>${content}</w:p>`; }
-    const bodyParts = [];
-    const lines = md.split('\n');
-    let inCode = false, codeLines = [];
-    for (const raw of lines) {
-        const line = raw.trimEnd();
-        if (line.startsWith('```')) {
-            if (!inCode) { inCode = true; codeLines = []; }
-            else { for (const cl of codeLines) { bodyParts.push(`<w:p><w:pPr><w:pStyle w:val="CodeBlock"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">${esc(cl)}</w:t></w:r></w:p>`); } inCode = false; codeLines = []; }
-            continue;
-        }
-        if (inCode) { codeLines.push(raw); continue; }
-        if (/^#### /.test(line)) bodyParts.push(para('Heading4', inlineToXml(line.slice(5))));
-        else if (/^### /.test(line)) bodyParts.push(para('Heading3', inlineToXml(line.slice(4))));
-        else if (/^## /.test(line)) bodyParts.push(para('Heading2', inlineToXml(line.slice(3))));
-        else if (/^# /.test(line)) bodyParts.push(para('Heading1', inlineToXml(line.slice(2))));
-        else if (/^> /.test(line)) bodyParts.push(para('BlockQuote', inlineToXml(line.slice(2))));
-        else if (/^[-*+] /.test(line)) bodyParts.push(para('ListBullet', inlineToXml(line.slice(2))));
-        else if (/^\d+\. /.test(line)) bodyParts.push(para('ListNumber', inlineToXml(line.replace(/^\d+\. /, ''))));
-        else if (/^(---|\*\*\*|___)$/.test(line.trim())) bodyParts.push(`<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="E5E7EB"/></w:pBdr></w:pPr></w:p>`);
-        else if (line.trim() === '') bodyParts.push(`<w:p><w:pPr><w:pStyle w:val="Normal"/></w:pPr></w:p>`);
-        else bodyParts.push(para('Normal', inlineToXml(line)));
-    }
-    const relEntries = linkRels.map(r => `<Relationship Id="${r.id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${esc(r.url)}" TargetMode="External"/>`).join('\n  ');
-    const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/></Types>`;
-    const relsMain = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
-    const wordRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>${relEntries ? '\n  ' + relEntries : ''}</Relationships>`;
-    const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${bodyParts.join('')}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
-    const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="22"/><w:lang w:val="it-IT"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:styleId="Normal" w:default="1"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="480" w:after="240"/></w:pPr><w:rPr><w:b/><w:sz w:val="48"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="320" w:after="160"/></w:pPr><w:rPr><w:b/><w:sz w:val="36"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="240" w:after="120"/></w:pPr><w:rPr><w:b/><w:sz w:val="28"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading4"><w:name w:val="heading 4"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:i/><w:sz w:val="24"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="BlockQuote"><w:name w:val="Block Quote"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:left="720"/><w:pBdr><w:left w:val="single" w:sz="12" w:space="8" w:color="e008f6"/></w:pBdr></w:pPr><w:rPr><w:i/><w:color w:val="6b7280"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="CodeBlock"><w:name w:val="Code Block"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:left="360"/><w:spacing w:after="0"/><w:shd w:val="clear" w:color="auto" w:fill="F3F4F6"/></w:pPr><w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/><w:sz w:val="18"/><w:color w:val="374151"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="ListBullet"><w:name w:val="List Bullet"/><w:basedOn w:val="Normal"/><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr></w:style><w:style w:type="paragraph" w:styleId="ListNumber"><w:name w:val="List Number"/><w:basedOn w:val="Normal"/><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr></w:style><w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="e008f6"/><w:u w:val="single"/></w:rPr></w:style></w:styles>`;
-    const numberingXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum><w:abstractNum w:abstractNumId="1"><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num><w:num w:numId="2"><w:abstractNumId w:val="1"/></w:num></w:numbering>`;
-    const settingsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:defaultTabStop w:val="720"/></w:settings>`;
-    const zip = new JSZip();
-    zip.file('[Content_Types].xml', contentTypes);
-    zip.file('_rels/.rels', relsMain);
-    zip.file('word/document.xml', documentXml);
-    zip.file('word/styles.xml', stylesXml);
-    zip.file('word/numbering.xml', numberingXml);
-    zip.file('word/settings.xml', settingsXml);
-    zip.file('word/_rels/document.xml.rels', wordRels);
-    return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', compression: 'DEFLATE' });
-}
-
-// ── MD → PDF ──
-async function buildPdf(md, title) {
-    const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
-    const PAGE_W = 210, PAGE_H = 297;
-    const ML = 20, MR = 20, MT = 20, MB = 20;
-    const TW = PAGE_W - ML - MR;
-    pdf.setFont('helvetica', 'normal');
-    let y = MT;
-    function newPage() { pdf.addPage(); y = MT; }
-    function ensureSpace(needed) { if (y + needed > PAGE_H - MB) newPage(); }
-    function writeLine(text, size, style, color, indent) {
-        pdf.setFontSize(size); pdf.setFont('helvetica', style || 'normal');
-        pdf.setTextColor(...(color || [26, 27, 30]));
-        const x = ML + (indent || 0);
-        const maxW = TW - (indent || 0);
-        const lines = pdf.splitTextToSize(text, maxW);
-        const lineH = size * 0.4;
-        ensureSpace(lineH * lines.length + 2);
-        pdf.text(lines, x, y);
-        y += lineH * lines.length + 2;
-    }
-    function stripInline(text) {
-        return text.replace(/\*\*([^*]+)\*\*/g,'$1').replace(/__([^_]+)__/g,'$1').replace(/\*([^*]+)\*/g,'$1').replace(/_([^_]+)_/g,'$1').replace(/`([^`]+)`/g,'$1').replace(/~~([^~]+)~~/g,'$1').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');
-    }
-    const lines = md.split('\n');
-    let inCode = false, codeLines = [];
-    for (const raw of lines) {
-        const line = raw.trimEnd();
-        if (line.startsWith('```')) {
-            if (!inCode) { inCode = true; codeLines = []; continue; }
-            const blockH = codeLines.length * 4.5 + 4;
-            ensureSpace(blockH);
-            pdf.setFillColor(243, 244, 246); pdf.rect(ML, y - 3, TW, blockH, 'F');
-            pdf.setDrawColor(229, 231, 235); pdf.rect(ML, y - 3, TW, blockH, 'S');
-            for (const cl of codeLines) {
-                pdf.setFont('courier', 'normal'); pdf.setFontSize(9); pdf.setTextColor(55, 65, 81);
-                const wrapped = pdf.splitTextToSize(cl, TW - 8);
-                pdf.text(wrapped, ML + 4, y + 1);
-                y += 4 * wrapped.length;
-            }
-            y += 4; inCode = false; codeLines = []; continue;
-        }
-        if (inCode) { codeLines.push(raw); continue; }
-        if (/^# /.test(line)) { y += 3; writeLine(stripInline(line.slice(2)), 20, 'bold', [26,27,30]); pdf.setDrawColor(224,8,246); pdf.setLineWidth(0.6); pdf.line(ML, y-1, ML+TW, y-1); y += 3; }
-        else if (/^## /.test(line)) { y += 2; writeLine(stripInline(line.slice(3)), 15, 'bold', [26,27,30]); y += 1; }
-        else if (/^### /.test(line)) { y += 1; writeLine(stripInline(line.slice(4)), 12, 'bold', [26,27,30]); }
-        else if (/^#### /.test(line)) { writeLine(stripInline(line.slice(5)), 11, 'bolditalic', [26,27,30]); }
-        else if (/^(---|\*\*\*|___)$/.test(line.trim())) { y += 2; pdf.setDrawColor(229,231,235); pdf.setLineWidth(0.4); pdf.line(ML,y,ML+TW,y); y += 4; }
-        else if (/^> /.test(line)) { ensureSpace(6); pdf.setFillColor(224,8,246); pdf.rect(ML, y-3, 1.2, 5.5, 'F'); pdf.setFont('helvetica','italic'); pdf.setFontSize(10); pdf.setTextColor(107,114,128); const wrapped = pdf.splitTextToSize(stripInline(line.slice(2)), TW-10); pdf.text(wrapped, ML+5, y); y += 4*wrapped.length+1; }
-        else if (/^[-*+] /.test(line)) { ensureSpace(5); pdf.setFillColor(224,8,246); pdf.circle(ML+2.5, y-1.2, 1.2, 'F'); pdf.setFont('helvetica','normal'); pdf.setFontSize(10); pdf.setTextColor(26,27,30); const wrapped = pdf.splitTextToSize(stripInline(line.slice(2)), TW-8); pdf.text(wrapped, ML+6, y); y += 4*wrapped.length+0.5; }
-        else if (/^\d+\. /.test(line)) { ensureSpace(5); const num = line.match(/^(\d+)\./)[1]; pdf.setFont('helvetica','bold'); pdf.setFontSize(10); pdf.setTextColor(224,8,246); pdf.text(num+'.', ML, y); pdf.setFont('helvetica','normal'); pdf.setTextColor(26,27,30); const rest = stripInline(line.replace(/^\d+\. /,'')); const wrapped = pdf.splitTextToSize(rest, TW-8); pdf.text(wrapped, ML+6, y); y += 4*wrapped.length+0.5; }
-        else if (line.trim() === '') { y += 3; }
-        else { writeLine(stripInline(line), 10.5, 'normal', [26,27,30]); }
-    }
-    const total = pdf.getNumberOfPages();
-    for (let p = 1; p <= total; p++) {
-        pdf.setPage(p);
-        pdf.setFont('helvetica','normal'); pdf.setFontSize(8); pdf.setTextColor(156,163,175);
-        pdf.text(`${p} / ${total}`, PAGE_W/2, PAGE_H-8, { align: 'center' });
-        pdf.setDrawColor(224,8,246); pdf.setLineWidth(0.5);
-        pdf.line(ML, 12, ML+TW, 12);
-    }
-    return new Blob([pdf.output('arraybuffer')], { type: 'application/pdf' });
-}
-
 async function deleteDoc() {
     if (confirm("Eliminare definitivamente questo documento?")) {
+        clearTimeout(saveTimeout);
+        savedVersion = editVersion;
         await db.collection('documents').doc(currentDocId).delete();
         closeEditor();
     }
@@ -3926,7 +4176,7 @@ function getDocumentText() {
     const textarea = document.getElementById('editor-textarea');
     // Always return the markdown representation
     if (currentMode === 'literal') return textarea.value.trim();
-    return turndownService.turndown(visual.innerHTML).trim();
+    return toMarkdown(visual).trim();
 }
 
 function getSelectedText(refresh = false) {
@@ -3943,7 +4193,7 @@ function getSelectedText(refresh = false) {
     if (selection && !selection.isCollapsed && selection.rangeCount && visual.contains(selection.getRangeAt(0).commonAncestorContainer)) {
         const fragment = document.createElement('div');
         fragment.appendChild(selection.getRangeAt(0).cloneContents());
-        nyraSelectedText = turndownService.turndown(fragment.innerHTML).trim();
+        nyraSelectedText = toMarkdown(fragment).trim();
         nyraSelectedDocumentId = currentDocId;
         return nyraSelectedText || null;
     }
